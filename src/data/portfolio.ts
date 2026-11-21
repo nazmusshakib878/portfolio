@@ -22,11 +22,14 @@ const projects = [
   facts.projects[3],
   facts.projects[4],
   facts.projects[5],
-  facts.projects[7],
+  facts.projects[6],
   facts.projects[8],
   facts.projects[9],
-  facts.projects[6],
   facts.projects[10],
+  facts.projects[7],
+  facts.projects[11],
+  facts.projects[13],
+  facts.projects[12],
 ]
 
 export const portfolioData = {
@@ -47,4 +50,3 @@ export const projectSlug = (title: string) =>
   title.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
 
 export type PortfolioProject = (typeof portfolioData.projects)[number]
-

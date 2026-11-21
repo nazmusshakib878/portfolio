@@ -1,0 +1,26 @@
+<svg width="1600" height="1000" viewBox="0 0 1600 1000" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="background" x1="110" y1="80" x2="1450" y2="940" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#21120D"/>
+      <stop offset="0.5" stop-color="#542D1A"/>
+      <stop offset="1" stop-color="#C87832"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0" cy="0" r="1" gradientTransform="translate(1210 210) rotate(137) scale(720 620)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFD38B" stop-opacity="0.66"/>
+      <stop offset="1" stop-color="#FFD38B" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1600" height="1000" fill="url(#background)"/>
+  <rect width="1600" height="1000" fill="url(#glow)"/>
+  <circle cx="1160" cy="500" r="270" stroke="#FFD38B" stroke-opacity="0.2" stroke-width="2"/>
+  <circle cx="1160" cy="500" r="202" stroke="#FFD38B" stroke-opacity="0.14" stroke-width="2" stroke-dasharray="10 18"/>
+  <path d="M1080 392C1080 330 1130 280 1192 280H1274C1336 280 1386 330 1386 392V600C1386 684 1318 752 1234 752H1232C1148 752 1080 684 1080 600V392Z" fill="#1C0E09" fill-opacity="0.84" stroke="#FFD38B" stroke-opacity="0.55" stroke-width="5"/>
+  <path d="M1388 414H1462C1511 414 1550 454 1550 503V557C1550 606 1511 646 1462 646H1388" stroke="#FFD38B" stroke-opacity="0.62" stroke-width="28"/>
+  <path d="M1140 334C1190 300 1274 300 1324 334" stroke="#E9A557" stroke-width="6" stroke-linecap="round"/>
+  <path d="M1232 210C1200 161 1264 138 1232 82" stroke="#FFE0AC" stroke-opacity="0.68" stroke-width="14" stroke-linecap="round"/>
+  <path d="M1295 232C1267 189 1320 162 1292 113" stroke="#FFE0AC" stroke-opacity="0.4" stroke-width="11" stroke-linecap="round"/>
+  <text x="132" y="400" fill="#FFE4B8" font-family="Arial, sans-serif" font-size="58" font-weight="700" letter-spacing="14">DIALED</text>
+  <text x="132" y="500" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="106" font-weight="700" letter-spacing="-3">COFFEE</text>
+  <rect x="136" y="555" width="126" height="5" rx="2.5" fill="#F3A952"/>
+  <text x="136" y="626" fill="#F7D6A0" fill-opacity="0.84" font-family="Arial, sans-serif" font-size="28" letter-spacing="5">LANDING PAGE</text>
+</svg>

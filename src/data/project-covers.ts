@@ -1,4 +1,5 @@
 export const projectCovers = [
+  '/projects/sera-gur/landing-showcase.png',
   '/projects/ns-erp/cover.svg',
   '/projects/securex-cover-v2.webp',
   '/projects/ai-smart-campus-cover-v2.webp',
@@ -10,5 +11,6 @@ export const projectCovers = [
   '/projects/internship/Screenshot%20(353).png',
   '/projects/resumate-ai-cover-v2.webp',
   '/projects/assessment-exam-platform-cover.svg',
+  '/projects/ghorer-bazar/landing-showcase.png',
+  '/projects/dialed-coffee/landing-showcase.png',
 ] as const
-

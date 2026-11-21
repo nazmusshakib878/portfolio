@@ -312,6 +312,38 @@ export const portfolioData: PortfolioData = {
 
   projects: [
     {
+      title: 'Sera Gur — Date Palm Jaggery Landing Page',
+
+      category: 'Landing Page Design / Khajurer Gur Theme',
+
+      date: 'Live Project',
+
+      summary:
+        'A Bengali landing-page design for Sera Gur, presenting a date-palm jaggery theme through illustrated hero artwork and a scroll-led origin story.',
+
+      description:
+        'Sera Gur is a live Bengali landing-page design for a date-palm jaggery theme. The supplied captures show a product-focused hero, an order call to action, and a visual journey from palm-tree collection to jaggery preparation. The project uses Next.js and Express.js.',
+
+      keyFeatures: [
+        'Bengali-language product hero for Sera Gur date-palm jaggery.',
+        'Illustrated ordering call to action.',
+        'Scroll-led brand story from date-palm collection to jaggery preparation.',
+        'Warm, editorial visual direction based on rural Bangladeshi date-palm traditions.',
+      ],
+
+      technologies: ['Next.js', 'Express.js', 'Bengali Content', 'Illustrated Storytelling'],
+
+      githubUrl: '',
+
+      liveUrl: 'https://guur-nine.vercel.app/',
+
+      liveLabel: 'Visit Live Site',
+
+      featured: true,
+
+      accent: 'from-amber-500/35 via-orange-500/25 to-emerald-500/20',
+    },
+    {
       title: 'NS ERP — Enterprise Resource Planning System',
 
       category: 'Full-Stack ERP / Enterprise Business Management',
@@ -806,6 +838,68 @@ export const portfolioData: PortfolioData = {
 
       accent: 'from-indigo-500/35 via-violet-500/20 to-cyan-500/25',
     },
+    {
+      title: 'Dialed Coffee — Coffee Landing Page',
+
+      category: 'Coffee Landing Page',
+
+      date: 'Live Project',
+
+      summary:
+        'A live coffee-focused landing page presented through a dedicated web experience.',
+
+      description:
+        'Dialed Coffee is a live landing-page project available for review online.',
+
+      keyFeatures: [
+        'Live coffee landing-page experience.',
+        'Dedicated branded web presentation.',
+      ],
+
+      technologies: ['Landing Page'],
+
+      githubUrl: '',
+
+      liveUrl: 'https://dialed-coffee-eight.vercel.app/',
+
+      liveLabel: 'Visit Live Site',
+
+      featured: false,
+
+      accent: 'from-amber-700/35 via-orange-600/20 to-stone-500/25',
+    },
+    {
+      title: 'Ghorer Bazar — Online Marketplace',
+
+      category: 'Grocery E-Commerce Storefront',
+
+      date: 'Live Project',
+
+      summary:
+        'A live grocery e-commerce storefront with product categories, product listings, product details, and cart-oriented purchase actions.',
+
+      description:
+        'Ghorer Bazar is a live grocery e-commerce storefront linked from this portfolio for direct review. The supplied captures show category navigation, search, product cards, product details, cart actions, and direct ordering options.',
+
+      keyFeatures: [
+        'Category navigation and site-wide product search.',
+        'Product cards with prices and add-to-cart or buy-now actions.',
+        'Detailed product view with quantity control and order actions.',
+        'Featured categories, top-selling products, and cooking-essential collections.',
+      ],
+
+      technologies: ['E-Commerce Interface', 'Product Catalogue', 'Cart Experience'],
+
+      githubUrl: '',
+
+      liveUrl: 'https://ghorerbazar-phi.vercel.app/',
+
+      liveLabel: 'Visit Live Site',
+
+      featured: false,
+
+      accent: 'from-emerald-500/35 via-lime-500/20 to-amber-500/20',
+    },
   ],
 
   publications: [
@@ -1195,7 +1289,3 @@ export const portfolioData: PortfolioData = {
     'Postman',
   ],
 }
-
-
-
-

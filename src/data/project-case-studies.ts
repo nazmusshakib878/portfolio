@@ -57,6 +57,201 @@ export interface CaseStudyDetail {
 }
 
 export const projectCaseStudies: Record<string, CaseStudyDetail> = {
+  'ghorer-bazar-online-marketplace': {
+    slug: 'ghorer-bazar-online-marketplace',
+    shortTitle: 'Ghorer Bazar',
+    subtitle:
+      'A grocery e-commerce storefront with category discovery, product catalogues, product details, and cart-oriented purchase actions.',
+    problemStatement:
+      'A grocery storefront needs to make a broad range of everyday products easy to discover while keeping product details and purchase actions clear.',
+    solutionStatement:
+      'The supplied captures show category navigation, search, featured categories, product collections, individual product pages, quantity control, and cart or direct-order actions in one storefront experience.',
+    myRoleDescription:
+      'Grocery e-commerce project presented in this portfolio with its supplied live-site captures.',
+    myContributions: [
+      'Presented categories and product collections for browsing.',
+      'Organized product cards with pricing and purchase actions.',
+      'Included a detailed product view with quantity and ordering controls.',
+    ],
+    techStackGrouped: {
+      backend: [],
+      frontend: ['E-Commerce Interface', 'Product Catalogue', 'Cart Experience'],
+      database: [],
+      integrations: ['Vercel deployment'],
+    },
+    screenshots: {
+      platformShowcase: {
+        id: 'ghorer-bazar-storefront-showcase',
+        title: 'Ghorer Bazar Storefront',
+        subtitle: 'Grocery catalogue, product detail, and purchase actions',
+        description:
+          'Portfolio showcase composed from the supplied Ghorer Bazar captures: storefront hero, product listings, product detail, and cooking-essentials collection.',
+        src: '/projects/ghorer-bazar/landing-showcase.png',
+        alt: 'Ghorer Bazar grocery storefront showing category navigation, product catalogue, product detail and cooking essentials',
+        badge: 'Live E-Commerce Site',
+        route: 'https://ghorerbazar-phi.vercel.app/',
+      },
+    },
+    databaseArchitecture: {
+      overview:
+        'No database architecture is claimed for this storefront showcase.',
+      keyEntities: [],
+      schemaPrinciples: [],
+    },
+    apiArchitecture: {
+      overview:
+        'No API architecture is claimed for this storefront showcase.',
+      dataFlowSteps: [],
+      authMethod: 'No authentication flow is presented in the supplied captures.',
+    },
+    challenges: [
+      {
+        challenge:
+          'Helping visitors browse a broad grocery catalogue while retaining clear purchase actions.',
+        solution:
+          'The storefront separates category discovery, product collections, and product-detail information while keeping add-to-cart and buy-now controls visible.',
+      },
+    ],
+    finalResult: {
+      summary:
+        'The live Ghorer Bazar site presents a grocery e-commerce experience with product discovery, category browsing, product details, and cart or direct-order actions. No commercial-performance claims are made.',
+      achievements: [
+        'Live storefront linked for review',
+        'Category, catalogue, and product-detail presentation',
+        'Cart-oriented purchase interface',
+      ],
+    },
+  },
+  'dialed-coffee-coffee-landing-page': {
+    slug: 'dialed-coffee-coffee-landing-page',
+    shortTitle: 'Dialed Coffee',
+    subtitle:
+      'A product-led cold-brew coffee storefront with bold visual merchandising and detailed product presentation.',
+    problemStatement:
+      'A coffee brand storefront needs to make a product immediately recognizable while giving visitors a clear path to explore flavour options and product details.',
+    solutionStatement:
+      'The supplied captures show a high-impact Original Black hero, a product catalogue with multiple can variants, and a dedicated cold-brew ingredients section.',
+    myRoleDescription:
+      'Coffee landing-page project presented in this portfolio with its supplied live-site captures.',
+    myContributions: [
+      'Presented the Original Black cold-brew product as the primary visual focus.',
+      'Organized product variants in a visual catalogue layout.',
+      'Included a product-detail view and ingredients-focused cold-brew presentation.',
+    ],
+    techStackGrouped: {
+      backend: [],
+      frontend: ['Product Landing Page', 'E-Commerce Interface', 'Visual Merchandising'],
+      database: [],
+      integrations: ['Vercel deployment'],
+    },
+    screenshots: {
+      platformShowcase: {
+        id: 'dialed-coffee-landing-showcase',
+        title: 'Dialed Coffee Product Experience',
+        subtitle: 'Original Black cold brew and flavour catalogue',
+        description:
+          'Portfolio showcase composed from the supplied Dialed Coffee captures: Original Black product hero, product catalogue, and functional-ingredients section.',
+        src: '/projects/dialed-coffee/landing-showcase.png',
+        alt: 'Dialed Coffee Original Black cold brew product hero with product variants and a cold brew ingredients section',
+        badge: 'Live Product Site',
+        route: 'https://dialed-coffee-eight.vercel.app/',
+      },
+    },
+    databaseArchitecture: {
+      overview:
+        'No database architecture is claimed for this storefront showcase.',
+      keyEntities: [],
+      schemaPrinciples: [],
+    },
+    apiArchitecture: {
+      overview:
+        'No API architecture is claimed for this storefront showcase.',
+      dataFlowSteps: [],
+      authMethod: 'No authentication flow is presented in the supplied captures.',
+    },
+    challenges: [
+      {
+        challenge:
+          'Keeping the product identity prominent while also exposing product variants and detailed information.',
+        solution:
+          'The supplied design pairs an oversized product hero with a clear catalogue view and a separate ingredients-focused composition.',
+      },
+    ],
+    finalResult: {
+      summary:
+        'The live Dialed Coffee site presents Original Black cold brew alongside product variants and product-focused visual storytelling. No commercial-performance claims are made.',
+      achievements: [
+        'Live site linked for review',
+        'Product hero, catalogue, and detail presentation',
+        'Cold-brew ingredients storytelling',
+      ],
+    },
+  },
+  'sera-gur-date-palm-jaggery-landing-page': {
+    slug: 'sera-gur-date-palm-jaggery-landing-page',
+    shortTitle: 'Sera Gur',
+    subtitle:
+      'A Bengali Next.js and Express.js landing-page design that introduces a date-palm jaggery theme with illustrated storytelling.',
+    problemStatement:
+      'The product needed a focused web presentation that could introduce Sera Gur in Bengali, lead visitors toward ordering, and communicate the origin story visually.',
+    solutionStatement:
+      'The Next.js and Express.js landing page uses a product-forward hero and a scroll-led illustrated journey. The supplied captures show the path from collecting date-palm sap through preparing jaggery, alongside an order call to action.',
+    myRoleDescription:
+      'Landing-page project presented in this portfolio with its supplied live-site captures.',
+    myContributions: [
+      'Presented the Bengali product hero and call to action.',
+      'Organized the date-palm jaggery origin story as a visual scroll experience.',
+      'Used custom illustrated scenes to support the product narrative.',
+    ],
+    techStackGrouped: {
+      backend: [],
+      frontend: ['Next.js', 'Bengali Content', 'Illustrated Storytelling'],
+      database: [],
+      integrations: ['Express.js', 'Vercel deployment'],
+    },
+    screenshots: {
+      platformShowcase: {
+        id: 'sera-gur-landing-showcase',
+        title: 'Sera Gur Landing Page',
+        subtitle: 'Date-palm jaggery product story',
+        description:
+          'Portfolio showcase composed from the supplied Sera Gur live-site captures: the Bengali product hero and the illustrated production journey.',
+        src: '/projects/sera-gur/landing-showcase.png',
+        alt: 'Sera Gur Bengali date-palm jaggery landing page with illustrated product hero and production story scenes',
+        badge: 'Live Landing Page',
+        route: 'https://guur-nine.vercel.app/',
+      },
+    },
+    databaseArchitecture: {
+      overview:
+        'No database architecture is claimed for this landing-page showcase.',
+      keyEntities: [],
+      schemaPrinciples: [],
+    },
+    apiArchitecture: {
+      overview:
+        'No API architecture is claimed for this landing-page showcase.',
+      dataFlowSteps: [],
+      authMethod: 'No authentication flow is presented in the supplied captures.',
+    },
+    challenges: [
+      {
+        challenge:
+          'Communicating product heritage and the preparation journey in a compact landing-page experience.',
+        solution:
+          'The page combines a clear product hero with a scroll-led visual route, using illustrated scenes for each step of the story.',
+      },
+    ],
+    finalResult: {
+      summary:
+        'The deployed Sera Gur site presents a Bengali date-palm jaggery product story with a clear order path and illustrative visual identity. No business-performance claims are made.',
+      achievements: [
+        'Live site linked for review',
+        'Bengali product landing-page experience',
+        'Illustrated origin-story presentation',
+      ],
+    },
+  },
   'ns-erp-enterprise-resource-planning-system': {
     slug: 'ns-erp-enterprise-resource-planning-system',
     shortTitle: 'NS ERP',

@@ -97,6 +97,8 @@ const ProjectCard = memo(function ProjectCard({
   setCardRef,
 }: ProjectCardProps) {
   const caseStudyHref = `/projects/${projectSlug(project.title)}`
+  const showStorefrontPreview =
+    project.title.startsWith('Ghorer Bazar') && project.technologies.includes('Storefront Preview')
   const router = useRouter()
   const tiltRafRef = useRef<number | null>(null)
 
@@ -241,9 +243,85 @@ const ProjectCard = memo(function ProjectCard({
               {project.title}
             </h3>
 
-            <p className="line-clamp-3 text-[11px] sm:text-[11.5px] leading-relaxed text-[#c4cad4]">
-              {project.summary}
-            </p>
+            {showStorefrontPreview ? (
+              <a
+                href={project.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={onLinkClick}
+                data-action-button="true"
+                aria-label="Open Ghorer Bazar storefront interface"
+                className="group/storefront relative block overflow-hidden rounded-xl border border-emerald-400/25 bg-[#071a18] p-2.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)] transition hover:border-emerald-300/55"
+              >
+                <div className="flex items-center justify-between gap-2 border-b border-white/[0.08] pb-2">
+                  <span className="inline-flex items-center gap-1.5 font-mono text-[9px] font-bold uppercase tracking-[0.12em] text-orange-300">
+                    <span className="grid size-4 place-items-center rounded bg-orange-400 text-[9px] text-[#071a18]">G</span>
+                    Ghorer Bazar
+                  </span>
+                  <span className="rounded-full bg-emerald-400/10 px-1.5 py-0.5 text-[8px] font-semibold text-emerald-300">Storefront</span>
+                </div>
+                <div className="mt-2 flex items-center gap-1.5 rounded-md border border-white/[0.08] bg-white/[0.05] px-2 py-1 text-[8px] text-[#aeb6c3]">
+                  <span className="size-1.5 rounded-full bg-orange-400" />
+                  Search groceries, honey, dates…
+                </div>
+                <div className="mt-2 flex gap-1 overflow-hidden">
+                  {['Honey', 'Oil & Ghee', 'Dates', 'Spices'].map((category) => (
+                    <span key={category} className="shrink-0 rounded-md bg-white/[0.06] px-1.5 py-1 text-[8px] font-medium text-[#d9dee7]">
+                      {category}
+                    </span>
+                  ))}
+                </div>
+                <div className="mt-2 grid grid-cols-2 gap-1.5">
+                  <div className="rounded-lg border border-white/[0.08] bg-white/[0.04] p-2">
+                    <div className="h-5 w-5 rounded-full bg-[linear-gradient(135deg,#f59e0b,#854d0e)]" />
+                    <p className="mt-1 text-[8px] font-medium text-white">Top-selling groceries</p>
+                    <span className="text-[8px] text-orange-300">Add to cart</span>
+                  </div>
+                  <div className="rounded-lg border border-white/[0.08] bg-white/[0.04] p-2">
+                    <div className="h-5 w-5 rounded-full bg-[linear-gradient(135deg,#fde68a,#b45309)]" />
+                    <p className="mt-1 text-[8px] font-medium text-white">Daily essentials</p>
+                    <span className="text-[8px] text-orange-300">Buy now</span>
+                  </div>
+                </div>
+                <div className="mt-2 flex items-center justify-between text-[8px] font-semibold text-emerald-300">
+                  <span>Open live interface</span>
+                  <ExternalLink size={10} className="transition group-hover/storefront:translate-x-0.5 group-hover/storefront:-translate-y-0.5" />
+                </div>
+              </a>
+            ) : (
+              <p className="line-clamp-3 text-[11px] sm:text-[11.5px] leading-relaxed text-[#c4cad4]">
+                {project.summary}
+              </p>
+            )}
+
+            {project.title.startsWith('Ghorer Bazar') && project.liveUrl && (
+              <a
+                href={project.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={onLinkClick}
+                data-action-button="true"
+                className="group/interface mt-0.5 flex items-center justify-between gap-3 rounded-xl border border-emerald-400/20 bg-emerald-400/[0.045] px-3 py-2.5 transition hover:border-emerald-400/45 hover:bg-emerald-400/[0.09]"
+                aria-label={`Open ${project.title} interface`}
+              >
+                <span className="flex min-w-0 items-center gap-2">
+                  <span className="grid size-6 shrink-0 place-items-center rounded-lg border border-emerald-400/25 bg-emerald-400/10 text-emerald-300">
+                    <ExternalLink size={12} />
+                  </span>
+                  <span className="min-w-0 text-left">
+                    <span className="block font-mono text-[9px] font-semibold uppercase tracking-[0.14em] text-emerald-300">
+                      Project Interface
+                    </span>
+                    <span className="block truncate text-[10px] text-[#c4cad4]">
+                      {project.liveLabel ?? 'Open live experience'}
+                    </span>
+                  </span>
+                </span>
+                <span className="shrink-0 text-[10px] font-semibold text-emerald-300 transition-transform group-hover/interface:translate-x-0.5">
+                  Open
+                </span>
+              </a>
+            )}
           </div>
 
           {/* Middle: Key Architectural Highlights */}
@@ -297,7 +375,7 @@ const ProjectCard = memo(function ProjectCard({
                   title={project.liveLabel ?? 'Live Demo'}
                 >
                   <ExternalLink size={13} />
-                  <span>Live</span>
+                  <span>Interface</span>
                 </a>
               )}
 
@@ -412,13 +490,13 @@ export function ProjectWheelShowcase() {
   // Responsive geometry parameters stored in a ref for zero-reconciliation access
   const dimsRef = useRef({
     cardWidth: 370,
-    cardHeight: 540,
+    cardHeight: 600,
     radius: 1353,
     step: 0.3274,
     drop: 150,
     gap: 33,
     perspective: 2870,
-    stageHeight: 615,
+    stageHeight: 680,
     isMobile: false,
   })
 
@@ -430,8 +508,8 @@ export function ProjectWheelShowcase() {
     : isTablet
     ? 340
     : 370
-  const cardHeight = isMobile ? 585 : isTablet ? 545 : 540
-  const stageHeight = isMobile ? 645 : isTablet ? 620 : 615
+  const cardHeight = isMobile ? 630 : isTablet ? 605 : 600
+  const stageHeight = isMobile ? 690 : isTablet ? 685 : 680
   const perspective = (isMobile ? CAROUSEL_GEOMETRY.phone : isTablet ? CAROUSEL_GEOMETRY.tablet : CAROUSEL_GEOMETRY.desktop).perspective
 
   useEffect(() => {
@@ -602,13 +680,13 @@ export function ProjectWheelShowcase() {
       : tablet
       ? 340
       : 370
-    const ch = mobile ? 585 : tablet ? 545 : 540
+    const ch = mobile ? 630 : tablet ? 605 : 600
     const profile = mobile ? CAROUSEL_GEOMETRY.phone : tablet ? CAROUSEL_GEOMETRY.tablet : CAROUSEL_GEOMETRY.desktop
     const gap = Math.round(cw * (mobile ? 0.05 : 0.07))
     const rad = profile.radius
     const stp = ((liteMode ? profile.step * 0.55 : profile.step) * Math.PI) / 180
     const persp = profile.perspective
-    const stgH = mobile ? 645 : tablet ? 620 : 615
+    const stgH = mobile ? 690 : tablet ? 685 : 680
 
     dimsRef.current = {
       cardWidth: cw,
