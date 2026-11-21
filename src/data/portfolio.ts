@@ -36,7 +36,7 @@ export const portfolioData = {
   ...facts,
   projects,
   resumeHref: '/resume.pdf?v=2',
-  resumeDownloadHref: '/MD_Nazmus_Shakib_CV.pdf',
+  resumeDownloadHref: '/Nazmus_Shakib_CV.pdf',
   linkedinUrl: socialLinks.linkedin,
   socialLinks: [
     ...facts.socialLinks,
