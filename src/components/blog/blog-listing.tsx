@@ -42,7 +42,7 @@ export function BlogListing({ initialPosts, categories }: BlogListingProps) {
       {/* Search & Category Filter Controls */}
       <div className="mt-10 flex flex-col gap-5 rounded-[22px] border border-white/10 bg-[rgba(15,18,25,0.7)] p-5 backdrop-blur-md sm:flex-row sm:items-center sm:justify-between">
         {/* Category Pills (horizontally scrollable on mobile, wrapped on desktop) */}
-        <div className="flex max-w-full items-center gap-2 overflow-x-auto py-0.5 no-scrollbar flex-nowrap sm:flex-wrap">
+        <div className="flex min-w-0 max-w-full flex-wrap items-center gap-2 py-0.5 [&>button]:min-h-11">
           <span className="mr-1 flex shrink-0 items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#747b8b]">
             <Filter size={12} />
             <span>Category:</span>

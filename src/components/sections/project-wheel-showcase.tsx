@@ -449,9 +449,7 @@ export function ProjectWheelShowcase() {
   const [isPaused, setIsPaused] = useState(false)
   const [autoplayHeld, setAutoplayHeld] = useState(false)
   const [liteMode, setLiteMode] = useState(false)
-  const [windowWidth, setWindowWidth] = useState(() =>
-    typeof window !== 'undefined' ? window.innerWidth : 1200
-  )
+  const [windowWidth, setWindowWidth] = useState(1200)
 
   // Authoritative animation position & interaction tracking refs
   const posRef = useRef(0)
@@ -707,6 +705,7 @@ export function ProjectWheelShowcase() {
 
   // Window resize handler debounced by 150ms
   useEffect(() => {
+    const initialFrame = requestAnimationFrame(() => setWindowWidth(window.innerWidth))
     measure()
     render()
 
@@ -722,10 +721,17 @@ export function ProjectWheelShowcase() {
 
     window.addEventListener('resize', handleResize)
     return () => {
+      cancelAnimationFrame(initialFrame)
       window.removeEventListener('resize', handleResize)
       if (timer) clearTimeout(timer)
     }
   }, [measure, render])
+
+  // Apply geometry after React commits resized card dimensions.
+  useEffect(() => {
+    measure()
+    render()
+  }, [windowWidth, measure, render])
 
   // Drag interaction: pointerdown on stage, pointermove/pointerup on window with 6px threshold & smoothed velocity
   const handleStagePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
@@ -1219,7 +1225,7 @@ export function ProjectWheelShowcase() {
         </div>
 
         {/* Center: Rotary dots indicators */}
-        <div className="flex items-center gap-2">
+        <div className="flex max-w-full flex-wrap items-center justify-center gap-2">
           {projects.map((p, idx) => (
             <button
               key={p.title}

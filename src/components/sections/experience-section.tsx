@@ -20,6 +20,7 @@ import Link from 'next/link'
 import { Reveal } from '@/components/ui/reveal'
 import { portfolioData, projectSlug } from '@/data/portfolio'
 import { CertificateModal, type CertificateModalData } from '@/components/ui/certificate-modal'
+import { TeachingExperience } from '@/components/sections/teaching-experience'
 
 const responsibilityDomains = [
   {
@@ -442,6 +443,10 @@ export function ExperienceSection() {
             })}
           </div>
         </Reveal>
+      </div>
+
+      <div className="shell">
+        <TeachingExperience />
       </div>
 
       <CertificateModal

@@ -165,7 +165,7 @@ export function SiteHeader() {
         <nav
           ref={mobileNav}
           id="mobile-nav"
-          className="site-mobile-panel shell flex min-h-[calc(100dvh-5.5rem)] flex-col justify-between overflow-y-auto"
+          className="site-mobile-panel shell flex max-h-[calc(100dvh-5.5rem)] flex-col justify-between overflow-y-auto overscroll-contain"
           aria-label="Mobile navigation"
         >
           <div className="flex flex-col gap-1 py-2">

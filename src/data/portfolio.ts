@@ -16,20 +16,21 @@ const _projectDisplayOrder = [
 ] as const
 
 const projects = [
-  facts.projects[0],
   facts.projects[1],
+  facts.projects[0],
   facts.projects[2],
   facts.projects[3],
   facts.projects[4],
   facts.projects[5],
   facts.projects[6],
-  facts.projects[8],
+  facts.projects[7],
   facts.projects[9],
   facts.projects[10],
-  facts.projects[7],
   facts.projects[11],
-  facts.projects[13],
+  facts.projects[8],
   facts.projects[12],
+  facts.projects[14],
+  facts.projects[13],
 ]
 
 export const portfolioData = {

@@ -345,8 +345,8 @@ p, h1, h2, h3, li, dd { overflow-wrap: anywhere }
 
 .header-menu-button {
   display: none;
-  width: 2.25rem;
-  height: 2.25rem;
+  width: 2.75rem;
+  height: 2.75rem;
   place-items: center;
   border: 1px solid rgba(255, 255, 255, 0.09);
   border-radius: 0.65rem;

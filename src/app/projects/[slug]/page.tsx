@@ -353,6 +353,26 @@ export default async function ProjectPage({ params }: Props) {
         </div>
       </section>
 
+      {caseStudy?.editorialIntro && (
+        <section className="shell mb-10" aria-labelledby="project-overview-title">
+          <div className="rounded-[24px] border border-white/10 bg-[#0c0f17] p-6 sm:p-8">
+            <p className="eyebrow">Overview</p>
+            <h2 id="project-overview-title" className="display mt-3 text-2xl font-semibold text-[#f2f3f7] sm:text-3xl">
+              {caseStudy.editorialIntro.title}
+            </h2>
+            <p className="muted mt-4 max-w-4xl text-base leading-7">
+              {caseStudy.editorialIntro.description}
+            </p>
+            <div className="mt-6 border-t border-white/10 pt-5">
+              <p className="eyebrow">বাংলায় সংক্ষেপে</p>
+              <p lang="bn" className="muted mt-3 max-w-4xl text-sm leading-7">
+                {caseStudy.editorialIntro.bengaliDescription}
+              </p>
+            </div>
+          </div>
+        </section>
+      )}
+
       {/* 2. Visual Showcase & Cover Presentation (Hero Visual) */}
       <section className="shell">
         <div className="overflow-hidden rounded-[24px] border border-white/10 bg-[#090d15] shadow-[0_24px_60px_rgba(0,0,0,0.5)]">
@@ -813,6 +833,34 @@ export default async function ProjectPage({ params }: Props) {
                 className="h-auto w-full object-contain"
               />
             </div>
+          </div>
+        </section>
+      )}
+
+      {screenshots?.gallery && screenshots.gallery.length > 0 && (
+        <section className="shell mt-16 sm:mt-20" aria-labelledby="project-screenshots-title">
+          <div className="border-b border-white/10 pb-5">
+            <p className="eyebrow">Platform Showcase</p>
+            <h2 id="project-screenshots-title" className="display mt-2 text-2xl font-semibold text-[#f2f3f7] sm:text-3xl">
+              Inside Halal Sheba
+            </h2>
+            <p className="muted mt-2 max-w-3xl text-sm leading-relaxed sm:text-base">
+              Authentic application screenshots from the customer storefront and administration workspace.
+            </p>
+          </div>
+          <div className="mt-8 grid gap-8">
+            {screenshots.gallery.map((shot) => (
+              <figure key={shot.id} className="overflow-hidden rounded-[24px] border border-white/10 bg-[#090c13]">
+                <a href={shot.src} target="_blank" rel="noopener noreferrer" aria-label={`View ${shot.title} screenshot at full size`} className="block focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-[#69e6cd]">
+                  <Image src={shot.src} alt={shot.alt} width={1920} height={945} loading="lazy" sizes="(max-width: 1200px) 100vw, 1180px" className="h-auto w-full" />
+                </a>
+                <figcaption className="border-t border-white/10 p-5 sm:p-6">
+                  <p className="eyebrow text-[#69e6cd]">{shot.badge}</p>
+                  <h3 className="display mt-2 text-lg font-semibold text-[#f2f3f7] sm:text-xl">{shot.title}</h3>
+                  <p className="muted mt-2 text-sm leading-6">{shot.description}</p>
+                </figcaption>
+              </figure>
+            ))}
           </div>
         </section>
       )}

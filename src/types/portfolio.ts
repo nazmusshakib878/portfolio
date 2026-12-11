@@ -127,6 +127,17 @@ export interface GithubHighlight {
   description: string
 }
 
+export interface TeachingExperienceItem {
+  position: string
+  organization: string
+  period: string
+  location: string
+  ongoing: boolean
+  experience?: string
+  organizationNote?: string
+  responsibilities: string[]
+}
+
 export interface PortfolioData {
   name: string
   primaryRole: string
@@ -156,6 +167,7 @@ export interface PortfolioData {
   skills: SkillCategory[]
   professionalStrengths: ProfessionalStrength[]
   experience: ExperienceItem[]
+  teachingExperience: TeachingExperienceItem[]
   projects: ProjectItem[]
   publications: PublicationItem[]
   education: EducationItem[]

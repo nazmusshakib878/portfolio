@@ -22,6 +22,11 @@ export interface CaseStudyScreenshot {
 }
 
 export interface CaseStudyDetail {
+  editorialIntro?: {
+    title: string
+    description: string
+    bengaliDescription: string
+  }
   slug: string
   shortTitle: string
   subtitle: string
@@ -31,6 +36,7 @@ export interface CaseStudyDetail {
   myContributions: string[]
   techStackGrouped: CaseStudyTechStack
   screenshots?: {
+    gallery?: CaseStudyScreenshot[]
     platformShowcase?: CaseStudyScreenshot
     dashboards?: CaseStudyScreenshot[]
     aiIntelligence?: CaseStudyScreenshot[]
@@ -57,6 +63,155 @@ export interface CaseStudyDetail {
 }
 
 export const projectCaseStudies: Record<string, CaseStudyDetail> = {
+  'halal-sheba-natural-and-traditional-food-e-commerce': {
+  screenshots: {
+    gallery: [
+      {
+        id: 'halal-sheba-storefront-home',
+        title: 'Storefront & Combo Offers',
+        description: 'The customer homepage presents the honey combo offer, free-delivery promotion, product navigation, and entry point to the custom combo builder.',
+        src: '/projects/halal-sheba/storefront-home.png',
+        alt: 'Halal Sheba homepage showing the litchi and black seed honey combo offer and custom jaggery combo section',
+        badge: 'Customer Storefront',
+      },
+      {
+        id: 'halal-sheba-product-detail',
+        title: 'Product Details & Variant Selection',
+        description: 'Product photography, pack-size options, pricing, quantity controls, wishlist, and cart actions support the customer shopping experience.',
+        src: '/projects/halal-sheba/product-detail.png',
+        alt: 'Halal Sheba Sundarbans honey product page showing pack sizes, quantity selector, wishlist and purchase buttons',
+        badge: 'Product Experience',
+      },
+      {
+        id: 'halal-sheba-checkout',
+        title: 'Checkout & Payment Choices',
+        description: 'Order review and customer information sit alongside full-payment, 50% payment, and Cash on Delivery choices, with a clear pay-now and due-at-delivery summary. bKash uses manual Send Money and transaction verification.',
+        src: '/projects/halal-sheba/checkout.png',
+        alt: 'Halal Sheba checkout showing order review, empty customer fields, payment options and manual bKash payment summary',
+        badge: 'Checkout Workflow',
+      },
+      {
+        id: 'halal-sheba-admin-orders',
+        title: 'Administrative Order Management',
+        description: 'Order status, payment status, risk indicators, and operational actions in the administration workspace. Customer names, phone numbers, and order references have been redacted for privacy.',
+        src: '/projects/halal-sheba/admin-orders-redacted.webp',
+        alt: 'Halal Sheba administration order list with customer details and order references redacted',
+        badge: 'Administration',
+      },
+    ],
+  },
+  "slug": "halal-sheba-natural-and-traditional-food-e-commerce",
+  "shortTitle": "Halal Sheba",
+  "subtitle": "Built, migrated, and maintained end to end for a live Bangladeshi food business.",
+  "editorialIntro": {
+    "title": "Halal Sheba — Traditional Foods, Modern Commerce",
+    "description": "Halal Sheba is a live e-commerce store bringing natural and organic Bangladeshi foods—including Sundarban honey, date jaggery, ghee, cold-pressed oils, dry foods, and dates—to customers across Bangladesh. I built, migrated, and maintain the entire platform, connecting a Next.js storefront with a Laravel API, MySQL, flexible promotions, and a full administrative workspace.",
+    "bengaliDescription": "হালাল সেবা বাংলাদেশের প্রাকৃতিক ও অর্গানিক খাবারের একটি সচল ই-কমার্স প্ল্যাটফর্ম। Next.js, Laravel ও MySQL ব্যবহার করে আমি পুরো প্ল্যাটফর্ম তৈরি, মাইগ্রেশন ও নিয়মিত রক্ষণাবেক্ষণ করি। এতে বিকাশ ও ক্যাশ অন ডেলিভারি, কাস্টম কম্বো, ডেলিভারি অফার, বাংলা PDF ইনভয়েস এবং পূর্ণাঙ্গ অ্যাডমিন প্যানেল রয়েছে।"
+  },
+  "problemStatement": "A live food business needed dependable shopping, payment, delivery, and administrative workflows while its hosting and database were being migrated. New promotions also had to work alongside existing products and fixed combos, with accurate checkout pricing and protected customer information.",
+  "solutionStatement": "I developed and maintain a headless platform with a Next.js storefront on Vercel and a Laravel 12 REST API backed by MySQL on Nameflint cPanel hosting. The application combines flexible combos, district-based delivery pricing, manual bKash and COD payment workflows, order notifications with Bengali PDF invoices, and administrative tools for products, orders, couriers, and reports.",
+  "myRoleDescription": "Full-Stack Developer responsible for building, migrating, and maintaining the entire platform end to end: frontend, backend, database, deployment, live fixes, and ongoing feature development.",
+  "myContributions": [
+    "Built and maintain the Next.js storefront and Laravel 12 REST API, including frontend/backend integration and database operations.",
+    "Migrated the live backend from Render to Nameflint and PostgreSQL to MySQL with zero downtime, managing data migration, DNS cutover, SSL, and end-to-end verification. At cutover, 31 products, 10 categories, and combo offers were verified identical.",
+    "Built the Choose Any 3 KG Jaggery combo builder with live progress, eligible-variant rules, server-side weight checks, and delivery rules for combo-only and mixed carts.",
+    "Implemented configurable free-delivery promotions, stock controls, single-product combos, courier selection, and reporting fixes.",
+    "Delivered Gmail SMTP order alerts with Bengali mPDF invoices and fixed the silent checkout-notification failure.",
+    "Secured order tracking with phone and order reference together, added email password resets, and removed personal data from code and database.",
+    "Improved checkout payment summaries, responsive navigation, mobile search, language attributes, payment-method pages, and admin date filters.",
+    "Maintain catalogue images, frontend auto-deployment, backend releases, and API-level quote/checkout verification without disturbing real orders."
+  ],
+  "techStackGrouped": {
+    "frontend": [
+      "Next.js",
+      "React",
+      "Vercel"
+    ],
+    "backend": [
+      "Laravel 12",
+      "PHP 8.3",
+      "REST API",
+      "Session Authentication",
+      "CSRF Protection"
+    ],
+    "database": [
+      "MySQL",
+      "PostgreSQL → MySQL Migration"
+    ],
+    "integrations": [
+      "Nameflint cPanel",
+      "LiteSpeed",
+      "Domain & SSL",
+      "Gmail SMTP",
+      "mPDF",
+      "Bengali Fonts",
+      "GitHub",
+      "Frontend Auto-Deploy"
+    ]
+  },
+  "databaseArchitecture": {
+    "overview": "The live data layer was migrated from PostgreSQL on the previous Render setup to MySQL on Nameflint cPanel hosting. Cutover verification confirmed that 31 products, 10 categories, and combo offers matched the source data; this is a migration checkpoint, rather than a claim about the current catalogue size.",
+    "keyEntities": [
+      "Products, categories, and eligible product variants",
+      "Fixed, single-product, and flexible combo offers",
+      "Orders, payment selections, and delivery pricing",
+      "Courier selections and administrative reports"
+    ],
+    "schemaPrinciples": [
+      "Verify migrated catalogue and combo data before completing cutover.",
+      "Validate combo weight and variant eligibility on the server.",
+      "Keep checkout pricing consistent with promotions and cart composition.",
+      "Maintain frontend deployment on Vercel and backend deployment on Nameflint cPanel with domain and SSL management."
+    ]
+  },
+  "apiArchitecture": {
+    "overview": "The Next.js storefront communicates with a Laravel 12 REST API running PHP 8.3. The backend handles catalogue access, quote and checkout logic, combo eligibility, delivery pricing, order operations, and administrative workflows, using MySQL for persistence.",
+    "dataFlowSteps": [
+      "Customers select products or build an eligible 3 KG jaggery combo with live progress.",
+      "The backend validates variants and exact combo weight, then calculates district delivery fees and applicable promotions.",
+      "Checkout presents the amount payable now and the balance due at delivery for the selected payment method.",
+      "Order notifications use Gmail SMTP with a Bengali-font PDF invoice generated by mPDF.",
+      "Customers track orders using both their phone number and order reference; administrators manage orders, couriers, and reports."
+    ],
+    "authMethod": "Laravel session authentication with CSRF protection. Email-based password resets support account recovery; order tracking requires both phone number and order reference."
+  },
+  "challenges": [
+    {
+      "challenge": "Move a live backend and database across providers without interrupting the store.",
+      "solution": "Migrated Render to Nameflint and PostgreSQL to MySQL with zero downtime, including DNS and SSL setup. Verified 31 products, 10 categories, and combo offers after cutover."
+    },
+    {
+      "challenge": "Support mix-and-match jaggery bundles without breaking existing fixed combos or delivery pricing.",
+      "solution": "Implemented exact 3 KG server-side validation, eligible-variant rules, live builder progress, and free delivery for combo-only orders with standard delivery fees for mixed carts. Existing fixed combos continued working."
+    },
+    {
+      "challenge": "Make free-delivery promotions flexible while keeping order and profit calculations accurate.",
+      "solution": "Added admin controls for activation, minimum spend, and product scope, connected them to checkout, and corrected courier-cost estimation for free-delivery orders."
+    },
+    {
+      "challenge": "Checkout notifications were silently failing, leaving order emails unsent.",
+      "solution": "Fixed the notification trigger and delivered professional Gmail SMTP order alerts with attached mPDF invoices supporting Bengali typography."
+    },
+    {
+      "challenge": "Protect customer information while preserving useful tracking and account-recovery flows.",
+      "solution": "Required phone and order reference together for tracking, added password-reset emails, and removed personal data from code and database."
+    },
+    {
+      "challenge": "Release and verify ongoing changes safely on a live store.",
+      "solution": "Maintain Vercel frontend auto-deployment and cPanel backend releases, with API-level quote and checkout testing that avoids disturbing real orders."
+    }
+  ],
+  "finalResult": {
+    "summary": "Halal Sheba is a live, revenue-generating food store supported by a modern headless architecture. The delivered platform combines reliable order notifications and Bengali PDF invoices, flexible promotions designed to support larger baskets, accurate delivery workflows, and a more secure customer experience. I continue to maintain and extend it across frontend, backend, database, and deployment.",
+    "achievements": [
+      "Zero-downtime backend and database migration with verified catalogue parity at cutover.",
+      "Flexible 3 KG combos and configurable free-delivery promotions alongside existing fixed combos.",
+      "Reliable order alerts with Bengali PDF invoice attachments.",
+      "Customer tracking protected by phone and order reference verification.",
+      "Operational tools for stock, 10 courier options, reports, and ongoing platform maintenance."
+    ]
+  }
+},
   'ghorer-bazar-online-marketplace': {
     slug: 'ghorer-bazar-online-marketplace',
     shortTitle: 'Ghorer Bazar',
