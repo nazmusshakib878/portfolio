@@ -19,6 +19,33 @@ export type PortfolioProject = (typeof facts.projects)[number] & {
   clientDetails?: ClientProjectDetails
 }
 
+export type InternshipCardData = {
+  company: string
+  role: string
+  period: string
+  location: string
+  summary: string
+  outcomes: readonly string[]
+  technologies: readonly string[]
+  repositoryUrl?: string
+  certificateUrl?: string
+  projectName: string
+  projectDescription: string
+}
+
+const appstickInternship: InternshipCardData = {
+  ...facts.experience[0],
+  summary: 'Contributed to the Logistica transport, courier and supply-shipment management project, working on Laravel/PHP implementation and database-related tasks.',
+  outcomes: [
+    'Contributed to Laravel/PHP implementation and reusable application logic.',
+    'Performed database integrity checks and schema validation for shipment workflows.',
+    'Supported debugging and consignment workflow logic.',
+    'Worked in a team using Git and GitHub.',
+  ],
+  projectName: 'Logistica',
+  projectDescription: 'Transport & courier.',
+}
+
 const _projectDisplayOrder = [
   'NS ERP â€” Enterprise Resource Planning System',
   'Securex - CCTV & Security Service Management System',
@@ -96,6 +123,7 @@ const projects = [
 export const portfolioData = {
   ...facts,
   projects,
+  appstickInternship,
   navLinks: [
     ...facts.navLinks.slice(0, 5),
     { label: 'Code', href: '#opensource' },

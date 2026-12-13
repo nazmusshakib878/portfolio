@@ -3,74 +3,16 @@
 import { SectionHeader } from '@/components/ui/section-header'
 
 import { Accent } from '@/components/ui/accent'
-import { useState } from 'react'
 import {
-  ArrowUpRight,
-  BriefcaseBusiness,
-  CalendarDays,
-  Check,
-  Code2,
   Database,
-  FileCheck2,
   GitBranch,
-  MapPin,
   Server,
-  ShieldCheck,
   Wrench,
 } from 'lucide-react'
-import { SiGithub } from 'react-icons/si'
-import Link from 'next/link'
 import { Reveal } from '@/components/ui/reveal'
-import { portfolioData, projectSlug } from '@/data/portfolio'
-import { CertificateModal, type CertificateModalData } from '@/components/ui/certificate-modal'
+import { portfolioData } from '@/data/portfolio'
+import { InternshipCard } from '@/components/sections/internship-card'
 import { TeachingExperience } from '@/components/sections/teaching-experience'
-
-const responsibilityDomains = [
-  {
-    title: 'Laravel Backend Development',
-    description: 'Implemented server-side business logic and controller workflows using structured Laravel MVC architecture.',
-    icon: Server,
-  },
-  {
-    title: 'REST API & Logic Architecture',
-    description: 'Developed and maintained server-side workflows, data transformations, and reusable application modules.',
-    icon: Code2,
-  },
-  {
-    title: 'MySQL Database & Integrity',
-    description: 'Performed relational database schema validation, integrity checks, and SQL query verifications.',
-    icon: Database,
-  },
-  {
-    title: 'Debugging & Code Quality',
-    description: 'Assisted in identifying edge-case bugs, tracing application errors, and verifying overall system reliability.',
-    icon: Wrench,
-  },
-  {
-    title: 'Git Workflow & Team Collaboration',
-    description: 'Collaborated in an Agile team using Git branching conventions, pull request reviews, and repository discipline.',
-    icon: GitBranch,
-  },
-]
-
-const keyContributions = [
-  {
-    action: 'Built backend features using Laravel MVC architecture and reusable PHP service logic.',
-    category: 'Backend Development',
-  },
-  {
-    action: 'Performed relational database integrity checks to validate schema consistency across shipment workflows.',
-    category: 'Database Validation',
-  },
-  {
-    action: 'Assisted with debugging and troubleshooting to enhance server-side application reliability.',
-    category: 'Quality & Debugging',
-  },
-  {
-    action: 'Collaborated in an Agile team with Git branching discipline and peer code reviews.',
-    category: 'Team Workflow',
-  },
-]
 
 interface EngineeringStrength {
   number: string
@@ -151,10 +93,6 @@ const engineeringStrengths: EngineeringStrength[] = [
 ]
 
 export function ExperienceSection() {
-  const [activeCert, setActiveCert] = useState<CertificateModalData | null>(null)
-  const exp = portfolioData.experience[0]
-  const logisticaSlug = projectSlug('Logistica')
-
   return (
     <section id="experience" className="section section-cv relative overflow-hidden" aria-labelledby="experience-heading">
       <div className="shell relative">
@@ -165,209 +103,7 @@ export function ExperienceSection() {
 
         {/* Main Experience Showcase Card */}
         <div className="mt-14 lg:mt-16">
-          <Reveal>
-            <article className="experience-feature overflow-hidden rounded-[26px] border border-white/10 bg-[rgba(15,18,25,0.76)] backdrop-blur-xl transition duration-300 hover:border-[rgba(124,92,255,0.34)] hover:shadow-[0_24px_70px_rgba(0,0,0,0.3)]">
-              <div className="grid lg:grid-cols-[0.34fr_1fr]">
-                {/* Left Sidebar: Organization & Meta */}
-                <aside className="border-b border-white/10 bg-white/[0.025] p-6 sm:p-8 lg:border-b-0 lg:border-r lg:p-10 flex flex-col justify-between">
-                  <div>
-                    <div className="flex items-center justify-between gap-4">
-                      <span className="flex size-12 items-center justify-center rounded-2xl border border-[rgba(124,92,255,0.28)] bg-[rgba(124,92,255,0.1)] text-[#aa96ff]">
-                        <BriefcaseBusiness aria-hidden="true" size={21} />
-                      </span>
-                      <span className="display text-2xl font-semibold text-white/25">01</span>
-                    </div>
-
-                    <div className="mt-8">
-                      <span className="rounded-full border border-[rgba(43,217,181,0.25)] bg-[rgba(43,217,181,0.08)] px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[#69e6cd]">
-                        Software Firm Internship
-                      </span>
-                      <h3 className="display mt-3 text-2xl font-bold text-[#f2f3f7]">
-                        {exp.company}
-                      </h3>
-                      <p className="mt-1 text-[15px] font-medium text-[#c4b8ff]">
-                        {exp.role}
-                      </p>
-                    </div>
-
-                    <div className="mt-8 space-y-4 border-t border-white/[0.08] pt-6">
-                      <div className="flex items-start gap-3">
-                        <CalendarDays className="mt-0.5 shrink-0 text-[#69e6cd]" size={16} aria-hidden="true" />
-                        <div>
-                          <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">Duration</p>
-                          <p className="mt-0.5 text-[15px] text-[#d9dee7]">{exp.period}</p>
-                        </div>
-                      </div>
-
-                      <div className="flex items-start gap-3">
-                        <MapPin className="mt-0.5 shrink-0 text-[#69e6cd]" size={16} aria-hidden="true" />
-                        <div>
-                          <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">Location</p>
-                          <p className="mt-0.5 text-[15px] text-[#d9dee7]">{exp.location}</p>
-                        </div>
-                      </div>
-
-                      {exp.certificateUrl && (
-                        <div className="flex items-start gap-3">
-                          <FileCheck2 className="mt-0.5 shrink-0 text-[#fbbf24]" size={16} aria-hidden="true" />
-                          <div>
-                            <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">Certification</p>
-                            <a
-                              href={exp.certificateUrl}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="mt-0.5 inline-flex items-center gap-1 text-xs font-semibold text-[#fde68a] hover:underline"
-                            >
-                              <span>Verified Certificate</span>
-                              <ArrowUpRight size={11} />
-                            </a>
-                          </div>
-                        </div>
-                      )}
-                    </div>
-                  </div>
-
-                  {/* Project Anchor in Sidebar */}
-                  <div className="mt-8 rounded-2xl border border-white/[0.08] bg-black/40 p-4">
-                    <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">Assigned Project</p>
-                    <p className="mt-1 text-[15px] font-semibold text-[#f2f3f7]">Logistica Platform</p>
-                    <p className="mt-1 text-[15px] text-[#9aa6b7] leading-relaxed">
-                      Transport &amp; courier supply management system.
-                    </p>
-                    <Link
-                      href={`/projects/${logisticaSlug}`}
-                      className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-[#69e6cd] hover:underline"
-                    >
-                      <span>Read Case Study</span>
-                      <ArrowUpRight size={12} />
-                    </Link>
-                  </div>
-                </aside>
-
-                {/* Right Content Area: Roles, Responsibilities & Contributions */}
-                <div className="p-6 sm:p-8 lg:p-10 lg:pl-12">
-                  <div className="border-b border-white/[0.08] pb-6">
-                    <p className="eyebrow text-[#69e6cd]">Role Overview</p>
-                    <h4 className="display mt-2 text-2xl sm:text-3xl font-semibold text-[#f2f3f7]">
-                      {exp.role} &middot; <span className="text-[#aeb6c3] font-normal">{exp.company}</span>
-                    </h4>
-                    <p className="muted mt-4 max-w-3xl text-[15px] sm:text-base leading-7">
-                      {exp.summary}
-                    </p>
-                  </div>
-
-                  {/* 1. Responsibilities Breakdown */}
-                  <div className="mt-8">
-                    <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">
-                      Core Engineering Responsibilities
-                    </p>
-                    <div className="mt-4 grid gap-3 sm:grid-cols-2">
-                      {responsibilityDomains.map((resp) => {
-                        const RespIcon = resp.icon
-                        return (
-                          <div
-                            key={resp.title}
-                            className="flex items-start gap-3.5 rounded-xl border border-white/[0.07] bg-white/[0.02] p-4 transition hover:border-white/15 hover:bg-white/[0.035]"
-                          >
-                            <span className="flex size-8 shrink-0 items-center justify-center rounded-lg border border-[rgba(43,217,181,0.25)] bg-[rgba(43,217,181,0.08)] text-[#2bd9b5]">
-                              <RespIcon size={16} />
-                            </span>
-                            <div>
-                              <h5 className="text-xs font-semibold text-[#f2f3f7]">{resp.title}</h5>
-                              <p className="mt-1 text-[15px] text-[#9aa6b7] leading-relaxed">{resp.description}</p>
-                            </div>
-                          </div>
-                        )
-                      })}
-                    </div>
-                  </div>
-
-                  {/* 2. Key Contributions Area */}
-                  <div className="mt-8 rounded-2xl border border-[rgba(124,92,255,0.2)] bg-[rgba(17,15,27,0.6)] p-5 sm:p-6">
-                    <div className="flex items-center gap-2 text-[#aa96ff]">
-                      <ShieldCheck size={16} />
-                      <p className="text-xs font-semibold uppercase tracking-wider">
-                        Key Technical Contributions
-                      </p>
-                    </div>
-
-                    <div className="mt-4 space-y-2.5">
-                      {keyContributions.map((contrib, cIdx) => (
-                        <div
-                          key={cIdx}
-                          className="flex items-start gap-3 rounded-xl border border-white/[0.06] bg-black/30 p-3 text-xs leading-relaxed text-[#d9dee7]"
-                        >
-                          <Check size={14} className="mt-0.5 shrink-0 text-[#aa96ff]" aria-hidden="true" />
-                          <div>
-                            <span className="font-medium text-[#f2f3f7]">{contrib.action}</span>
-                            <span className="ml-2 rounded border border-white/10 bg-white/[0.03] px-1.5 py-0.5 text-sm text-[#aeb6c3]">
-                              {contrib.category}
-                            </span>
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-
-                  {/* 3. Tech Stack & Repository Links */}
-                  <div className="mt-8 flex flex-col gap-5 border-t border-white/10 pt-6 sm:flex-row sm:items-center sm:justify-between">
-                    <div>
-                      <p className="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">
-                        Technologies Used
-                      </p>
-                      <ul aria-label="Technologies used" className="flex flex-wrap gap-1.5">
-                        {exp.technologies.map((tech) => (
-                          <li
-                            key={tech}
-                            className="rounded-md border border-[rgba(43,217,181,0.2)] bg-[rgba(43,217,181,0.06)] px-2.5 py-1 text-xs font-semibold uppercase tracking-wider text-[#69e6cd]"
-                          >
-                            {tech}
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-
-                    <div className="flex flex-wrap items-center gap-2.5 shrink-0">
-                      {exp.certificateUrl && (
-                        <button
-                          type="button"
-                          onClick={() =>
-                            setActiveCert({
-                              title: 'Laravel 1-Month Industrial Training Program',
-                              provider: exp.company || 'Appstick Tech Firm',
-                              program: 'Industrial Training Program',
-                              issued: '4 March 2026',
-                              imageUrl: exp.certificateUrl || '/certificates/appstick-laravel-training-certificate.png',
-                              downloadName: 'appstick-laravel-training-certificate.png',
-                            })
-                          }
-                          className="button min-h-10 rounded-xl border-[rgba(251,191,36,0.3)] bg-[rgba(251,191,36,0.06)] px-4 text-xs font-semibold text-[#fde68a] transition hover:border-[rgba(251,191,36,0.5)] hover:bg-[rgba(251,191,36,0.12)] hover:text-white cursor-pointer active:scale-95"
-                        >
-                          <FileCheck2 size={13} className="text-[#fbbf24]" /> View Certificate <ArrowUpRight size={13} />
-                        </button>
-                      )}
-                      {exp.repositoryUrl && (
-                        <a
-                          className="button min-h-10 rounded-xl border-white/15 bg-white/[0.03] px-4 text-xs font-semibold text-[#f2f3f7] hover:border-white/30"
-                          href={exp.repositoryUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                        >
-                          <SiGithub size={13} /> View Repository <ArrowUpRight size={13} />
-                        </a>
-                      )}
-                      <Link
-                        className="button primary min-h-10 rounded-xl px-4 text-xs font-semibold"
-                        href={`/projects/${logisticaSlug}`}
-                      >
-                        Case Study <ArrowUpRight size={13} />
-                      </Link>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </article>
-          </Reveal>
+          <InternshipCard data={portfolioData.appstickInternship} />
         </div>
 
         {/* 4 Upgraded Engineering Strengths Cards */}
@@ -440,11 +176,6 @@ export function ExperienceSection() {
         <TeachingExperience />
       </div>
 
-      <CertificateModal
-        isOpen={!!activeCert}
-        onClose={() => setActiveCert(null)}
-        certificate={activeCert}
-      />
     </section>
   )
 }
