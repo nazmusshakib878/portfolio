@@ -1,5 +1,6 @@
 'use client'
 
+import { Accent } from '@/components/ui/accent'
 import { useRef } from 'react'
 import { ArrowLeft, ArrowRight, ArrowUpRight, Sparkles } from 'lucide-react'
 import { SiGithub } from 'react-icons/si'
@@ -22,11 +23,11 @@ export function ProjectSlider() {
         <Reveal>
           <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <p className="eyebrow">01 / Featured Case Studies</p>
+              <p className="eyebrow">Featured Case Studies</p>
               <h2 className="display mt-3 text-[clamp(2.2rem,4vw,4rem)] font-semibold text-[#f2f3f7]">
-                Featured <span className="text-[#9aa6b7]">Case Studies</span>
+                Featured <Accent>Case Studies</Accent>
               </h2>
-              <p className="muted mt-3 max-w-xl text-sm leading-6">
+              <p className="muted mt-3 max-w-xl text-[15px] leading-6">
                 Real-world web applications and systems engineered with Laravel, Next.js, and practical AI integrations.
               </p>
             </div>
@@ -83,7 +84,7 @@ export function ProjectSlider() {
                 <Sparkles size={28} className="text-[#aa96ff]" aria-hidden="true" />
               </span>
             </div>
-            <span className="absolute bottom-4 left-5 flex items-center gap-1.5 rounded-full border border-[rgba(170,150,255,0.3)] bg-[#080a10]/85 px-3 py-1 text-[9px] font-semibold uppercase tracking-[0.14em] text-[#c4b8ff] backdrop-blur-md">
+            <span className="absolute bottom-4 left-5 flex items-center gap-1.5 rounded-full border border-[rgba(170,150,255,0.3)] bg-[#080a10]/85 px-3 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-[#c4b8ff] backdrop-blur-md">
               <span className="size-1.5 rounded-full bg-[#aa96ff]" />
               Currently Building
             </span>
@@ -95,21 +96,21 @@ export function ProjectSlider() {
               <h3 className="display mt-2 text-2xl font-semibold text-[#f2f3f7]">
                 Full-Stack &amp; AI Systems
               </h3>
-              <p className="muted mt-3 text-xs leading-6 sm:text-sm">
+              <p className="muted mt-3 text-[15px] leading-6 sm:text-[15px]">
                 Architecting modern full-stack web applications connecting high-throughput Laravel &amp; MySQL services to Next.js 16 App Router interfaces with real-time AI reasoning workflows.
               </p>
             </div>
 
             <div className="mt-5 border-t border-white/[0.07] pt-3.5">
-              <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#747b8b]">
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-slate-400">
                 Target Architecture
               </p>
               <ul className="mt-2 flex flex-wrap gap-1.5">
-                <li className="rounded-md border border-[rgba(170,150,255,0.28)] bg-[rgba(170,150,255,0.07)] px-2.5 py-0.5 text-[11px] font-medium text-[#c4b5fd]">Next.js 16</li>
-                <li className="rounded-md border border-[rgba(240,83,64,0.28)] bg-[rgba(240,83,64,0.07)] px-2.5 py-0.5 text-[11px] font-medium text-[#ff9c90]">Laravel 12</li>
-                <li className="rounded-md border border-[rgba(170,150,255,0.28)] bg-[rgba(170,150,255,0.07)] px-2.5 py-0.5 text-[11px] font-medium text-[#c4b5fd]">AI APIs</li>
-                <li className="rounded-md border border-white/10 bg-white/[0.03] px-2.5 py-0.5 text-[11px] font-medium text-[#d9dee7]">TypeScript</li>
-                <li className="rounded-md border border-[rgba(43,217,181,0.28)] bg-[rgba(43,217,181,0.07)] px-2.5 py-0.5 text-[11px] font-medium text-[#69e6cd]">MySQL</li>
+                <li className="rounded-md border border-[rgba(170,150,255,0.28)] bg-[rgba(170,150,255,0.07)] px-2.5 py-0.5 text-xs font-medium text-[#c4b5fd]">Next.js 16</li>
+                <li className="rounded-md border border-[rgba(240,83,64,0.28)] bg-[rgba(240,83,64,0.07)] px-2.5 py-0.5 text-xs font-medium text-[#ff9c90]">Laravel 12</li>
+                <li className="rounded-md border border-[rgba(170,150,255,0.28)] bg-[rgba(170,150,255,0.07)] px-2.5 py-0.5 text-xs font-medium text-[#c4b5fd]">AI APIs</li>
+                <li className="rounded-md border border-white/10 bg-white/[0.03] px-2.5 py-0.5 text-xs font-medium text-[#d9dee7]">TypeScript</li>
+                <li className="rounded-md border border-[rgba(43,217,181,0.28)] bg-[rgba(43,217,181,0.07)] px-2.5 py-0.5 text-xs font-medium text-[#69e6cd]">MySQL</li>
               </ul>
               <div className="mt-4 flex items-center gap-2 text-xs font-semibold text-[#aeb6c3]">
                 <span className="size-2 rounded-full bg-[#aa96ff]" />
@@ -136,7 +137,7 @@ export function ProjectSlider() {
                 <SiGithub aria-hidden size={38} />
               </span>
             </div>
-            <span className="absolute bottom-4 left-5 rounded-full border border-[rgba(43,217,181,0.22)] bg-[#080a10]/75 px-3 py-1.5 text-[9px] font-semibold uppercase tracking-[0.14em] text-[#69e6cd] backdrop-blur-md">
+            <span className="absolute bottom-4 left-5 rounded-full border border-[rgba(43,217,181,0.22)] bg-[#080a10]/75 px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#69e6cd] backdrop-blur-md">
               Repository Collection
             </span>
             <ArrowUpRight
@@ -147,7 +148,7 @@ export function ProjectSlider() {
           <div>
             <p className="eyebrow">More on GitHub</p>
             <h3 className="display mt-4 text-3xl font-semibold text-[#f2f3f7]">Other Projects</h3>
-            <p className="muted mt-4 text-xs leading-6 sm:text-sm">
+            <p className="muted mt-4 text-[15px] leading-6 sm:text-[15px]">
               Explore open-source repositories, academic coursework implementations, and backend utilities on GitHub.
             </p>
             <span className="button min-h-10 mt-6 rounded-xl text-xs font-semibold">

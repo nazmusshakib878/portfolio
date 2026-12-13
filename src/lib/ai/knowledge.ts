@@ -1,4 +1,5 @@
 import { portfolioData, projectSlug } from '@/data/portfolio'
+import { siteStats } from '@/data/siteStats'
 import { socialLinks } from '@/constants/social-links'
 import type { ProjectCardData, ResumeCardData, SkillCategoryData, ContactDirectData } from '@/types/ai'
 
@@ -12,7 +13,6 @@ export function getSystemPrompt(): string {
     phone,
     availability,
     academicStatus,
-    currentCgpa,
     resumeHref,
     githubUrl,
     skills,
@@ -114,7 +114,7 @@ Facebook: ${socialLinks.facebook}
 LinkedIn: ${socialLinks.linkedin}
 GitHub: ${githubUrl}
 Availability: ${availability}
-Education: ${academicStatus} at Northern University of Business and Technology Khulna. Current reported CGPA: ${currentCgpa} / 4.00; this is not represented as a published final result.
+Education: ${academicStatus} at Northern University of Business and Technology Khulna. Current reported CGPA: ${siteStats.cgpa}; this is not represented as a published final result.
 Experience: Backend Developer Intern at Appstick Tech Firm (${portfolioData.experience[0]?.period || 'Feb 2026 – Mar 2026'}, Khulna)
 Resume Link: ${resumeHref}
 
@@ -171,7 +171,7 @@ export function getResumeCardData(): ResumeCardData {
   return {
     name: portfolioData.name,
     role: portfolioData.primaryRole,
-    cgpa: portfolioData.currentCgpa,
+    cgpa: siteStats.cgpa,
     degree: primaryDegree?.title || 'BSc in CSE',
     institution: primaryDegree?.institution || 'Northern University of Business and Technology Khulna',
     academicStatus: portfolioData.academicStatus,

@@ -1,4 +1,5 @@
 export const socialLinks = {
+  x: 'https://x.com/NazmusS67009462',
   linkedin:
     'https://www.linkedin.com/in/mdnazmusshakib878/',
 

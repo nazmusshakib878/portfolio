@@ -1,43 +1,26 @@
+import { SectionHeader } from '@/components/ui/section-header'
+import { Accent } from '@/components/ui/accent'
 import Link from 'next/link'
 import {
   ArrowRight,
   ArrowUpRight,
-  BookOpen,
   Calendar,
   Clock,
   Sparkles,
 } from 'lucide-react'
 import { Reveal } from '@/components/ui/reveal'
-import { getFeaturedBlogPosts } from '@/data/blog-posts'
+import { getAllBlogPosts } from '@/data/blog-posts'
 
 export function TechnicalWritingSection() {
-  const featuredPosts = getFeaturedBlogPosts(3)
+  const featuredPosts = getAllBlogPosts().slice(0, 3)
+  if (!featuredPosts.length) return null
 
   return (
-    <section id="writing" className="section section-cv relative overflow-hidden">
+    <section id="writing" className="section section-cv relative overflow-hidden" aria-labelledby="writing-heading">
       <div className="shell relative">
         {/* Section Header */}
         <Reveal>
-          <div className="grid gap-7 lg:grid-cols-[.32fr_1fr] lg:items-end">
-            <div>
-              <p className="eyebrow">12 / Technical Writing</p>
-              <p className="muted mt-4 max-w-[14rem] text-sm leading-6">
-                Practical notes and engineering insights from building real-world software.
-              </p>
-            </div>
-            <div>
-              <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-3 py-1 text-xs font-semibold text-[#d9dee7] mb-3">
-                <BookOpen size={13} className="text-[#c4b5fd]" />
-                <span>Engineering Notes &amp; Articles</span>
-              </div>
-              <h2 className="display max-w-[900px] text-[clamp(2.6rem,4.8vw,4.8rem)] font-semibold text-[#f2f3f7]">
-                Technical <span className="text-[#9aa6b7]">Writing.</span>
-              </h2>
-              <p className="muted mt-3 max-w-2xl text-sm sm:text-base leading-relaxed">
-                Practical notes and engineering insights from the technologies I use to build real-world applications.
-              </p>
-            </div>
-          </div>
+          <SectionHeader id="writing-heading" label="Technical Writing" title={<>Technical <Accent>Writing.</Accent></>} subtitle="Practical notes and engineering insights from building real-world software." />
         </Reveal>
 
         {/* 3 Featured Article Cards Grid */}
@@ -51,16 +34,16 @@ export function TechnicalWritingSection() {
                 <div>
                   {/* Top Metadata Row: Category Badge + Reading Time + Draft Review Indicator */}
                   <div className="flex items-center justify-between gap-3">
-                    <span className="rounded-full border border-[rgba(168,130,255,0.3)] bg-[rgba(168,130,255,0.08)] px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-[#c4b5fd]">
+                    <span className="rounded-full border border-[rgba(168,130,255,0.3)] bg-[rgba(168,130,255,0.08)] px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[#c4b5fd]">
                       {post.category}
                     </span>
-                    <span className="font-mono text-xs text-[#aeb6c3]">
+                    <span className="font-mono text-sm text-[#aeb6c3]">
                       0{idx + 1}
                     </span>
                   </div>
 
                   {/* Date & Reading Time */}
-                  <div className="mt-4 flex items-center gap-3 text-xs text-[#747b8b]">
+                  <div className="mt-4 flex items-center gap-3 text-xs text-slate-400">
                     <span className="inline-flex items-center gap-1.5 text-[#aeb6c3]">
                       <Calendar size={12} className="text-[#69e6cd]" aria-hidden="true" />
                       <span>{post.formattedDate}</span>
@@ -80,7 +63,7 @@ export function TechnicalWritingSection() {
                   </h3>
 
                   {/* Summary */}
-                  <p className="muted mt-2.5 text-xs sm:text-sm leading-relaxed line-clamp-3">
+                  <p className="muted mt-2.5 text-[15px] sm:text-[15px] leading-relaxed line-clamp-3">
                     {post.summary}
                   </p>
                 </div>
@@ -91,7 +74,7 @@ export function TechnicalWritingSection() {
                     {post.tags.map((tag) => (
                       <span
                         key={tag}
-                        className="rounded-md border border-white/[0.08] bg-white/[0.025] px-2 py-0.5 text-[10.5px] font-medium text-[#d9dee7]"
+                        className="rounded-md border border-white/[0.08] bg-white/[0.025] px-2 py-0.5 text-xs font-medium text-[#d9dee7]"
                       >
                         {tag}
                       </span>
@@ -101,7 +84,7 @@ export function TechnicalWritingSection() {
                   {/* Read Article Button */}
                   <div className="mt-5 flex items-center justify-between">
                     {post.isDraft && (
-                      <span className="inline-flex items-center gap-1 text-[10px] font-mono text-[#aeb6c3]">
+                      <span className="inline-flex items-center gap-1 text-sm text-[#aeb6c3]">
                         <span className="size-1.5 rounded-full bg-[#f59e0b]" />
                         <span>Draft for Review</span>
                       </span>
@@ -129,10 +112,10 @@ export function TechnicalWritingSection() {
                 <Sparkles size={16} />
               </span>
               <div>
-                <p className="text-xs font-semibold text-[#f2f3f7]">
+                <p className="text-[15px] font-semibold text-[#f2f3f7]">
                   Looking for more engineering insights and tutorials?
                 </p>
-                <p className="text-[11px] text-[#aeb6c3] mt-0.5">
+                <p className="text-[15px] text-[#aeb6c3] mt-0.5">
                   Browse the complete technical writing index and categories.
                 </p>
               </div>

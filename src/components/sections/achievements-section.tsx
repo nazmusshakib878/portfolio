@@ -1,348 +1,128 @@
 'use client'
 
-import { useState } from 'react'
-import {
-  ArrowUpRight,
-  Award,
-  BookOpen,
-  Check,
-  Code2,
-  FileCheck2,
-  FileText,
-  GraduationCap,
-  Sparkles,
-} from 'lucide-react'
-import { Reveal } from '@/components/ui/reveal'
+import { Accent } from '@/components/ui/accent'
+import { useEffect, useRef, useState, type ComponentType } from 'react'
+import { motion, useInView, useReducedMotion } from 'motion/react'
+import { ArrowUpRight, Award, BookOpen, ChevronDown, Code2, GraduationCap } from 'lucide-react'
 import { portfolioData } from '@/data/portfolio'
-import { CertificateModal, type CertificateModalData } from '@/components/ui/certificate-modal'
+import { siteStats } from '@/data/siteStats'
+import { SectionHeader } from '@/components/ui/section-header'
+import styles from './education-bento.module.css'
 
-export function AchievementsSection() {
-  const [activeCert, setActiveCert] = useState<CertificateModalData | null>(null)
-  const cert = portfolioData.certifications[0]
-  const bootcampCert = portfolioData.certifications.find((c) => c.provider.includes('Programming Hero')) || portfolioData.certifications[1]
-  const bsc = portfolioData.education.find((e) => e.type === 'degree')
-  const hsc = portfolioData.education.find((e) => e.title.includes('Higher Secondary'))
-  const ssc = portfolioData.education.find((e) => e.title.includes('Secondary School'))
-  const publications = portfolioData.publications
+type Icon = ComponentType<{ size?: number; 'aria-hidden'?: boolean }>
+type EducationCard = {
+  id: 'degree' | 'training' | 'research' | 'bootcamp' | 'school'
+  category: string
+  title: string
+  icon: Icon
+  value: number
+  decimals?: number
+  prefix?: string
+  suffix: string
+  description: string
+  details: string[]
+  chips?: string[]
+  links?: { label: string; href: string; ariaLabel: string }[]
+  schoolResults?: { label: string; institution: string; grade: string }[]
+}
 
+const degree = portfolioData.education.find((item) => item.type === 'degree')
+const hsc = portfolioData.education.find((item) => item.title.includes('Higher Secondary'))
+const ssc = portfolioData.education.find((item) => item.title.includes('Secondary School'))
+const training = portfolioData.certifications.find((item) => item.title.includes('PHP (Laravel)'))
+const bootcamp = portfolioData.certifications.find((item) => item.provider.includes('Programming Hero'))
+
+// Every metric and link is derived from the existing portfolio data.
+const cards: EducationCard[] = [
+  ...(degree && siteStats.cgpa ? [{
+    id: 'degree' as const, category: 'Undergraduate degree', title: 'BSc in Computer Science & Engineering', icon: GraduationCap,
+    value: Number.parseFloat(siteStats.cgpa), decimals: 2, suffix: ` / ${siteStats.cgpa.split('/')[1]?.trim() ?? ''}`,
+    description: degree.institution,
+    details: [degree.academicExaminations && `Academic examinations: ${degree.academicExaminations}.`, degree.thesis && `Thesis: ${degree.thesis}.`, degree.finalResult && `Final result: ${degree.finalResult}.`].filter((detail): detail is string => Boolean(detail)),
+    chips: degree.coursework?.slice(0, 4),
+  }] : []),
+  ...(training ? [{
+    id: 'training' as const, category: 'Professional training', title: 'Laravel Training', icon: Code2,
+    value: Number.parseFloat(siteStats.training), suffix: ' Hours',
+    description: 'EDGE Project, Bangladesh Computer Council & Khulna University.',
+    details: [training.program, training.provider, training.duration, ...(training.topics ?? [])].filter((detail): detail is string => Boolean(detail)),
+    links: [
+      { label: 'View Certificate', href: training.verifyUrl, ariaLabel: 'View and verify the Laravel training certificate' },
+      ...(training.certificateUrl ? [{ label: 'Certificate image', href: training.certificateUrl, ariaLabel: 'View the Laravel training certificate image' }] : []),
+    ],
+  }] : []),
+  ...(bootcamp?.duration ? [{
+    id: 'bootcamp' as const, category: 'Web development', title: '21 Days of Code', icon: Award,
+    value: Number.parseInt(bootcamp.duration, 10), suffix: '',
+    description: `${bootcamp.provider} web development bootcamp.`,
+    details: [bootcamp.program, ...(bootcamp.topics ?? [])].filter((detail): detail is string => Boolean(detail)),
+    links: [{ label: 'View Certificate', href: bootcamp.verifyUrl, ariaLabel: 'View the Programming Hero bootcamp certificate' }],
+  }] : []),
+  ...(hsc?.cgpa && ssc?.cgpa ? [{
+    id: 'school' as const, category: 'School results', title: 'SSC & HSC', icon: BookOpen,
+    value: Number.parseFloat(ssc.cgpa), decimals: 2, prefix: 'GPA ', suffix: ` / ${ssc.cgpa.split('/')[1]?.trim() ?? ''}`,
+    description: 'Science group results in both secondary examinations.',
+    details: [`SSC: ${ssc.year} · ${ssc.location}.`, `HSC: ${hsc.year} · ${hsc.location}.`],
+    schoolResults: [{ label: 'SSC', institution: ssc.institution, grade: ssc.cgpa }, { label: 'HSC', institution: hsc.institution, grade: hsc.cgpa }],
+  }] : []),
+]
+
+function CountUp({ value, decimals = 0, pad = false }: { value: number; decimals?: number; pad?: boolean }) {
+  const ref = useRef<HTMLSpanElement>(null)
+  const visible = useInView(ref, { once: true, amount: 0.5 })
+  const reducedMotion = useReducedMotion()
+  const [current, setCurrent] = useState(0)
+  useEffect(() => {
+    if (!visible || reducedMotion) return
+    let frame = 0
+    const start = performance.now()
+    const tick = (now: number) => {
+      const progress = Math.min((now - start) / 1000, 1)
+      setCurrent(value * (1 - (1 - progress) ** 3))
+      if (progress < 1) frame = requestAnimationFrame(tick)
+    }
+    frame = requestAnimationFrame(tick)
+    return () => cancelAnimationFrame(frame)
+  }, [visible, reducedMotion, value])
+  const formatted = (reducedMotion ? value : current).toFixed(decimals)
+  return <span ref={ref}>{pad ? formatted.padStart(2, '0') : formatted}</span>
+}
+
+function BentoCard({ card, expanded, onToggle }: { card: EducationCard; expanded: boolean; onToggle: () => void }) {
+  const Icon = card.icon
   return (
-    <section id="achievements" className="section section-cv relative overflow-hidden">
-      <div className="shell relative">
-        {/* Section Header */}
-        <Reveal>
-          <div className="grid gap-7 lg:grid-cols-[.32fr_1fr] lg:items-end">
-            <div>
-              <p className="eyebrow">06 / Milestones</p>
-              <p className="muted mt-4 max-w-[14rem] text-sm leading-6">
-                Academic records, specialized training certifications, and research publications.
-              </p>
-            </div>
-            <div>
-              <h2 className="display max-w-[900px] text-[clamp(2.6rem,4.8vw,4.8rem)] font-semibold text-[#f2f3f7]">
-                Academic excellence &amp; <span className="text-[#9aa6b7]">technical milestones.</span>
-              </h2>
-            </div>
-          </div>
-        </Reveal>
+    <div className={styles.card} onClick={(event) => { if (!(event.target as HTMLElement).closest('a, button')) onToggle() }}>
+      <div className={styles.cardHeader}><span className={styles.icon}><Icon size={20} aria-hidden /></span><p>{card.category}</p></div>
+      <h3>{card.title}</h3>
+      <p className={styles.metric}><span>{card.prefix}</span><CountUp value={card.value} decimals={card.decimals} pad={card.id === 'research'} /><span>{card.suffix}</span></p>
+      {card.id === 'degree' && <p className={styles.metricCaption}>Current reported CGPA</p>}
+      <p className={styles.description}>{card.description}</p>
+      {card.schoolResults && <ul className={styles.schoolResults}>{card.schoolResults.map((result) => <li key={result.label}><strong>{result.label}</strong><span>{result.institution}</span><span className={styles.schoolGrade}>GPA {result.grade}</span></li>)}</ul>}
+      {card.chips && <ul className={styles.chips} aria-label="Selected coursework">{card.chips.map((chip) => <li key={chip}>{chip}</li>)}</ul>}
+      {card.links && <div className={styles.links}>{card.links.map((link) => <a key={link.href} href={link.href} target="_blank" rel="noopener noreferrer" aria-label={link.ariaLabel}>{link.label}<ArrowUpRight size={15} aria-hidden="true" /></a>)}</div>}
+      <button type="button" className={styles.expand} aria-expanded={expanded} aria-controls={`education-details-${card.id}`} onClick={onToggle}><span>{expanded ? 'Less detail' : 'More detail'}</span><ChevronDown size={17} aria-hidden="true" className={expanded ? styles.chevronOpen : ''} /></button>
+      <div className={styles.details} id={`education-details-${card.id}`} hidden={!expanded}><ul>{card.details.map((detail) => <li key={detail}>{detail}</li>)}</ul></div>
+    </div>
+  )
+}
 
-        {/* 6 Achievement Cards Grid */}
-        <div className="mt-14 space-y-6 lg:mt-16">
-          {/* Top Row: 2 Major Featured Pillars (Undergraduate BSc + 80h Laravel Training) */}
-          <Reveal>
-            <div className="grid gap-6 lg:grid-cols-2">
-              {/* 01: Current CGPA (BSc CSE) */}
-              <article className="group flex h-full flex-col justify-between rounded-[26px] border border-[rgba(43,217,181,0.25)] bg-[rgba(15,22,25,0.75)] p-6 sm:p-8 backdrop-blur-xl transition duration-300 hover:-translate-y-1 hover:border-[rgba(43,217,181,0.45)] hover:shadow-[0_20px_50px_rgba(43,217,181,0.12)]">
-                <div>
-                  <div className="flex items-center justify-between gap-4">
-                    <div className="flex items-center gap-3">
-                      <span className="flex size-11 items-center justify-center rounded-xl border border-[rgba(43,217,181,0.3)] bg-[rgba(43,217,181,0.1)] text-[#69e6cd] transition duration-300 group-hover:scale-105">
-                        <GraduationCap size={22} aria-hidden="true" />
-                      </span>
-                      <div>
-                        <span className="text-[10px] font-bold uppercase tracking-wider text-[#69e6cd]">
-                          Academic Standing &middot; Milestone 01
-                        </span>
-                        <h3 className="display text-xl font-bold text-[#f2f3f7] group-hover:text-white transition">
-                          Current Undergraduate CGPA
-                        </h3>
-                      </div>
-                    </div>
-                    <span className="display text-2xl font-bold text-white/20">01</span>
-                  </div>
+function TimelineItem({ card, index, expanded, onToggle, reducedMotion }: { card: EducationCard; index: number; expanded: boolean; onToggle: () => void; reducedMotion: boolean | null }) {
+  return <motion.li className={`${styles.item} ${styles[card.id]}`} initial={reducedMotion ? false : { opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: 0.4, delay: reducedMotion ? 0 : index * 0.07 }}><span className={styles.timelineDot} aria-hidden="true" /><BentoCard card={card} expanded={expanded} onToggle={onToggle} /></motion.li>
+}
 
-                  {/* Highlight Value Display */}
-                  <div className="mt-6 flex flex-wrap items-baseline gap-3 rounded-2xl border border-[rgba(43,217,181,0.2)] bg-[rgba(43,217,181,0.04)] p-4 sm:p-5">
-                    <span className="display text-3xl sm:text-4xl font-bold text-[#69e6cd]">
-                      {portfolioData.currentCgpa}
-                    </span>
-                    <span className="text-xs font-semibold text-[#d9dee7]">
-                      BSc in Computer Science &amp; Engineering
-                    </span>
-                  </div>
-
-                  <p className="muted mt-4 text-xs sm:text-sm leading-relaxed">
-                    {bsc?.institution} &middot; Academic examinations completed; final thesis in progress; final result awaiting publication. Current reported CGPA: {portfolioData.currentCgpa}. Maintaining strong performance with a curriculum centered around distributed databases, software architecture, and algorithms.
-                  </p>
-                </div>
-
-                <div className="mt-6 flex flex-wrap gap-2 border-t border-white/[0.08] pt-4">
-                  {bsc?.coursework?.map((course) => (
-                    <span
-                      key={course}
-                      className="rounded-md border border-white/[0.08] bg-white/[0.025] px-2.5 py-1 text-[10.5px] font-medium text-[#d9dee7]"
-                    >
-                      {course}
-                    </span>
-                  ))}
-                </div>
-              </article>
-
-              {/* 04: Professional Laravel Training */}
-              <article className="group flex h-full flex-col justify-between rounded-[26px] border border-[rgba(240,83,64,0.25)] bg-[rgba(25,16,18,0.75)] p-6 sm:p-8 backdrop-blur-xl transition duration-300 hover:-translate-y-1 hover:border-[rgba(240,83,64,0.45)] hover:shadow-[0_20px_50px_rgba(240,83,64,0.12)]">
-                <div>
-                  <div className="flex items-center justify-between gap-4">
-                    <div className="flex items-center gap-3">
-                      <span className="flex size-11 items-center justify-center rounded-xl border border-[rgba(240,83,64,0.3)] bg-[rgba(240,83,64,0.1)] text-[#ff9c90] transition duration-300 group-hover:scale-105">
-                        <Code2 size={22} aria-hidden="true" />
-                      </span>
-                      <div>
-                        <span className="text-[10px] font-bold uppercase tracking-wider text-[#ff9c90]">
-                          Technical Certification &middot; Milestone 04
-                        </span>
-                        <h3 className="display text-xl font-bold text-[#f2f3f7] group-hover:text-white transition">
-                          Professional Laravel Training
-                        </h3>
-                      </div>
-                    </div>
-                    <span className="display text-2xl font-bold text-white/20">04</span>
-                  </div>
-
-                  {/* Highlight Value Display */}
-                  <div className="mt-6 flex flex-wrap items-baseline gap-3 rounded-2xl border border-[rgba(240,83,64,0.2)] bg-[rgba(240,83,64,0.04)] p-4 sm:p-5">
-                    <span className="display text-3xl sm:text-4xl font-bold text-[#ff9c90]">
-                      {portfolioData.laravelTrainingHours}
-                    </span>
-                    <span className="text-xs font-semibold text-[#d9dee7]">
-                      Certified Backend Development Program
-                    </span>
-                  </div>
-
-                  <p className="muted mt-4 text-xs sm:text-sm leading-relaxed">
-                    {cert.provider} &middot; {cert.program}. Comprehensive training covering Laravel MVC, Eloquent ORM, Sanctum authentication, REST APIs, and normalized relational database design.
-                  </p>
-                </div>
-
-                <div className="mt-6 flex items-center justify-between border-t border-white/[0.08] pt-4">
-                  <span className="font-mono text-[10px] text-[#747b8b]">
-                    ID: {cert.certificateId}
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setActiveCert({
-                        title: cert.title,
-                        provider: cert.provider,
-                        program: cert.program,
-                        issued: cert.issued,
-                        certificateId: cert.certificateId,
-                        imageUrl: cert.certificateUrl || '/certificates/edge-laravel-training-certificate.png',
-                        verifyUrl: cert.verifyUrl,
-                        downloadName: 'edge-laravel-training-certificate.png',
-                      })
-                    }
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-[rgba(240,83,64,0.3)] bg-[rgba(240,83,64,0.08)] px-3 py-1.5 text-xs font-semibold text-[#ffb5ac] transition hover:bg-[rgba(240,83,64,0.15)] hover:text-white cursor-pointer active:scale-95"
-                  >
-                    <FileCheck2 size={13} />
-                    <span>View Certificate</span>
-                    <ArrowUpRight size={13} />
-                  </button>
-                </div>
-              </article>
-            </div>
-          </Reveal>
-
-          {/* Bottom Row: 4 Milestone Cards (SSC + HSC + Technical Publications + PH Bootcamp) */}
-          <Reveal>
-            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-              {/* 02: SSC Academic Achievement */}
-              <article className="group flex h-full flex-col justify-between rounded-[22px] border border-white/10 bg-[rgba(15,18,25,0.72)] p-6 backdrop-blur-md transition duration-300 hover:-translate-y-1 hover:border-[rgba(97,218,251,0.35)] hover:bg-[rgba(17,22,30,0.85)]">
-                <div>
-                  <div className="flex items-center justify-between gap-4">
-                    <span className="flex size-10 items-center justify-center rounded-xl border border-[rgba(97,218,251,0.25)] bg-[rgba(97,218,251,0.08)] text-[#7dd3fc] transition duration-300 group-hover:scale-105">
-                      <BookOpen size={18} aria-hidden="true" />
-                    </span>
-                    <span className="display text-lg font-semibold text-white/20">02</span>
-                  </div>
-
-                  <span className="mt-5 block text-[10px] font-bold uppercase tracking-wider text-[#7dd3fc]">
-                    Secondary Education
-                  </span>
-                  <h3 className="display text-lg font-semibold text-[#f2f3f7] group-hover:text-white transition">
-                    SSC Academic Score
-                  </h3>
-
-                  <div className="mt-3 flex items-baseline gap-2">
-                    <span className="display text-2xl font-bold text-[#7dd3fc]">
-                      GPA {ssc?.cgpa ?? '5.00 / 5.00'}
-                    </span>
-                  </div>
-
-                  <p className="muted mt-3 text-xs leading-relaxed">
-                    {ssc?.institution} &middot; Science Group ({ssc?.year}). Achieved maximum GPA 5.00/5.00 in the nationwide board examination.
-                  </p>
-                </div>
-
-                <div className="mt-5 border-t border-white/[0.07] pt-3 text-[11px] text-[#747b8b]">
-                  <span className="flex items-center gap-1.5">
-                    <Check size={13} className="text-[#69e6cd]" />
-                    <span>Verified Science Curriculum</span>
-                  </span>
-                </div>
-              </article>
-
-              {/* 03: HSC Academic Achievement */}
-              <article className="group flex h-full flex-col justify-between rounded-[22px] border border-white/10 bg-[rgba(15,18,25,0.72)] p-6 backdrop-blur-md transition duration-300 hover:-translate-y-1 hover:border-[rgba(124,92,255,0.35)] hover:bg-[rgba(17,22,30,0.85)]">
-                <div>
-                  <div className="flex items-center justify-between gap-4">
-                    <span className="flex size-10 items-center justify-center rounded-xl border border-[rgba(124,92,255,0.25)] bg-[rgba(124,92,255,0.08)] text-[#c4b5fd] transition duration-300 group-hover:scale-105">
-                      <GraduationCap size={18} aria-hidden="true" />
-                    </span>
-                    <span className="display text-lg font-semibold text-white/20">03</span>
-                  </div>
-
-                  <span className="mt-5 block text-[10px] font-bold uppercase tracking-wider text-[#c4b5fd]">
-                    Higher Secondary
-                  </span>
-                  <h3 className="display text-lg font-semibold text-[#f2f3f7] group-hover:text-white transition">
-                    HSC Academic Score
-                  </h3>
-
-                  <div className="mt-3 flex items-baseline gap-2">
-                    <span className="display text-2xl font-bold text-[#c4b5fd]">
-                      GPA {hsc?.cgpa ?? '5.00 / 5.00'}
-                    </span>
-                  </div>
-
-                  <p className="muted mt-3 text-xs leading-relaxed">
-                    {hsc?.institution} &middot; Science Group ({hsc?.year}). Maintained top-tier academic excellence with GPA 5.00/5.00.
-                  </p>
-                </div>
-
-                <div className="mt-5 border-t border-white/[0.07] pt-3 text-[11px] text-[#747b8b]">
-                  <span className="flex items-center gap-1.5">
-                    <Check size={13} className="text-[#69e6cd]" />
-                    <span>Verified Science Curriculum</span>
-                  </span>
-                </div>
-              </article>
-
-              {/* 05: Technical Publications & Research */}
-              <article className="group flex h-full flex-col justify-between rounded-[22px] border border-white/10 bg-[rgba(15,18,25,0.72)] p-6 backdrop-blur-md transition duration-300 hover:-translate-y-1 hover:border-[rgba(168,130,255,0.35)] hover:bg-[rgba(17,22,30,0.85)]">
-                <div>
-                  <div className="flex items-center justify-between gap-4">
-                    <span className="flex size-10 items-center justify-center rounded-xl border border-[rgba(168,130,255,0.25)] bg-[rgba(168,130,255,0.08)] text-[#c4b5fd] transition duration-300 group-hover:scale-105">
-                      <FileText size={18} aria-hidden="true" />
-                    </span>
-                    <span className="display text-lg font-semibold text-white/20">05</span>
-                  </div>
-
-                  <span className="mt-5 block text-[10px] font-bold uppercase tracking-wider text-[#c4b5fd]">
-                    Research &amp; Reports
-                  </span>
-                  <h3 className="display text-lg font-semibold text-[#f2f3f7] group-hover:text-white transition">
-                    Zenodo Publications
-                  </h3>
-
-                  <div className="mt-3 flex items-baseline gap-2">
-                    <span className="display text-2xl font-bold text-[#c4b5fd]">
-                      0{publications.length} Records
-                    </span>
-                    <span className="text-[11px] font-mono text-[#747b8b]">Registered DOIs</span>
-                  </div>
-
-                  <p className="muted mt-3 text-xs leading-relaxed">
-                    Authored technical reports on SecureX system architecture and bias-aware clinical machine learning published on Zenodo.
-                  </p>
-                </div>
-
-                <div className="mt-5 flex items-center justify-between border-t border-white/[0.07] pt-3 text-[11px] text-[#747b8b]">
-                  <span className="flex items-center gap-1 text-[#69e6cd]">
-                    <Sparkles size={12} />
-                    <span>Zenodo Open Access</span>
-                  </span>
-                  <a
-                    href="#publications"
-                    className="inline-flex items-center gap-1 font-semibold text-[#c4b8ff] hover:underline"
-                  >
-                    <span>View Details</span>
-                    <ArrowUpRight size={12} />
-                  </a>
-                </div>
-              </article>
-
-              {/* 06: Programming Hero Bootcamp Certificate */}
-              <article className="group flex h-full flex-col justify-between rounded-[22px] border border-white/10 bg-[rgba(15,18,25,0.72)] p-6 backdrop-blur-md transition duration-300 hover:-translate-y-1 hover:border-[rgba(251,191,36,0.35)] hover:bg-[rgba(17,22,30,0.85)]">
-                <div>
-                  <div className="flex items-center justify-between gap-4">
-                    <span className="flex size-10 items-center justify-center rounded-xl border border-[rgba(251,191,36,0.25)] bg-[rgba(251,191,36,0.08)] text-[#fbbf24] transition duration-300 group-hover:scale-105">
-                      <Award size={18} aria-hidden="true" />
-                    </span>
-                    <span className="display text-lg font-semibold text-white/20">06</span>
-                  </div>
-
-                  <span className="mt-5 block text-[10px] font-bold uppercase tracking-wider text-[#fbbf24]">
-                    Web Development Training
-                  </span>
-                  <h3 className="display text-lg font-semibold text-[#f2f3f7] group-hover:text-white transition">
-                    21 Days of Code &ndash; Web Development Bootcamp
-                  </h3>
-
-                  <div className="mt-3 flex items-baseline gap-2">
-                    <span className="display text-2xl font-bold text-[#fbbf24]">
-                      2024
-                    </span>
-                    <span className="text-[11px] font-mono text-[#747b8b]">Programming Hero</span>
-                  </div>
-
-                  <p className="muted mt-3 text-xs leading-relaxed">
-                    Programming Hero &middot; 2024. Completed structured web development bootcamp covering modern web technologies and project-driven development.
-                  </p>
-                </div>
-
-                <div className="mt-5 flex items-center justify-between border-t border-white/[0.07] pt-3 text-[11px] text-[#747b8b]">
-                  <span className="flex items-center gap-1.5">
-                    <Check size={13} className="text-[#69e6cd]" />
-                    <span>Verified Training</span>
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setActiveCert({
-                        title: bootcampCert?.title ?? '21 Days of Code – Web Development Bootcamp',
-                        provider: bootcampCert?.provider ?? 'Programming Hero',
-                        program: bootcampCert?.program ?? 'Web Development Training',
-                        issued: bootcampCert?.issued ?? '2024',
-                        imageUrl: bootcampCert?.verifyUrl ?? '/certificates/programming-hero-bootcamp-certificate.png',
-                        downloadName: 'programming-hero-bootcamp-certificate.png',
-                      })
-                    }
-                    className="inline-flex items-center gap-1.5 rounded-md border border-[rgba(251,191,36,0.3)] bg-[rgba(251,191,36,0.08)] px-2.5 py-1 text-[11px] font-semibold text-[#fde68a] transition hover:bg-[rgba(251,191,36,0.18)] hover:text-white cursor-pointer active:scale-95"
-                  >
-                    <span>View Certificate</span>
-                    <ArrowUpRight size={12} />
-                  </button>
-                </div>
-              </article>
-            </div>
-          </Reveal>
-        </div>
+export function EducationSection() {
+  const [expandedId, setExpandedId] = useState<EducationCard['id'] | null>(null)
+  const reducedMotion = useReducedMotion()
+  return (
+    <section id="education" className={`section section-cv ${styles.section}`} aria-labelledby="milestones-heading">
+      <span id="achievements" className="scroll-mt-24" />
+      <div className="shell">
+        <SectionHeader id="milestones-heading" label="Education & milestones" title={<>Academic excellence &amp; <Accent>technical milestones.</Accent></>} subtitle="Education and professional training at a glance." />
+        <ol className={styles.grid} aria-label="Academic and technical milestones">{cards.map((card, index) => <TimelineItem key={card.id} card={card} index={index} expanded={expandedId === card.id} onToggle={() => setExpandedId((current) => current === card.id ? null : card.id)} reducedMotion={reducedMotion} />)}</ol>
       </div>
-
-      <CertificateModal
-        isOpen={!!activeCert}
-        onClose={() => setActiveCert(null)}
-        certificate={activeCert}
-      />
     </section>
   )
 }
+
+// Preserve the existing page integration.
+export { EducationSection as AchievementsSection }

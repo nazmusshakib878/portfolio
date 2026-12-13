@@ -1,82 +1,36 @@
 'use client'
 
-import { useEffect, useRef, useSyncExternalStore } from 'react'
+import { useEffect, useSyncExternalStore } from 'react'
+import { motion, useMotionValue, useSpring } from 'motion/react'
 import { useDebugFlags } from '@/lib/debug-flags'
 
-const emptySubscribe = () => () => {}
-
-function checkCursorCapable(): boolean {
-  if (typeof window === 'undefined') return false
-  if (
-    window.matchMedia('(pointer: coarse)').matches ||
-    window.matchMedia('(hover: none)').matches ||
-    window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  ) {
-    return false
-  }
-  return true
+const query = '(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)'
+function subscribe(callback: () => void) {
+  const media = window.matchMedia(query)
+  media.addEventListener('change', callback)
+  return () => media.removeEventListener('change', callback)
 }
+function capable() { return window.matchMedia(query).matches }
 
 export function CustomCursor() {
-  const dot = useRef<HTMLDivElement>(null)
-  const ring = useRef<HTMLDivElement>(null)
   const flags = useDebugFlags()
-
-  const cursorCapable = useSyncExternalStore(
-    emptySubscribe,
-    checkCursorCapable,
-    () => false
-  )
-
-  const enabled = cursorCapable && !flags.isLite && !flags.offCursor && !flags.isTouch
-
+  const supported = useSyncExternalStore(subscribe, capable, () => false)
+  const enabled = supported && !flags.isLite && !flags.offCursor && !flags.isTouch
+  const x = useMotionValue(-100)
+  const y = useMotionValue(-100)
+  const springX = useSpring(x, { stiffness: 500, damping: 40 })
+  const springY = useSpring(y, { stiffness: 500, damping: 40 })
   useEffect(() => {
     if (!enabled) return
-
-    let x = -30
-    let y = -30
-    let rx = -30
-    let ry = -30
-    let raf = 0
-
-    const move = (event: PointerEvent) => {
-      x = event.clientX
-      y = event.clientY
-      if (dot.current) {
-        dot.current.style.transform = `translate3d(${x}px, ${y}px, 0)`
-      }
-    }
-
-    const tick = () => {
-      rx += (x - rx) * 0.16
-      ry += (y - ry) * 0.16
-      if (ring.current) {
-        ring.current.style.transform = `translate3d(${rx}px, ${ry}px, 0)`
-      }
-      raf = requestAnimationFrame(tick)
-    }
-
+    const move = (event: PointerEvent) => { x.set(event.clientX); y.set(event.clientY) }
+    const leave = () => { x.set(-100); y.set(-100); springX.jump(-100); springY.jump(-100) }
     window.addEventListener('pointermove', move, { passive: true })
-    raf = requestAnimationFrame(tick)
-
-    return () => {
-      window.removeEventListener('pointermove', move)
-      if (raf) cancelAnimationFrame(raf)
-    }
-  }, [enabled])
-
+    document.addEventListener('pointerleave', leave)
+    return () => { window.removeEventListener('pointermove', move); document.removeEventListener('pointerleave', leave) }
+  }, [enabled, x, y, springX, springY])
   if (!enabled) return null
-
-  return (
-    <>
-      <div
-        ref={dot}
-        className="pointer-events-none fixed left-0 top-0 z-[90] hidden size-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white opacity-85 lg:block"
-      />
-      <div
-        ref={ring}
-        className="pointer-events-none fixed left-0 top-0 z-[89] hidden size-8 -translate-x-1/2 -translate-y-1/2 rounded-full border border-white/40 lg:block"
-      />
-    </>
-  )
+  return <>
+    <motion.div aria-hidden="true" style={{ x, y, marginLeft: -3, marginTop: -3 }} className="pointer-events-none fixed left-0 top-0 z-[90] hidden size-1.5 rounded-full bg-white opacity-85 lg:block" />
+    <motion.div aria-hidden="true" style={{ x: springX, y: springY, marginLeft: -16, marginTop: -16 }} className="pointer-events-none fixed left-0 top-0 z-[89] hidden size-8 rounded-full border border-white/40 lg:block" />
+  </>
 }

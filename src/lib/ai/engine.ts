@@ -6,6 +6,7 @@ import {
   getContactDirectData,
 } from './knowledge'
 import { portfolioData } from '@/data/portfolio'
+import { siteStats } from '@/data/siteStats'
 import { socialLinks } from '@/constants/social-links'
 import type { AiActionCard, ChatResponseBody, AiMode } from '@/types/ai'
 
@@ -1750,7 +1751,7 @@ function handleEducationAndLocation(
       }
     }
 
-    let reply = `Md. Nazmus Shakib is located in **Khulna, Bangladesh** (hometown: Satkhira). He has completed the academic examinations for his BSc in CSE at Northern University of Business and Technology Khulna; his final thesis is in progress and the final result is awaiting publication. His current reported CGPA is **3.60 / 4.00**, not a published final result.`
+    let reply = `Md. Nazmus Shakib is located in **Khulna, Bangladesh** (hometown: Satkhira). He has completed the academic examinations for his BSc in CSE at Northern University of Business and Technology Khulna; his final thesis is in progress and the final result is awaiting publication. His current reported CGPA is **${siteStats.cgpa}**, not a published final result.`
     if (constraints.exactSentences) {
       reply = enforceExactSentenceCount(reply, constraints.exactSentences, false)
     }
@@ -1791,7 +1792,7 @@ function handleEducationAndLocation(
       }
     }
 
-    let reply = `Md. Nazmus Shakib has completed the academic examinations for his **BSc in Computer Science & Engineering** at Northern University of Business and Technology Khulna. His final thesis is in progress, and the final result is awaiting publication. His current reported **CGPA is 3.60 / 4.00**; this is not a published final result. His prior academics include HSC (GPA 5.00/5.00) and SSC (GPA 5.00/5.00).`
+    let reply = `Md. Nazmus Shakib has completed the academic examinations for his **BSc in Computer Science & Engineering** at Northern University of Business and Technology Khulna. His final thesis is in progress, and the final result is awaiting publication. His current reported **CGPA is ${siteStats.cgpa}**; this is not a published final result. His prior academics include HSC (GPA 5.00/5.00) and SSC (GPA 5.00/5.00).`
     if (constraints.exactSentences) {
       reply = enforceExactSentenceCount(reply, constraints.exactSentences, false)
     }
@@ -2779,7 +2780,7 @@ export function generateLocalResponse(
       }
     }
     return {
-      reply: `I am **Shakib AI**, the portfolio assistant for **Md. Nazmus Shakib**.\n\n**Md. Nazmus Shakib** is a Full Stack Developer specializing in robust Laravel backend systems, normalized MySQL databases, modern Next.js/React frontends, and n8n workflow automations. He is based in Khulna, Bangladesh. He has completed the academic examinations for his BSc CSE; his final thesis is in progress, and the final result is awaiting publication. His current reported CGPA is 3.60/4.00, not a published final result.`,
+      reply: `I am **Shakib AI**, the portfolio assistant for **Md. Nazmus Shakib**.\n\n**Md. Nazmus Shakib** is a Full Stack Developer specializing in robust Laravel backend systems, normalized MySQL databases, modern Next.js/React frontends, and n8n workflow automations. He is based in Khulna, Bangladesh. He has completed the academic examinations for his BSc CSE; his final thesis is in progress, and the final result is awaiting publication. His current reported CGPA is ${siteStats.cgpa}, not a published final result.`,
       cards: [],
       suggestedQueries: ['Show me his best projects', 'Give me Facebook link', 'What technologies does he use?', 'How to hire him?'],
       provider: 'local-brain',

@@ -82,7 +82,7 @@ export default async function BlogPostPage({ params }: Props) {
   }
 
   return (
-    <main id="main-content" className="min-h-screen pb-24">
+    <main id="main-content" className="portfolio-inner portfolio-article min-h-screen pb-24">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -102,7 +102,7 @@ export default async function BlogPostPage({ params }: Props) {
           </Link>
 
           <div className="flex items-center gap-3 text-xs text-[#aeb6c3]">
-            <span className="hidden sm:inline font-mono text-[11px]">
+            <span className="hidden sm:inline font-mono text-sm">
               {post.category}
             </span>
             <span className="hidden sm:inline">&middot;</span>
@@ -118,11 +118,11 @@ export default async function BlogPostPage({ params }: Props) {
       <article className="shell max-w-3xl pt-12 pb-16 sm:pt-16 sm:pb-20">
         {/* Category & Status Badges */}
         <div className="flex flex-wrap items-center gap-2.5">
-          <span className="rounded-full border border-[rgba(168,130,255,0.3)] bg-[rgba(168,130,255,0.08)] px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-[#c4b5fd]">
+          <span className="rounded-full border border-[rgba(168,130,255,0.3)] bg-[rgba(168,130,255,0.08)] px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[#c4b5fd]">
             {post.category}
           </span>
           {post.isDraft && (
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-[rgba(245,158,11,0.3)] bg-[rgba(245,158,11,0.08)] px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-[#fbbf24]">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[rgba(245,158,11,0.3)] bg-[rgba(245,158,11,0.08)] px-2.5 py-1 text-xs font-semibold uppercase tracking-wider text-[#fbbf24]">
               <span className="size-1.5 rounded-full bg-[#f59e0b]" />
               Draft for Review
             </span>
@@ -135,7 +135,7 @@ export default async function BlogPostPage({ params }: Props) {
         </h1>
 
         {/* Date & Read Time Meta */}
-        <div className="mt-5 flex flex-wrap items-center gap-y-2 gap-x-4 border-b border-white/[0.08] pb-6 text-xs text-[#747b8b]">
+        <div className="mt-5 flex flex-wrap items-center gap-y-2 gap-x-4 border-b border-white/[0.08] pb-6 text-xs text-slate-400">
           <span className="inline-flex items-center gap-1.5 text-[#d9dee7]">
             <Calendar size={13} className="text-[#69e6cd]" aria-hidden="true" />
             <span>{post.formattedDate}</span>
@@ -167,7 +167,7 @@ export default async function BlogPostPage({ params }: Props) {
             <BookOpen size={16} />
             <p className="eyebrow text-[#c4b8ff]">Overview &amp; Context</p>
           </div>
-          <p className="mt-3 text-sm sm:text-base leading-relaxed text-[#d9dee7]">
+          <p className="mt-3 text-[15px] sm:text-base leading-relaxed text-[#d9dee7]">
             {post.introduction}
           </p>
         </div>
@@ -180,7 +180,7 @@ export default async function BlogPostPage({ params }: Props) {
           {post.sections.map((sec, secIdx) => (
             <section key={sec.heading} className="space-y-4">
               <div className="flex items-center gap-2.5 text-[#69e6cd]">
-                <span className="font-mono text-xs font-bold text-[#69e6cd]">
+                <span className="font-mono text-sm font-bold text-[#69e6cd]">
                   0{secIdx + 1}
                 </span>
                 <span className="h-px w-6 bg-[#2bd9b5]/40" />
@@ -207,7 +207,7 @@ export default async function BlogPostPage({ params }: Props) {
                       <span className="size-2.5 rounded-full bg-[#27c93f]/80" />
                     </div>
 
-                    <div className="flex items-center gap-2 font-mono text-[11px] text-[#747b8b]">
+                    <div className="flex items-center gap-2 font-mono text-sm text-slate-400">
                       <Code2 size={13} className="text-[#aa96ff]" />
                       <span>{sec.codeBlock.filename ?? sec.codeBlock.language}</span>
                     </div>
@@ -216,7 +216,7 @@ export default async function BlogPostPage({ params }: Props) {
                   </div>
 
                   {/* Code Content */}
-                  <pre className="overflow-x-auto p-4 sm:p-5 font-mono text-xs sm:text-[13px] leading-relaxed text-[#e2e8f0] [scrollbar-width:thin]">
+                  <pre className="overflow-x-auto p-4 sm:p-5 font-mono text-sm sm:text-sm leading-relaxed text-[#e2e8f0] [scrollbar-width:thin]">
                     <code>{sec.codeBlock.code}</code>
                   </pre>
                 </div>
@@ -238,21 +238,21 @@ export default async function BlogPostPage({ params }: Props) {
 
           <div className="mt-5 space-y-4 text-xs sm:text-sm leading-relaxed">
             <div>
-              <p className="font-semibold uppercase tracking-wider text-[#747b8b] text-[10px]">
+              <p className="font-semibold uppercase tracking-wider text-slate-400 text-xs">
                 Engineering Scenario
               </p>
               <p className="mt-1 text-[#d9dee7]">{post.realWorldUseCase.scenario}</p>
             </div>
 
             <div className="border-t border-white/[0.08] pt-3.5">
-              <p className="font-semibold uppercase tracking-wider text-[#747b8b] text-[10px]">
+              <p className="font-semibold uppercase tracking-wider text-slate-400 text-xs">
                 Technical Implementation
               </p>
               <p className="mt-1 text-[#d9dee7]">{post.realWorldUseCase.implementation}</p>
             </div>
 
             <div className="border-t border-white/[0.08] pt-3.5">
-              <p className="font-semibold uppercase tracking-wider text-[#69e6cd] text-[10px]">
+              <p className="font-semibold uppercase tracking-wider text-[#69e6cd] text-xs">
                 Architectural Impact
               </p>
               <p className="mt-1 text-[#f2f3f7] font-medium">{post.realWorldUseCase.impact}</p>
@@ -293,7 +293,7 @@ export default async function BlogPostPage({ params }: Props) {
               href={`/blog/${previous.slug}`}
               className="group rounded-[20px] border border-white/10 bg-[#0b0e15] p-5 transition hover:border-[rgba(124,92,255,0.4)]"
             >
-              <div className="flex items-center gap-2 text-xs text-[#747b8b]">
+              <div className="flex items-center gap-2 text-xs text-slate-400">
                 <ArrowLeft size={13} className="transition group-hover:-translate-x-1" />
                 <span>Previous Article</span>
               </div>
@@ -310,7 +310,7 @@ export default async function BlogPostPage({ params }: Props) {
               href={`/blog/${next.slug}`}
               className="group rounded-[20px] border border-white/10 bg-[#0b0e15] p-5 transition hover:border-[rgba(124,92,255,0.4)] sm:text-right"
             >
-              <div className="flex items-center justify-end gap-2 text-xs text-[#747b8b]">
+              <div className="flex items-center justify-end gap-2 text-xs text-slate-400">
                 <span>Next Article</span>
                 <ArrowRight size={13} className="transition group-hover:translate-x-1" />
               </div>

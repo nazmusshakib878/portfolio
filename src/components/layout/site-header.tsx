@@ -4,6 +4,9 @@ import { useEffect, useRef, useState } from 'react'
 import { Menu, X } from 'lucide-react'
 import { MonogramLogo } from '@/components/ui/monogram-logo'
 import { portfolioData } from '@/data/portfolio'
+import { getAllBlogPosts } from '@/data/blog-posts'
+
+const navLinks = portfolioData.navLinks.filter((link) => link.href !== '#writing' || getAllBlogPosts().length > 0)
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false)
@@ -11,6 +14,15 @@ export function SiteHeader() {
   const [activeSection, setActiveSection] = useState('hero')
   const menuButton = useRef<HTMLButtonElement>(null)
   const mobileNav = useRef<HTMLElement>(null)
+
+  useEffect(() => {
+    const desktop = window.matchMedia('(min-width: 1280px)')
+    const closeOnDesktop = (event: MediaQueryListEvent) => {
+      if (event.matches) setOpen(false)
+    }
+    desktop.addEventListener('change', closeOnDesktop)
+    return () => desktop.removeEventListener('change', closeOnDesktop)
+  }, [])
 
   useEffect(() => {
     const handleScroll = () => {
@@ -25,44 +37,36 @@ export function SiteHeader() {
   }, [])
 
   useEffect(() => {
-    const sectionIds = portfolioData.navLinks.map((link) => link.href.slice(1))
-    const elements = sectionIds
-      .map((id) => document.getElementById(id))
-      .filter((el): el is HTMLElement => Boolean(el))
+    const sectionIds = new Set(navLinks.map((link) => link.href.slice(1)))
+    const elements = Array.from(document.querySelectorAll<HTMLElement>('main section[id]')).reverse()
 
     if (!elements.length) return
 
-    const visibleMap = new Map<string, IntersectionObserverEntry>()
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            visibleMap.set(entry.target.id, entry)
-          } else {
-            visibleMap.delete(entry.target.id)
-          }
-        })
-
-        if (visibleMap.size > 0) {
-          const visible = Array.from(visibleMap.values())
-          const targetLine = window.innerHeight * 0.2
-          const topMost = visible.reduce((prev, curr) => {
-            const prevDist = Math.abs(prev.boundingClientRect.top - targetLine)
-            const currDist = Math.abs(curr.boundingClientRect.top - targetLine)
-            return currDist < prevDist ? curr : prev
-          })
-          setActiveSection(topMost.target.id)
-        }
-      },
-      {
-        rootMargin: '-10% 0px -50% 0px',
-        threshold: [0, 0.1, 0.25, 0.5],
-      }
-    )
-
-    elements.forEach((el) => observer.observe(el))
-    return () => observer.disconnect()
+    let observer: IntersectionObserver
+    let frame = 0
+    const update = () => {
+      frame = 0
+      const line = window.innerHeight * .425
+      const current = elements.find((element) => {
+        const rect = element.getBoundingClientRect()
+        return rect.top <= line && rect.bottom > line
+      })
+      setActiveSection(current && sectionIds.has(current.id) ? current.id : '')
+    }
+    const scheduleUpdate = () => { if (!frame) frame = requestAnimationFrame(update) }
+    const observe = () => {
+      observer?.disconnect()
+      // IntersectionObserver percentages are relative to width, so use
+      // viewport-height pixels to keep the activation band consistent.
+      const top = Math.round(window.innerHeight * .4)
+      const bottom = Math.round(window.innerHeight * .55)
+      observer = new IntersectionObserver(scheduleUpdate, { rootMargin: `-${top}px 0px -${bottom}px 0px`, threshold: 0 })
+      elements.forEach((element) => observer.observe(element))
+    }
+    observe()
+    window.addEventListener('resize', observe)
+    window.addEventListener('scroll', scheduleUpdate, { passive: true })
+    return () => { observer.disconnect(); window.removeEventListener('resize', observe); window.removeEventListener('scroll', scheduleUpdate); if (frame) cancelAnimationFrame(frame) }
   }, [])
 
   const activateLink = (href: string) => {
@@ -110,11 +114,12 @@ export function SiteHeader() {
           aria-label="Md. Nazmus Shakib — Home"
         >
           <MonogramLogo />
+          <span className="header-identity"><strong>Nazmus Shakib</strong><small>Full Stack Developer</small></span>
         </a>
 
         {/* Desktop Navigation Links */}
         <nav className="hidden items-center gap-1 xl:flex" aria-label="Primary">
-          {portfolioData.navLinks.map((link) => {
+          {navLinks.map((link) => {
             const active = activeSection === link.href.slice(1)
             return (
               <a
@@ -143,7 +148,7 @@ export function SiteHeader() {
             target="_blank"
             rel="noopener noreferrer"
           >
-            View resume
+            Resume
           </a>
         </div>
 
@@ -169,7 +174,7 @@ export function SiteHeader() {
           aria-label="Mobile navigation"
         >
           <div className="flex flex-col gap-1 py-2">
-            {portfolioData.navLinks.map((link, index) => {
+            {navLinks.map((link) => {
               const active = activeSection === link.href.slice(1)
               return (
                 <a
@@ -181,7 +186,6 @@ export function SiteHeader() {
                   className="nav-link-mobile"
                 >
                   <span>{link.label}</span>
-                  <span className="text-xs font-medium text-[#2bd9b5]">0{index + 1}</span>
                 </a>
               )
             })}
@@ -189,7 +193,7 @@ export function SiteHeader() {
 
           <div className="border-t border-white/10 pt-4 pb-3 flex flex-col gap-3">
             <div className="flex items-center justify-between px-2 text-xs">
-              <span className="text-[#747b8b] font-medium">Status</span>
+              <span className="text-slate-400 font-medium">Status</span>
               <span className="availability-badge">
                 <i aria-hidden="true" />
                 {portfolioData.availability}
@@ -201,7 +205,7 @@ export function SiteHeader() {
               target="_blank"
               rel="noopener noreferrer"
             >
-              View resume
+              Resume
             </a>
           </div>
         </nav>

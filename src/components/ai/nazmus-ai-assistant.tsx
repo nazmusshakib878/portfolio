@@ -1,10 +1,13 @@
 'use client'
 
 import { useCallback, useEffect, useRef, useState } from 'react'
+import dynamic from 'next/dynamic'
 import { NazmusAiTrigger } from './nazmus-ai-trigger'
-import { NazmusAiPanel } from './nazmus-ai-panel'
-import { generateLocalResponse } from '@/lib/ai/engine'
 import type { ChatMessage, AiMode, ChatResponseBody } from '@/types/ai'
+
+const NazmusAiPanel = dynamic(() => import('./nazmus-ai-panel').then((module) => module.NazmusAiPanel), {
+  loading: () => <div role="status" className="fixed bottom-6 right-6 z-50 rounded-xl bg-[#070912] px-4 py-3 text-sm text-white">Loading assistant…</div>,
+})
 
 const INITIAL_GREETING_MESSAGE: ChatMessage = {
   id: 'greeting-0',
@@ -112,6 +115,7 @@ export function NazmusAiAssistant() {
         setMessages((prev) => [...prev, assistantMessage])
         speakText(data.reply)
       } catch {
+        const { generateLocalResponse } = await import('@/lib/ai/engine')
         const localData = generateLocalResponse(text, mode)
         const fallbackMessage: ChatMessage = {
           id: `assistant-local-${Date.now()}`,
@@ -229,7 +233,7 @@ export function NazmusAiAssistant() {
   return (
     <>
       <NazmusAiTrigger isOpen={isOpen} onClick={() => setIsOpen(!isOpen)} />
-      <NazmusAiPanel
+      {isOpen && <NazmusAiPanel
         isOpen={isOpen}
         onClose={() => setIsOpen(false)}
         messages={messages}
@@ -248,7 +252,7 @@ export function NazmusAiAssistant() {
             window.speechSynthesis.cancel()
           }
         }}
-      />
+      />}
     </>
   )
 }

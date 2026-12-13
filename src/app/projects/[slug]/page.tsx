@@ -193,7 +193,7 @@ export default async function ProjectPage({ params }: Props) {
         : `github.com/nazmusshakib878/${canonicalSlug}`
 
   return (
-    <main id="main-content" className="min-h-screen pb-24">
+    <main id="main-content" className="portfolio-inner portfolio-case-study min-h-screen pb-24">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -250,23 +250,23 @@ export default async function ProjectPage({ params }: Props) {
       {/* 1. Project Overview & Hero Header */}
       <section className="shell pt-12 pb-10 sm:pt-16 sm:pb-14">
         <div className="flex flex-wrap items-center gap-2.5">
-          <span className={`rounded-full border px-3 py-1 text-[10px] font-semibold uppercase tracking-wider ${
+          <span className={`rounded-full border px-3 py-1 text-xs font-semibold uppercase tracking-wider ${
             isWorkflow
               ? 'border-[rgba(234,75,113,0.35)] bg-[rgba(234,75,113,0.08)] text-[#ff7597]'
               : 'border-[rgba(43,217,181,0.25)] bg-[rgba(43,217,181,0.08)] text-[#69e6cd]'
           }`}>
             {project.category}
           </span>
-          <span className="rounded-full border border-white/10 bg-white/[0.03] px-3 py-1 text-[10px] font-medium text-[#aeb6c3]">
+          <span className="rounded-full border border-white/10 bg-white/[0.03] px-3 py-1 text-xs font-medium text-[#aeb6c3]">
             {project.date}
           </span>
           {isWorkflow && (
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-[rgba(36,150,237,0.35)] bg-[rgba(36,150,237,0.08)] px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-[#7dd3fc]">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[rgba(36,150,237,0.35)] bg-[rgba(36,150,237,0.08)] px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[#7dd3fc]">
               <SiDocker size={11} className="text-[#2496ed]" /> Containerized Pipeline
             </span>
           )}
           {publication && (
-            <span className="inline-flex items-center gap-1 rounded-full border border-[rgba(168,130,255,0.3)] bg-[rgba(168,130,255,0.08)] px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-[#c4b5fd]">
+            <span className="inline-flex items-center gap-1 rounded-full border border-[rgba(168,130,255,0.3)] bg-[rgba(168,130,255,0.08)] px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[#c4b5fd]">
               <FileText size={11} /> Zenodo Publication
             </span>
           )}
@@ -283,25 +283,25 @@ export default async function ProjectPage({ params }: Props) {
         {/* Meta Specs Grid */}
         <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <div className="rounded-2xl border border-white/[0.08] bg-white/[0.025] p-4 backdrop-blur-sm">
-            <p className="text-[10px] font-semibold uppercase tracking-wider text-[#aeb6c3]">My Role</p>
-            <p className="mt-1.5 text-sm font-semibold text-[#f2f3f7]">{project.role ?? 'Developer'}</p>
+            <p className="text-xs font-semibold uppercase tracking-wider text-[#aeb6c3]">My Role</p>
+            <p className="mt-1.5 text-[15px] font-semibold text-[#f2f3f7]">{project.role ?? 'Developer'}</p>
           </div>
 
           <div className="rounded-2xl border border-white/[0.08] bg-white/[0.025] p-4 backdrop-blur-sm">
-            <p className="text-[10px] font-semibold uppercase tracking-wider text-[#aeb6c3]">Category</p>
-            <p className="mt-1.5 text-sm font-semibold text-[#f2f3f7]">{project.category}</p>
+            <p className="text-xs font-semibold uppercase tracking-wider text-[#aeb6c3]">Category</p>
+            <p className="mt-1.5 text-[15px] font-semibold text-[#f2f3f7]">{project.category}</p>
           </div>
 
           <div className="rounded-2xl border border-white/[0.08] bg-white/[0.025] p-4 backdrop-blur-sm">
-            <p className="text-[10px] font-semibold uppercase tracking-wider text-[#aeb6c3]">Timeline / Date</p>
-            <p className="mt-1.5 text-sm font-semibold text-[#f2f3f7]">{project.date}</p>
+            <p className="text-xs font-semibold uppercase tracking-wider text-[#aeb6c3]">Timeline / Date</p>
+            <p className="mt-1.5 text-[15px] font-semibold text-[#f2f3f7]">{project.date}</p>
           </div>
 
           <div className="rounded-2xl border border-white/[0.08] bg-white/[0.025] p-4 backdrop-blur-sm">
-            <p className="text-[10px] font-semibold uppercase tracking-wider text-[#aeb6c3]">
+            <p className="text-xs font-semibold uppercase tracking-wider text-[#aeb6c3]">
               {isWorkflow ? 'Runtime Environment' : project.supervisor ? 'Supervisor' : 'Primary Stack'}
             </p>
-            <p className="mt-1.5 text-sm font-semibold text-[#f2f3f7]">
+            <p className="mt-1.5 text-[15px] font-semibold text-[#f2f3f7]">
               {isWorkflow
                 ? 'Docker (Local Container)'
                 : project.supervisor ?? `${project.technologies[0]} & ${project.technologies[1] || 'MySQL'}`}
@@ -365,7 +365,7 @@ export default async function ProjectPage({ params }: Props) {
             </p>
             <div className="mt-6 border-t border-white/10 pt-5">
               <p className="eyebrow">বাংলায় সংক্ষেপে</p>
-              <p lang="bn" className="muted mt-3 max-w-4xl text-sm leading-7">
+              <p lang="bn" className="muted mt-3 max-w-4xl text-[15px] leading-7">
                 {caseStudy.editorialIntro.bengaliDescription}
               </p>
             </div>
@@ -388,13 +388,13 @@ export default async function ProjectPage({ params }: Props) {
                 href={showcaseHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex max-w-[170px] xs:max-w-[240px] sm:max-w-md items-center justify-center truncate rounded-md border border-white/[0.08] bg-black/40 px-2 sm:px-3 py-0.5 sm:py-1 font-mono text-[10px] sm:text-[11px] text-[#aeb6c3] transition hover:border-white/20 hover:text-white"
+                className="flex max-w-[170px] xs:max-w-[240px] sm:max-w-md items-center justify-center truncate rounded-md border border-white/[0.08] bg-black/40 px-2 sm:px-3 py-0.5 sm:py-1 font-mono text-sm sm:text-sm text-[#aeb6c3] transition hover:border-white/20 hover:text-white"
                 title={showcaseHref}
               >
                 <span className="truncate">{showcaseDisplay}</span>
               </a>
             ) : (
-              <div className="flex max-w-[170px] xs:max-w-[240px] sm:max-w-md items-center justify-center truncate rounded-md border border-white/[0.08] bg-black/40 px-2 sm:px-3 py-0.5 sm:py-1 font-mono text-[10px] sm:text-[11px] text-[#aeb6c3]">
+              <div className="flex max-w-[170px] xs:max-w-[240px] sm:max-w-md items-center justify-center truncate rounded-md border border-white/[0.08] bg-black/40 px-2 sm:px-3 py-0.5 sm:py-1 font-mono text-sm sm:text-sm text-[#aeb6c3]">
                 <span className="truncate">{showcaseDisplay}</span>
               </div>
             )}
@@ -426,7 +426,7 @@ export default async function ProjectPage({ params }: Props) {
                 ? 'Verified n8n workflow architecture · Google Sheets & Telegram integration'
                 : 'Verified visual representation · Authentic project architecture'}
             </span>
-            <span className="font-mono text-[11px] text-[#aeb6c3]">
+            <span className="font-mono text-sm text-[#aeb6c3]">
               {isNsErp
                 ? 'Cover artwork · Not a captured screen'
                 : isAurelia
@@ -446,12 +446,12 @@ export default async function ProjectPage({ params }: Props) {
           <div className="rounded-[22px] border border-rose-500/20 bg-[#140c10] p-6 sm:p-8">
             <div className="flex items-center gap-2.5 text-rose-400">
               <ShieldCheck size={18} />
-              <p className="eyebrow text-rose-400">01 / The Problem</p>
+              <p className="eyebrow text-rose-400">The Problem</p>
             </div>
             <h2 className="display mt-4 text-2xl font-semibold text-[#f2f3f7]">
               {isWorkflow ? 'Manual Payment Tracking & Follow-up Friction' : 'The Operational & Engineering Challenge'}
             </h2>
-            <p className="muted mt-4 text-sm leading-7">
+            <p className="muted mt-4 text-[15px] leading-7">
               {caseStudy?.problemStatement ?? project.summary}
             </p>
           </div>
@@ -460,12 +460,12 @@ export default async function ProjectPage({ params }: Props) {
           <div className="rounded-[22px] border border-emerald-500/20 bg-[#091310] p-6 sm:p-8">
             <div className="flex items-center gap-2.5 text-emerald-400">
               <Layers size={18} />
-              <p className="eyebrow text-emerald-400">02 / The Solution</p>
+              <p className="eyebrow text-emerald-400">The Solution</p>
             </div>
             <h2 className="display mt-4 text-2xl font-semibold text-[#f2f3f7]">
               {isWorkflow ? 'Scheduled n8n Orchestrator & API Integration' : 'Architecture & System Implementation'}
             </h2>
-            <p className="muted mt-4 text-sm leading-7">
+            <p className="muted mt-4 text-[15px] leading-7">
               {caseStudy?.solutionStatement ?? project.description}
             </p>
           </div>
@@ -483,7 +483,7 @@ export default async function ProjectPage({ params }: Props) {
             <h2 className="display mt-2 text-2xl sm:text-3xl font-semibold text-[#f2f3f7]">
               Actual n8n Workflow Architecture &amp; Editor Canvas
             </h2>
-            <p className="muted mt-2 max-w-3xl text-sm sm:text-base leading-relaxed">
+            <p className="muted mt-2 max-w-3xl text-[15px] sm:text-base leading-relaxed">
               Genuine visual workflow canvas captured directly from the local n8n editor interface running in Docker. Demonstrates the complete 5-node pipeline with execution connectors, schedule triggers, conditional decision branching, and bidirectional spreadsheet sync. Click the canvas to enlarge.
             </p>
           </div>
@@ -512,7 +512,7 @@ export default async function ProjectPage({ params }: Props) {
             <h2 className="display mt-2 text-2xl sm:text-3xl font-semibold text-[#f2f3f7]">
               Five Sequential Workflow Steps
             </h2>
-            <p className="muted mt-2 max-w-3xl text-sm sm:text-base leading-relaxed">
+            <p className="muted mt-2 max-w-3xl text-[15px] sm:text-base leading-relaxed">
               Step-by-step data lifecycle: from scheduled automated trigger execution through spreadsheet row reading, conditional evaluation, instant Telegram dispatch, and final row update.
             </p>
           </div>
@@ -522,10 +522,10 @@ export default async function ProjectPage({ params }: Props) {
             <div className="relative flex flex-col justify-between rounded-2xl border border-[rgba(234,75,113,0.25)] bg-[rgba(234,75,113,0.03)] p-5 transition duration-200 hover:border-[rgba(234,75,113,0.45)]">
               <div>
                 <div className="flex items-center justify-between gap-2">
-                  <span className="flex size-8 items-center justify-center rounded-lg border border-[rgba(234,75,113,0.3)] bg-[rgba(234,75,113,0.1)] font-mono text-xs font-bold text-[#ff7597]">
+                  <span className="flex size-8 items-center justify-center rounded-lg border border-[rgba(234,75,113,0.3)] bg-[rgba(234,75,113,0.1)] font-mono text-sm font-bold text-[#ff7597]">
                     01
                   </span>
-                  <span className="rounded-full border border-white/10 bg-white/[0.04] px-2 py-0.5 text-[9px] font-semibold uppercase tracking-wider text-[#aeb6c3]">
+                  <span className="rounded-full border border-white/10 bg-white/[0.04] px-2 py-0.5 text-xs font-semibold uppercase tracking-wider text-[#aeb6c3]">
                     Trigger
                   </span>
                 </div>
@@ -533,11 +533,11 @@ export default async function ProjectPage({ params }: Props) {
                   <Clock size={16} className="text-[#ff7597]" />
                   <h3 className="text-sm font-semibold">Schedule Trigger</h3>
                 </div>
-                <p className="mt-2 text-xs leading-5 text-[#aeb6c3]">
+                <p className="mt-2 text-[15px] leading-5 text-[#aeb6c3]">
                   Fires automatically on a configured cron schedule (e.g., daily at 09:00 AM) to initiate the billing audit cycle without manual effort.
                 </p>
               </div>
-              <div className="mt-4 border-t border-white/[0.08] pt-3 text-[10px] font-mono text-[#aeb6c3]">
+              <div className="mt-4 border-t border-white/[0.08] pt-3 text-sm font-mono text-[#aeb6c3]">
                 Input: Cron Timer · Output: Pulse
               </div>
             </div>
@@ -546,10 +546,10 @@ export default async function ProjectPage({ params }: Props) {
             <div className="relative flex flex-col justify-between rounded-2xl border border-[rgba(15,157,88,0.3)] bg-[rgba(15,157,88,0.04)] p-5 transition duration-200 hover:border-[rgba(15,157,88,0.5)]">
               <div>
                 <div className="flex items-center justify-between gap-2">
-                  <span className="flex size-8 items-center justify-center rounded-lg border border-[rgba(15,157,88,0.35)] bg-[rgba(15,157,88,0.12)] font-mono text-xs font-bold text-[#34a853]">
+                  <span className="flex size-8 items-center justify-center rounded-lg border border-[rgba(15,157,88,0.35)] bg-[rgba(15,157,88,0.12)] font-mono text-sm font-bold text-[#34a853]">
                     02
                   </span>
-                  <span className="rounded-full border border-white/10 bg-white/[0.04] px-2 py-0.5 text-[9px] font-semibold uppercase tracking-wider text-[#aeb6c3]">
+                  <span className="rounded-full border border-white/10 bg-white/[0.04] px-2 py-0.5 text-xs font-semibold uppercase tracking-wider text-[#aeb6c3]">
                     Read Rows
                   </span>
                 </div>
@@ -557,11 +557,11 @@ export default async function ProjectPage({ params }: Props) {
                   <SiGooglesheets size={16} className="text-[#34a853]" />
                   <h3 className="text-sm font-semibold">Google Sheets</h3>
                 </div>
-                <p className="mt-2 text-xs leading-5 text-[#aeb6c3]">
+                <p className="mt-2 text-[15px] leading-5 text-[#aeb6c3]">
                   Connects via Google Cloud OAuth2 to read client payment ledgers, fetching client names, amounts, due dates, and Telegram Chat IDs.
                 </p>
               </div>
-              <div className="mt-4 border-t border-white/[0.08] pt-3 text-[10px] font-mono text-[#aeb6c3]">
+              <div className="mt-4 border-t border-white/[0.08] pt-3 text-sm font-mono text-[#aeb6c3]">
                 Node: Get row(s) in sheet
               </div>
             </div>
@@ -570,10 +570,10 @@ export default async function ProjectPage({ params }: Props) {
             <div className="relative flex flex-col justify-between rounded-2xl border border-[rgba(43,217,181,0.25)] bg-[rgba(43,217,181,0.03)] p-5 transition duration-200 hover:border-[rgba(43,217,181,0.45)]">
               <div>
                 <div className="flex items-center justify-between gap-2">
-                  <span className="flex size-8 items-center justify-center rounded-lg border border-[rgba(43,217,181,0.3)] bg-[rgba(43,217,181,0.1)] font-mono text-xs font-bold text-[#69e6cd]">
+                  <span className="flex size-8 items-center justify-center rounded-lg border border-[rgba(43,217,181,0.3)] bg-[rgba(43,217,181,0.1)] font-mono text-sm font-bold text-[#69e6cd]">
                     03
                   </span>
-                  <span className="rounded-full border border-white/10 bg-white/[0.04] px-2 py-0.5 text-[9px] font-semibold uppercase tracking-wider text-[#aeb6c3]">
+                  <span className="rounded-full border border-white/10 bg-white/[0.04] px-2 py-0.5 text-xs font-semibold uppercase tracking-wider text-[#aeb6c3]">
                     Decision
                   </span>
                 </div>
@@ -581,11 +581,11 @@ export default async function ProjectPage({ params }: Props) {
                   <Filter size={16} className="text-[#2bd9b5]" />
                   <h3 className="text-sm font-semibold">IF Condition</h3>
                 </div>
-                <p className="mt-2 text-xs leading-5 text-[#aeb6c3]">
+                <p className="mt-2 text-[15px] leading-5 text-[#aeb6c3]">
                   Evaluates business logic: checks if status is &quot;Pending&quot; and due date is reached. Only &quot;true&quot; records route to notification; &quot;false&quot; branches terminate.
                 </p>
               </div>
-              <div className="mt-4 border-t border-white/[0.08] pt-3 text-[10px] font-mono text-[#aeb6c3]">
+              <div className="mt-4 border-t border-white/[0.08] pt-3 text-sm font-mono text-[#aeb6c3]">
                 Logic: Status == &quot;Pending&quot;
               </div>
             </div>
@@ -594,10 +594,10 @@ export default async function ProjectPage({ params }: Props) {
             <div className="relative flex flex-col justify-between rounded-2xl border border-[rgba(34,158,217,0.3)] bg-[rgba(34,158,217,0.04)] p-5 transition duration-200 hover:border-[rgba(34,158,217,0.5)]">
               <div>
                 <div className="flex items-center justify-between gap-2">
-                  <span className="flex size-8 items-center justify-center rounded-lg border border-[rgba(34,158,217,0.35)] bg-[rgba(34,158,217,0.12)] font-mono text-xs font-bold text-[#29b6f6]">
+                  <span className="flex size-8 items-center justify-center rounded-lg border border-[rgba(34,158,217,0.35)] bg-[rgba(34,158,217,0.12)] font-mono text-sm font-bold text-[#29b6f6]">
                     04
                   </span>
-                  <span className="rounded-full border border-white/10 bg-white/[0.04] px-2 py-0.5 text-[9px] font-semibold uppercase tracking-wider text-[#aeb6c3]">
+                  <span className="rounded-full border border-white/10 bg-white/[0.04] px-2 py-0.5 text-xs font-semibold uppercase tracking-wider text-[#aeb6c3]">
                     Dispatch
                   </span>
                 </div>
@@ -605,11 +605,11 @@ export default async function ProjectPage({ params }: Props) {
                   <SiTelegram size={16} className="text-[#29b6f6]" />
                   <h3 className="text-sm font-semibold">Telegram Bot</h3>
                 </div>
-                <p className="mt-2 text-xs leading-5 text-[#aeb6c3]">
+                <p className="mt-2 text-[15px] leading-5 text-[#aeb6c3]">
                   Calls Telegram Bot API to dispatch a formatted Markdown reminder alert with client name, invoice number, due balance, and payment instructions.
                 </p>
               </div>
-              <div className="mt-4 border-t border-white/[0.08] pt-3 text-[10px] font-mono text-[#aeb6c3]">
+              <div className="mt-4 border-t border-white/[0.08] pt-3 text-sm font-mono text-[#aeb6c3]">
                 Node: Send a text message
               </div>
             </div>
@@ -618,10 +618,10 @@ export default async function ProjectPage({ params }: Props) {
             <div className="relative flex flex-col justify-between rounded-2xl border border-[rgba(168,130,255,0.25)] bg-[rgba(168,130,255,0.03)] p-5 transition duration-200 hover:border-[rgba(168,130,255,0.45)]">
               <div>
                 <div className="flex items-center justify-between gap-2">
-                  <span className="flex size-8 items-center justify-center rounded-lg border border-[rgba(168,130,255,0.3)] bg-[rgba(168,130,255,0.1)] font-mono text-xs font-bold text-[#c4b5fd]">
+                  <span className="flex size-8 items-center justify-center rounded-lg border border-[rgba(168,130,255,0.3)] bg-[rgba(168,130,255,0.1)] font-mono text-sm font-bold text-[#c4b5fd]">
                     05
                   </span>
-                  <span className="rounded-full border border-white/10 bg-white/[0.04] px-2 py-0.5 text-[9px] font-semibold uppercase tracking-wider text-[#aeb6c3]">
+                  <span className="rounded-full border border-white/10 bg-white/[0.04] px-2 py-0.5 text-xs font-semibold uppercase tracking-wider text-[#aeb6c3]">
                     Idempotency
                   </span>
                 </div>
@@ -629,11 +629,11 @@ export default async function ProjectPage({ params }: Props) {
                   <CheckCircle2 size={16} className="text-[#a78bfa]" />
                   <h3 className="text-sm font-semibold">Update Row</h3>
                 </div>
-                <p className="mt-2 text-xs leading-5 text-[#aeb6c3]">
+                <p className="mt-2 text-[15px] leading-5 text-[#aeb6c3]">
                   Writes confirmation back to Google Sheets, setting status to &quot;Sent&quot; with an ISO timestamp. Guarantees idempotency and prevents duplicate alerts.
                 </p>
               </div>
-              <div className="mt-4 border-t border-white/[0.08] pt-3 text-[10px] font-mono text-[#aeb6c3]">
+              <div className="mt-4 border-t border-white/[0.08] pt-3 text-sm font-mono text-[#aeb6c3]">
                 Node: Update row in sheet
               </div>
             </div>
@@ -652,7 +652,7 @@ export default async function ProjectPage({ params }: Props) {
             <h2 className="display mt-2 text-2xl sm:text-3xl font-semibold text-[#f2f3f7]">
               Telegram Notification Evidence &amp; Payload Structure
             </h2>
-            <p className="muted mt-2 max-w-3xl text-sm sm:text-base leading-relaxed">
+            <p className="muted mt-2 max-w-3xl text-[15px] sm:text-base leading-relaxed">
               Automated message output generated by the Telegram node and dispatched directly to client chat recipients via the Telegram Bot API.
             </p>
           </div>
@@ -669,16 +669,16 @@ export default async function ProjectPage({ params }: Props) {
                   <div>
                     <div className="flex items-center gap-1.5">
                       <span className="text-sm font-semibold text-[#f2f3f7]">CV Payment Bot</span>
-                      <span className="rounded bg-[#2481cc]/25 px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wider text-[#64b5f6]">
+                      <span className="rounded bg-[#2481cc]/25 px-1.5 py-0.5 text-xs font-bold uppercase tracking-wider text-[#64b5f6]">
                         bot
                       </span>
                     </div>
-                    <p className="text-[11px] text-[#aeb6c3]">@cv_payment_reminder_bot · automated</p>
+                    <p className="text-[15px] text-[#aeb6c3]">@cv_payment_reminder_bot · automated</p>
                   </div>
                 </div>
                 <div className="flex items-center gap-2 text-xs text-emerald-400">
                   <span className="size-2 rounded-full bg-emerald-400 animate-pulse" />
-                  <span className="font-mono text-[11px]">active</span>
+                  <span className="text-sm">active</span>
                 </div>
               </div>
 
@@ -686,7 +686,7 @@ export default async function ProjectPage({ params }: Props) {
               <div className="relative min-h-[300px] bg-[#0e1621] p-5 sm:p-6 bg-[radial-gradient(#17212b_1px,transparent_1px)] [background-size:16px_16px]">
                 {/* Date separator */}
                 <div className="my-2 flex justify-center">
-                  <span className="rounded-full bg-[#17212b]/90 px-3 py-1 font-mono text-[10px] text-[#aeb6c3]">
+                  <span className="rounded-full bg-[#17212b]/90 px-3 py-1 font-mono text-sm text-[#aeb6c3]">
                     Scheduled Audit Dispatch · 09:00 AM
                   </span>
                 </div>
@@ -700,11 +700,11 @@ export default async function ProjectPage({ params }: Props) {
                     </span>
                   </div>
 
-                  <p className="mt-3 text-xs sm:text-sm leading-relaxed text-[#c9d7e3]">
+                  <p className="mt-3 text-[15px] sm:text-[15px] leading-relaxed text-[#c9d7e3]">
                     Dear client, this is a scheduled payment reminder regarding your pending invoice for professional CV/Resume services.
                   </p>
 
-                  <div className="mt-3 space-y-1.5 rounded-xl border border-white/[0.06] bg-[#121c27] p-3 font-mono text-[11px] sm:text-xs">
+                  <div className="mt-3 space-y-1.5 rounded-xl border border-white/[0.06] bg-[#121c27] p-3 font-mono text-sm sm:text-sm">
                     <div className="flex justify-between">
                       <span className="text-[#aeb6c3]">Invoice Number:</span>
                       <span className="font-semibold text-white">#INV-2026-084</span>
@@ -723,11 +723,11 @@ export default async function ProjectPage({ params }: Props) {
                     </div>
                   </div>
 
-                  <p className="mt-3 text-[11px] sm:text-xs text-[#8e9ca8]">
+                  <p className="mt-3 text-[15px] sm:text-[15px] text-[#8e9ca8]">
                     Please remit payment at your earliest convenience or reply if payment has already been sent. Thank you!
                   </p>
 
-                  <div className="mt-2.5 flex items-center justify-end gap-1 font-mono text-[10px] text-[#64b5f6]/80">
+                  <div className="mt-2.5 flex items-center justify-end gap-1 font-mono text-sm text-[#64b5f6]/80">
                     <span>09:00 AM</span>
                     <CheckCircle2 size={12} className="text-[#29b6f6]" />
                   </div>
@@ -737,7 +737,7 @@ export default async function ProjectPage({ params }: Props) {
               {/* Chat Input Placeholder */}
               <div className="flex h-12 items-center justify-between border-t border-white/[0.08] bg-[#17212b] px-4 text-xs text-[#aeb6c3]">
                 <span>Automated bot notification feed</span>
-                <span className="font-mono text-[10px] text-[#64b5f6]">Delivered via Telegram Bot API</span>
+                <span className="text-sm text-[#64b5f6]">Delivered via Telegram Bot API</span>
               </div>
             </div>
 
@@ -748,21 +748,21 @@ export default async function ProjectPage({ params }: Props) {
                 <h3 className="display mt-1 text-lg font-semibold text-[#f2f3f7]">
                   Telegram Bot API Integration
                 </h3>
-                <p className="muted mt-2 text-xs leading-5">
+                <p className="muted mt-2 text-[15px] leading-5">
                   The n8n Telegram node communicates directly with the official Telegram Bot API endpoint using secure encrypted credentials.
                 </p>
 
                 <div className="mt-4 space-y-2.5">
                   <div className="rounded-xl border border-white/[0.07] bg-white/[0.02] p-3 text-xs">
                     <span className="font-mono text-[#69e6cd]">Method &amp; Endpoint:</span>
-                    <p className="mt-1 font-mono text-[11px] text-[#ff7597] break-all">
+                    <p className="mt-1 font-mono text-sm text-[#ff7597] break-all">
                       POST https://api.telegram.org/bot&lt;TOKEN&gt;/sendMessage
                     </p>
                   </div>
 
                   <div className="rounded-xl border border-white/[0.07] bg-white/[0.02] p-3 text-xs">
                     <span className="font-mono text-[#69e6cd]">Parameters Dispatched:</span>
-                    <ul className="mt-1 space-y-1 font-mono text-[11px] text-[#aeb6c3]">
+                    <ul className="mt-1 space-y-1 font-mono text-sm text-[#aeb6c3]">
                       <li>• chat_id: &quot;847291038&quot;</li>
                       <li>• parse_mode: &quot;Markdown&quot;</li>
                       <li>• disable_web_page_preview: true</li>
@@ -771,7 +771,7 @@ export default async function ProjectPage({ params }: Props) {
 
                   <div className="rounded-xl border border-emerald-500/20 bg-emerald-500/[0.04] p-3 text-xs text-[#d9dee7]">
                     <span className="font-semibold text-emerald-400">Response Verification:</span>
-                    <p className="mt-1 font-mono text-[11px] text-emerald-300">
+                    <p className="mt-1 font-mono text-sm text-emerald-300">
                       HTTP 200 OK · ok: true, message_id: 10482
                     </p>
                   </div>
@@ -799,7 +799,7 @@ export default async function ProjectPage({ params }: Props) {
             <h2 className="display mt-2 text-2xl sm:text-3xl font-semibold text-[#f2f3f7]">
               {screenshots.platformShowcase.title}
             </h2>
-            <p className="muted mt-2 max-w-3xl text-sm sm:text-base leading-relaxed">
+            <p className="muted mt-2 max-w-3xl text-[15px] sm:text-base leading-relaxed">
               {screenshots.platformShowcase.description}
             </p>
           </div>
@@ -812,10 +812,10 @@ export default async function ProjectPage({ params }: Props) {
                 <span className="size-3 rounded-full bg-[#ffbd2e]/80" />
                 <span className="size-3 rounded-full bg-[#27c93f]/80" />
               </div>
-              <div className="flex max-w-[280px] sm:max-w-md items-center justify-center truncate rounded-md border border-white/[0.08] bg-black/40 px-3 py-1 font-mono text-[11px] text-[#aeb6c3]">
+              <div className="flex max-w-[280px] sm:max-w-md items-center justify-center truncate rounded-md border border-white/[0.08] bg-black/40 px-3 py-1 font-mono text-sm text-[#aeb6c3]">
                 {screenshots.platformShowcase.route ?? 'localhost:5173/'}
               </div>
-              <span className="rounded-md border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 text-[10px] font-semibold text-emerald-400">
+              <span className="rounded-md border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 text-xs font-semibold text-emerald-400">
                 {screenshots.platformShowcase.badge ?? 'Platform Showcase'}
               </span>
             </div>
@@ -844,7 +844,7 @@ export default async function ProjectPage({ params }: Props) {
             <h2 id="project-screenshots-title" className="display mt-2 text-2xl font-semibold text-[#f2f3f7] sm:text-3xl">
               Inside Halal Sheba
             </h2>
-            <p className="muted mt-2 max-w-3xl text-sm leading-relaxed sm:text-base">
+            <p className="muted mt-2 max-w-3xl text-[15px] leading-relaxed sm:text-base">
               Authentic application screenshots from the customer storefront and administration workspace.
             </p>
           </div>
@@ -857,7 +857,7 @@ export default async function ProjectPage({ params }: Props) {
                 <figcaption className="border-t border-white/10 p-5 sm:p-6">
                   <p className="eyebrow text-[#69e6cd]">{shot.badge}</p>
                   <h3 className="display mt-2 text-lg font-semibold text-[#f2f3f7] sm:text-xl">{shot.title}</h3>
-                  <p className="muted mt-2 text-sm leading-6">{shot.description}</p>
+                  <p className="muted mt-2 text-[15px] leading-6">{shot.description}</p>
                 </figcaption>
               </figure>
             ))}
@@ -884,8 +884,8 @@ export default async function ProjectPage({ params }: Props) {
                 <Check size={14} />
               </span>
               <div>
-                <p className="text-sm font-medium text-[#f2f3f7]">{feature}</p>
-                <p className="text-[11px] text-[#aeb6c3] mt-0.5">Feature 0{idx + 1}</p>
+                <p className="text-[15px] font-medium text-[#f2f3f7]">{feature}</p>
+                <p className="text-[15px] text-[#aeb6c3] mt-0.5">Feature 0{idx + 1}</p>
               </div>
             </div>
           ))}
@@ -922,7 +922,7 @@ export default async function ProjectPage({ params }: Props) {
                   ? 'Role-Based Portals: Faculty & Student Workspaces'
                   : screenshots.dashboards[0].title}
             </h2>
-            <p className="muted mt-2 max-w-3xl text-sm sm:text-base leading-relaxed">
+            <p className="muted mt-2 max-w-3xl text-[15px] sm:text-base leading-relaxed">
               {isPrimeor
                 ? 'Screenshots of the internship program, curriculum, services, interactive demonstrations, project gallery, and application flow.'
                 : isNsErp
@@ -945,17 +945,17 @@ export default async function ProjectPage({ params }: Props) {
                 {screenshots.dashboards!.length > 1 && (
                   <div className="border-b border-white/[0.08] bg-white/[0.02] p-5 sm:p-6">
                     <div className="flex items-center justify-between gap-3">
-                      <span className="rounded-full border border-[rgba(168,130,255,0.3)] bg-[rgba(168,130,255,0.08)] px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-[#c4b5fd]">
+                      <span className="rounded-full border border-[rgba(168,130,255,0.3)] bg-[rgba(168,130,255,0.08)] px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[#c4b5fd]">
                         {dash.badge ?? 'Dashboard'}
                       </span>
-                      <span className="font-mono text-[11px] text-[#aeb6c3]">
+                      <span className="font-mono text-sm text-[#aeb6c3]">
                         {dash.route ?? 'localhost:5173'}
                       </span>
                     </div>
                     <h3 className="display mt-3 text-lg sm:text-xl font-semibold text-[#f2f3f7]">
                       {dash.title}
                     </h3>
-                    <p className="muted mt-2 text-xs sm:text-sm leading-relaxed">
+                    <p className="muted mt-2 text-[15px] sm:text-[15px] leading-relaxed">
                       {dash.description}
                     </p>
                   </div>
@@ -969,10 +969,10 @@ export default async function ProjectPage({ params }: Props) {
                       <span className="size-3 rounded-full bg-[#ffbd2e]/80" />
                       <span className="size-3 rounded-full bg-[#27c93f]/80" />
                     </div>
-                    <div className="flex max-w-[280px] sm:max-w-md items-center justify-center truncate rounded-md border border-white/[0.08] bg-black/40 px-3 py-1 font-mono text-[11px] text-[#aeb6c3]">
+                    <div className="flex max-w-[280px] sm:max-w-md items-center justify-center truncate rounded-md border border-white/[0.08] bg-black/40 px-3 py-1 font-mono text-sm text-[#aeb6c3]">
                       {dash.route ?? '127.0.0.1:8000/admin'}
                     </div>
-                    <span className="rounded-md border border-[rgba(168,130,255,0.3)] bg-[rgba(168,130,255,0.08)] px-2 py-0.5 text-[10px] font-semibold text-[#c4b5fd]">
+                    <span className="rounded-md border border-[rgba(168,130,255,0.3)] bg-[rgba(168,130,255,0.08)] px-2 py-0.5 text-xs font-semibold text-[#c4b5fd]">
                       {dash.badge ?? 'Admin Control Room'}
                     </span>
                   </div>
@@ -1013,7 +1013,7 @@ export default async function ProjectPage({ params }: Props) {
             <h2 className="display mt-2 text-2xl sm:text-3xl font-semibold text-[#f2f3f7]">
               {screenshots.workflowShowcase.title}
             </h2>
-            <p className="muted mt-2 max-w-3xl text-sm sm:text-base leading-relaxed">
+            <p className="muted mt-2 max-w-3xl text-[15px] sm:text-base leading-relaxed">
               {screenshots.workflowShowcase.description}
             </p>
           </div>
@@ -1026,10 +1026,10 @@ export default async function ProjectPage({ params }: Props) {
                 <span className="size-3 rounded-full bg-[#ffbd2e]/80" />
                 <span className="size-3 rounded-full bg-[#27c93f]/80" />
               </div>
-              <div className="flex max-w-[280px] sm:max-w-md items-center justify-center truncate rounded-md border border-white/[0.08] bg-black/40 px-3 py-1 font-mono text-[11px] text-[#aeb6c3]">
+              <div className="flex max-w-[280px] sm:max-w-md items-center justify-center truncate rounded-md border border-white/[0.08] bg-black/40 px-3 py-1 font-mono text-sm text-[#aeb6c3]">
                 {screenshots.workflowShowcase.route ?? '127.0.0.1:8000/admin/services'}
               </div>
-              <span className="rounded-md border border-[rgba(168,130,255,0.3)] bg-[rgba(168,130,255,0.08)] px-2 py-0.5 text-[10px] font-semibold text-[#c4b5fd]">
+              <span className="rounded-md border border-[rgba(168,130,255,0.3)] bg-[rgba(168,130,255,0.08)] px-2 py-0.5 text-xs font-semibold text-[#c4b5fd]">
                 {screenshots.workflowShowcase.badge ?? 'Service Operations'}
               </span>
             </div>
@@ -1062,7 +1062,7 @@ export default async function ProjectPage({ params }: Props) {
             <h2 className="display mt-2 text-2xl sm:text-3xl font-semibold text-[#f2f3f7]">
               Intelligent Early Warning &amp; Chat Assistant
             </h2>
-            <p className="muted mt-2 max-w-3xl text-sm sm:text-base leading-relaxed">
+            <p className="muted mt-2 max-w-3xl text-[15px] sm:text-base leading-relaxed">
               Integrated machine intelligence powered by Google Gemini and OpenAI models, analyzing live student attendance, CGPA trends, and academic queries.
             </p>
           </div>
@@ -1076,17 +1076,17 @@ export default async function ProjectPage({ params }: Props) {
                 {/* Header Information */}
                 <div className="border-b border-white/[0.08] bg-white/[0.02] p-5 sm:p-6">
                   <div className="flex items-center justify-between gap-3">
-                    <span className="rounded-full border border-[rgba(43,217,181,0.25)] bg-[rgba(43,217,181,0.08)] px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-[#69e6cd]">
+                    <span className="rounded-full border border-[rgba(43,217,181,0.25)] bg-[rgba(43,217,181,0.08)] px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[#69e6cd]">
                       {aiItem.badge ?? 'AI Module'}
                     </span>
-                    <span className="font-mono text-[11px] text-[#aeb6c3]">
+                    <span className="font-mono text-sm text-[#aeb6c3]">
                       {aiItem.route?.replace('localhost:5173/', '/')}
                     </span>
                   </div>
                   <h3 className="display mt-3 text-lg sm:text-xl font-semibold text-[#f2f3f7]">
                     {aiItem.title}
                   </h3>
-                  <p className="muted mt-2 text-xs sm:text-sm leading-relaxed">
+                  <p className="muted mt-2 text-[15px] sm:text-[15px] leading-relaxed">
                     {aiItem.description}
                   </p>
                 </div>
@@ -1124,7 +1124,7 @@ export default async function ProjectPage({ params }: Props) {
                 <h2 className="display mt-3 text-2xl sm:text-3xl font-semibold text-[#f2f3f7]">
                   {screenshots.mobileExperience.title}
                 </h2>
-                <p className="muted mt-4 text-sm sm:text-base leading-7">
+                <p className="muted mt-4 text-[15px] sm:text-base leading-7">
                   {screenshots.mobileExperience.description}
                 </p>
 
@@ -1143,7 +1143,7 @@ export default async function ProjectPage({ params }: Props) {
                   </div>
                 </div>
 
-                <div className="mt-6 inline-flex items-center gap-2 rounded-xl border border-white/10 bg-black/40 px-4 py-2 font-mono text-xs text-[#aeb6c3]">
+                <div className="mt-6 inline-flex items-center gap-2 rounded-xl border border-white/10 bg-black/40 px-4 py-2 font-mono text-sm text-[#aeb6c3]">
                   <span className="size-2 rounded-full bg-emerald-400" />
                   <span>Hosted Target: {screenshots.mobileExperience.route ?? 'Render Cloud'}</span>
                 </div>
@@ -1197,7 +1197,7 @@ export default async function ProjectPage({ params }: Props) {
             </div>
           </div>
 
-          <p className="muted mt-6 text-sm sm:text-base leading-7">
+          <p className="muted mt-6 text-[15px] sm:text-base leading-7">
             {caseStudy?.myRoleDescription ?? `Directly implemented the core backend logic, relational schema architecture, and application endpoints for ${project.title}.`}
           </p>
 
@@ -1298,7 +1298,7 @@ export default async function ProjectPage({ params }: Props) {
             </div>
           </div>
 
-          <p className="muted mt-6 text-sm sm:text-base leading-7">
+          <p className="muted mt-6 text-[15px] sm:text-base leading-7">
             {caseStudy?.databaseArchitecture.overview ??
               'Structured with a normalized MySQL relational schema emphasizing referential integrity, indexing on query keys, and Eloquent model relationships.'}
           </p>
@@ -1356,10 +1356,10 @@ export default async function ProjectPage({ params }: Props) {
                   <span className="size-2.5 rounded-full bg-[#ffbd2e]/80" />
                   <span className="size-2.5 rounded-full bg-[#27c93f]/80" />
                 </div>
-                <div className="flex max-w-[280px] sm:max-w-md items-center justify-center truncate rounded-md border border-white/[0.08] bg-black/40 px-3 py-0.5 font-mono text-[10px] text-[#aeb6c3]">
+                <div className="flex max-w-[280px] sm:max-w-md items-center justify-center truncate rounded-md border border-white/[0.08] bg-black/40 px-3 py-0.5 font-mono text-sm text-[#aeb6c3]">
                   {screenshots.technicalArchitecture.route ?? 'localhost/phpmyadmin'}
                 </div>
-                <span className="rounded-md border border-[rgba(43,217,181,0.25)] bg-[rgba(43,217,181,0.08)] px-2 py-0.5 text-[10px] font-semibold text-[#69e6cd]">
+                <span className="rounded-md border border-[rgba(43,217,181,0.25)] bg-[rgba(43,217,181,0.08)] px-2 py-0.5 text-xs font-semibold text-[#69e6cd]">
                   {screenshots.technicalArchitecture.badge ?? 'MySQL InnoDB'}
                 </span>
               </div>
@@ -1401,7 +1401,7 @@ export default async function ProjectPage({ params }: Props) {
             </div>
           </div>
 
-          <p className="muted mt-6 text-sm sm:text-base leading-7">
+          <p className="muted mt-6 text-[15px] sm:text-base leading-7">
             {caseStudy?.apiArchitecture.overview ??
               'Engineered for end-to-end reliability from client requests through validation layers, controller services, database transactions, and client responses.'}
           </p>
@@ -1418,7 +1418,7 @@ export default async function ProjectPage({ params }: Props) {
                 key={step}
                 className="flex items-center gap-4 rounded-xl border border-white/[0.07] bg-white/[0.02] p-4 text-xs sm:text-sm text-[#d9dee7]"
               >
-                <span className="flex size-7 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white/[0.05] font-mono text-xs font-semibold text-[#69e6cd]">
+                <span className="flex size-7 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white/[0.05] font-mono text-sm font-semibold text-[#69e6cd]">
                   0{stepIdx + 1}
                 </span>
                 <span className="font-medium">{step}</span>
@@ -1485,18 +1485,18 @@ export default async function ProjectPage({ params }: Props) {
                   </h3>
                 </div>
               </div>
-              <span className="w-fit shrink-0 rounded-full border border-[rgba(43,217,181,0.2)] bg-[rgba(43,217,181,0.07)] px-3.5 py-1.5 text-[10px] font-semibold uppercase tracking-wider text-[#69e6cd]">
+              <span className="w-fit shrink-0 rounded-full border border-[rgba(43,217,181,0.2)] bg-[rgba(43,217,181,0.07)] px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider text-[#69e6cd]">
                 Published on {publication.publisher}
               </span>
             </div>
 
             <dl className="mt-8 grid gap-4 border-t border-white/10 pt-6 sm:grid-cols-2">
               <div>
-                <dt className="text-[10px] font-semibold uppercase tracking-wider text-[#aeb6c3]">Report Version</dt>
+                <dt className="text-xs font-semibold uppercase tracking-wider text-[#aeb6c3]">Report Version</dt>
                 <dd className="mt-1.5 text-sm font-medium text-[#f2f3f7]">{publication.version}</dd>
               </div>
               <div>
-                <dt className="text-[10px] font-semibold uppercase tracking-wider text-[#aeb6c3]">DOI Identifier</dt>
+                <dt className="text-xs font-semibold uppercase tracking-wider text-[#aeb6c3]">DOI Identifier</dt>
                 <dd className="mt-1.5 break-all font-mono text-sm text-[#c4b5fd]">{publication.doi}</dd>
               </div>
             </dl>
@@ -1520,7 +1520,7 @@ export default async function ProjectPage({ params }: Props) {
           <h2 className="display mt-2 text-2xl font-semibold text-[#f2f3f7]">
             {isWorkflow ? 'Implementation Summary & Learning Outcomes' : 'Project Delivery & Technical Achievements'}
           </h2>
-          <p className="muted mt-4 text-sm leading-7">
+          <p className="muted mt-4 text-[15px] leading-7">
             {caseStudy?.finalResult.summary ??
               `Successfully engineered and documented ${project.title}, demonstrating real full-stack capability with verifiable code repositories.`}
           </p>

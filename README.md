@@ -151,7 +151,7 @@ The website uses an editorial dark visual system, subtle motion, accessible inte
 
 - React Hook Form
 - Zod validation
-- Web3Forms submission
+- Server-side SMTP submission
 - Honeypot anti-spam field
 - Success and error feedback
 - Clear fallback when contact delivery is not configured
@@ -184,7 +184,7 @@ The website uses an editorial dark visual system, subtle motion, accessible inte
 | **Animation** | Motion |
 | **Forms** | React Hook Form |
 | **Validation** | Zod |
-| **Contact Delivery** | Web3Forms |
+| **Contact Delivery** | SMTP via Nodemailer |
 | **Icons** | Lucide React, React Icons |
 | **Linting** | Oxlint |
 | **CI** | GitHub Actions |
@@ -241,7 +241,7 @@ flowchart TD
 
     E --> I[React Hook Form]
     I --> J[Zod Validation]
-    J --> K[Web3Forms API]
+    J --> K[Server-side SMTP endpoint]
 
     B --> L[SEO & Metadata]
     L --> L1[Open Graph]
@@ -527,7 +527,11 @@ cp .env.example .env.local
 
 ```env
 NEXT_PUBLIC_SITE_URL=http://localhost:3000
-NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY=your_web3forms_access_key
+SMTP_HOST=your-smtp-host
+SMTP_PORT=587
+SMTP_USER=your-smtp-username
+SMTP_PASS=your-smtp-password
+SMTP_FROM=your-verified-sender@example.com
 ```
 
 ### Environment Variable Reference
@@ -535,7 +539,10 @@ NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY=your_web3forms_access_key
 | Variable | Purpose |
 |---|---|
 | `NEXT_PUBLIC_SITE_URL` | Canonical site URL used for metadata and production links |
-| `NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY` | Public Web3Forms access key used by the browser contact form. This key is designed by Web3Forms for client-side form submission; do not use this prefix for any other credential. |
+| `SMTP_HOST`, `SMTP_PORT` | SMTP provider hostname and port (use 465 for implicit TLS or 587 for STARTTLS). |
+| `SMTP_SECURE` | Optional `true` for implicit TLS on a nonstandard port; defaults to `true` on port 465. |
+| `SMTP_USER`, `SMTP_PASS` | Server-only SMTP credentials. `SMTP_PASSWORD` is also accepted instead of `SMTP_PASS`. |
+| `SMTP_FROM` | Optional verified sender address; defaults to `SMTP_USER`. |
 
 > Never commit real private credentials or production secrets to GitHub.
 
@@ -613,7 +620,7 @@ flowchart LR
     A[Visitor] --> B[Contact Form]
     B --> C[React Hook Form]
     C --> D[Zod Validation]
-    D -->|Valid| E[Web3Forms API]
+    D -->|Valid| E[SMTP API route]
     D -->|Invalid| F[Inline Validation Error]
     E -->|Success| G[Success Message]
     E -->|Failure| H[Error / Email Fallback]
@@ -723,10 +730,16 @@ flowchart LR
 
 ```env
 NEXT_PUBLIC_SITE_URL=https://your-domain.com
-NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY=your_web3forms_access_key
+SMTP_HOST=your-smtp-host
+SMTP_PORT=587
+SMTP_USER=your-smtp-username
+SMTP_PASS=your-smtp-password
+SMTP_FROM=your-verified-sender@example.com
 ```
 
-In Vercel, add `NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY` for the Production, Preview, and Development environments as required, then redeploy. Do not add the key value to source control.
+In Vercel, add the server-only SMTP variables for the Production, Preview, and Development environments as required, then redeploy. SMTP port 25 is blocked by Vercel; use the provider's TLS port 465 or 587. The sender must be permitted by your SMTP provider. Do not add credentials to source control.
+
+If SMTP delivery fails, the form offers an email draft containing the visitor's details. The visitor must open an email app and send the draft; that fallback is not automatic delivery. The API has a per-instance rate limit; use hosting-level rate limiting for protection across instances.
 
 ### After Deployment Verify
 

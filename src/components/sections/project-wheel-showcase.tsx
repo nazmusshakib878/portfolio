@@ -1,5 +1,6 @@
 'use client'
 
+import { Accent } from '@/components/ui/accent'
 import { useState, useEffect, useRef, useCallback, memo } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
@@ -205,18 +206,18 @@ const ProjectCard = memo(function ProjectCard({
 
         {/* Top Bar Badges */}
         <div className="pointer-events-none absolute left-3.5 top-3.5 flex items-center gap-1.5 z-20">
-          <span className="rounded-full border border-white/15 bg-black/80 px-2.5 py-0.5 font-mono text-[10px] font-bold text-white shadow-sm">
+          <span className="rounded-full border border-white/15 bg-black/80 px-2.5 py-0.5 font-mono text-sm font-bold text-white shadow-sm">
             {String(index + 1).padStart(2, '0')}
           </span>
           {isActive && (
-            <span className="max-w-[calc(100%-5.5rem)] truncate rounded-full border border-[#00f5ff]/35 bg-[#00f5ff]/12 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[#00f5ff]">
+            <span className="max-w-[calc(100%-5.5rem)] truncate rounded-full border border-[#00f5ff]/35 bg-[#00f5ff]/12 px-2.5 py-0.5 text-xs font-semibold uppercase tracking-wider text-[#00f5ff]">
               {project.category}
             </span>
           )}
         </div>
 
         {isActive && project.liveUrl && (
-          <span className="pointer-events-none absolute right-3.5 top-3.5 inline-flex items-center gap-1 rounded-full border border-emerald-500/35 bg-black/80 px-2.5 py-0.5 text-[9px] font-semibold uppercase tracking-wider text-emerald-400 z-20">
+          <span className="pointer-events-none absolute right-3.5 top-3.5 inline-flex items-center gap-1 rounded-full border border-emerald-500/35 bg-black/80 px-2.5 py-0.5 text-xs font-semibold uppercase tracking-wider text-emerald-400 z-20">
             <span className="size-1.5 rounded-full bg-emerald-400 shadow-[0_0_6px_#34d399]" />
             Live
           </span>
@@ -229,11 +230,11 @@ const ProjectCard = memo(function ProjectCard({
           {/* Top: Category, Role, Title, Summary */}
           <div className="flex flex-col gap-2 sm:gap-2.5">
             <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5">
-              <span className="font-mono text-xs font-semibold uppercase tracking-wider text-[#00f5ff] shrink-0">
+              <span className="text-sm font-semibold uppercase tracking-wider text-[#00f5ff] shrink-0">
                 {project.category}
               </span>
               {project.role && (
-                <span className="text-[11.5px] font-medium text-[#c4cad4] text-right">
+                <span className="text-xs font-medium text-[#c4cad4] text-right">
                   {project.role}
                 </span>
               )}
@@ -254,19 +255,19 @@ const ProjectCard = memo(function ProjectCard({
                 className="group/storefront relative block overflow-hidden rounded-xl border border-emerald-400/25 bg-[#071a18] p-2.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)] transition hover:border-emerald-300/55"
               >
                 <div className="flex items-center justify-between gap-2 border-b border-white/[0.08] pb-2">
-                  <span className="inline-flex items-center gap-1.5 font-mono text-[9px] font-bold uppercase tracking-[0.12em] text-orange-300">
-                    <span className="grid size-4 place-items-center rounded bg-orange-400 text-[9px] text-[#071a18]">G</span>
+                  <span className="inline-flex items-center gap-1.5 text-sm font-bold uppercase tracking-[0.12em] text-orange-300">
+                    <span className="grid size-4 place-items-center rounded bg-orange-400 text-xs text-[#071a18]">G</span>
                     Ghorer Bazar
                   </span>
-                  <span className="rounded-full bg-emerald-400/10 px-1.5 py-0.5 text-[8px] font-semibold text-emerald-300">Storefront</span>
+                  <span className="rounded-full bg-emerald-400/10 px-1.5 py-0.5 text-xs font-semibold text-emerald-300">Storefront</span>
                 </div>
-                <div className="mt-2 flex items-center gap-1.5 rounded-md border border-white/[0.08] bg-white/[0.05] px-2 py-1 text-[8px] text-[#aeb6c3]">
+                <div className="mt-2 flex items-center gap-1.5 rounded-md border border-white/[0.08] bg-white/[0.05] px-2 py-1 text-xs text-[#aeb6c3]">
                   <span className="size-1.5 rounded-full bg-orange-400" />
                   Search groceries, honey, dates…
                 </div>
                 <div className="mt-2 flex gap-1 overflow-hidden">
                   {['Honey', 'Oil & Ghee', 'Dates', 'Spices'].map((category) => (
-                    <span key={category} className="shrink-0 rounded-md bg-white/[0.06] px-1.5 py-1 text-[8px] font-medium text-[#d9dee7]">
+                    <span key={category} className="shrink-0 rounded-md bg-white/[0.06] px-1.5 py-1 text-xs font-medium text-[#d9dee7]">
                       {category}
                     </span>
                   ))}
@@ -274,22 +275,22 @@ const ProjectCard = memo(function ProjectCard({
                 <div className="mt-2 grid grid-cols-2 gap-1.5">
                   <div className="rounded-lg border border-white/[0.08] bg-white/[0.04] p-2">
                     <div className="h-5 w-5 rounded-full bg-[linear-gradient(135deg,#f59e0b,#854d0e)]" />
-                    <p className="mt-1 text-[8px] font-medium text-white">Top-selling groceries</p>
-                    <span className="text-[8px] text-orange-300">Add to cart</span>
+                    <p className="mt-1 text-[15px] font-medium text-white">Top-selling groceries</p>
+                    <span className="text-xs text-orange-300">Add to cart</span>
                   </div>
                   <div className="rounded-lg border border-white/[0.08] bg-white/[0.04] p-2">
                     <div className="h-5 w-5 rounded-full bg-[linear-gradient(135deg,#fde68a,#b45309)]" />
-                    <p className="mt-1 text-[8px] font-medium text-white">Daily essentials</p>
-                    <span className="text-[8px] text-orange-300">Buy now</span>
+                    <p className="mt-1 text-[15px] font-medium text-white">Daily essentials</p>
+                    <span className="text-xs text-orange-300">Buy now</span>
                   </div>
                 </div>
-                <div className="mt-2 flex items-center justify-between text-[8px] font-semibold text-emerald-300">
+                <div className="mt-2 flex items-center justify-between text-xs font-semibold text-emerald-300">
                   <span>Open live interface</span>
                   <ExternalLink size={10} className="transition group-hover/storefront:translate-x-0.5 group-hover/storefront:-translate-y-0.5" />
                 </div>
               </a>
             ) : (
-              <p className="line-clamp-3 text-[11px] sm:text-[11.5px] leading-relaxed text-[#c4cad4]">
+              <p className="line-clamp-3 text-[15px] sm:text-[15px] leading-relaxed text-[#c4cad4]">
                 {project.summary}
               </p>
             )}
@@ -309,15 +310,15 @@ const ProjectCard = memo(function ProjectCard({
                     <ExternalLink size={12} />
                   </span>
                   <span className="min-w-0 text-left">
-                    <span className="block font-mono text-[9px] font-semibold uppercase tracking-[0.14em] text-emerald-300">
+                    <span className="block text-sm font-semibold uppercase tracking-[0.14em] text-emerald-300">
                       Project Interface
                     </span>
-                    <span className="block truncate text-[10px] text-[#c4cad4]">
+                    <span className="block truncate text-xs text-[#c4cad4]">
                       {project.liveLabel ?? 'Open live experience'}
                     </span>
                   </span>
                 </span>
-                <span className="shrink-0 text-[10px] font-semibold text-emerald-300 transition-transform group-hover/interface:translate-x-0.5">
+                <span className="shrink-0 text-xs font-semibold text-emerald-300 transition-transform group-hover/interface:translate-x-0.5">
                   Open
                 </span>
               </a>
@@ -327,7 +328,7 @@ const ProjectCard = memo(function ProjectCard({
           {/* Middle: Key Architectural Highlights */}
           {project.keyFeatures && project.keyFeatures.length > 0 && (
             <div className="my-auto py-1.5 hidden sm:flex flex-col">
-              <ul className="flex flex-col text-[11px] text-[#c4cad4]">
+              <ul className="flex flex-col text-xs text-[#c4cad4]">
                 {project.keyFeatures.slice(0, 1).map((feature, fIdx) => (
                   <li key={fIdx} className="flex items-start gap-1.5 leading-snug">
                     <Check size={12} className="shrink-0 text-[#00f5ff] mt-0.5" />
@@ -344,7 +345,7 @@ const ProjectCard = memo(function ProjectCard({
               {project.technologies.slice(0, isMobile ? 3 : 5).map((tech) => (
                 <span
                   key={tech}
-                  className={`rounded-lg border px-2.5 py-1 text-[11px] font-medium ${getTechBadgeStyle(
+                  className={`rounded-lg border px-2.5 py-1 text-xs font-medium ${getTechBadgeStyle(
                     tech
                   )}`}
                 >
@@ -358,7 +359,7 @@ const ProjectCard = memo(function ProjectCard({
                 href={caseStudyHref}
                 onClick={onLinkClick}
                 data-action-button="true"
-                className="inline-flex h-10 min-w-0 items-center justify-center gap-1.5 rounded-lg border border-[#00f5ff]/35 bg-[#00f5ff]/[0.07] px-2 text-[10px] font-semibold text-[#8ff8ff] transition hover:bg-[#00f5ff]/[0.13] sm:h-8"
+                className="inline-flex h-10 min-w-0 items-center justify-center gap-1.5 rounded-lg border border-[#00f5ff]/35 bg-[#00f5ff]/[0.07] px-2 text-xs font-semibold text-[#8ff8ff] transition hover:bg-[#00f5ff]/[0.13] sm:h-8"
               >
                 <ArrowUpRight size={12} />
                 <span>Case Study</span>
@@ -370,7 +371,7 @@ const ProjectCard = memo(function ProjectCard({
                   rel="noopener noreferrer"
                   onClick={onLinkClick}
                   data-action-button="true"
-                  className="inline-flex h-10 min-w-0 items-center justify-center gap-1.5 rounded-lg border border-emerald-500/40 bg-emerald-500/10 px-2 text-[10px] font-semibold text-emerald-400 transition hover:bg-emerald-500/20 sm:h-8"
+                  className="inline-flex h-10 min-w-0 items-center justify-center gap-1.5 rounded-lg border border-emerald-500/40 bg-emerald-500/10 px-2 text-xs font-semibold text-emerald-400 transition hover:bg-emerald-500/20 sm:h-8"
                   aria-label={`${project.liveLabel ?? 'Live Demo'} of ${project.title}`}
                   title={project.liveLabel ?? 'Live Demo'}
                 >
@@ -386,7 +387,7 @@ const ProjectCard = memo(function ProjectCard({
                   rel="noopener noreferrer"
                   onClick={onLinkClick}
                   data-action-button="true"
-                  className="inline-flex h-10 min-w-0 items-center justify-center gap-1.5 rounded-lg border border-white/15 bg-white/[0.04] px-2 text-[10px] font-semibold text-[#d9dee7] transition hover:border-white/30 hover:text-white sm:h-8"
+                  className="inline-flex h-10 min-w-0 items-center justify-center gap-1.5 rounded-lg border border-white/15 bg-white/[0.04] px-2 text-xs font-semibold text-[#d9dee7] transition hover:border-white/30 hover:text-white sm:h-8"
                   aria-label={project.githubLabel ?? `GitHub repo of ${project.title}`}
                   title={project.githubLabel ?? 'GitHub Repository'}
                 >
@@ -401,10 +402,10 @@ const ProjectCard = memo(function ProjectCard({
         /* Compact inactive preview: cover, identity and stack without an empty lower body. */
         <div className="relative flex flex-col p-4 sm:p-5">
           <div className="flex items-center justify-between">
-            <span className="font-mono text-[11px] font-medium uppercase tracking-wider text-[#9aa6b7]">
+            <span className="text-sm font-medium uppercase tracking-wider text-[#9aa6b7]">
               {project.category}
             </span>
-            <span className="font-mono text-[11px] text-[#aeb6c3]">
+            <span className="font-mono text-sm text-[#aeb6c3]">
               {String(index + 1).padStart(2, '0')}
             </span>
           </div>
@@ -415,7 +416,7 @@ const ProjectCard = memo(function ProjectCard({
 
           <div className="mt-3 flex flex-wrap gap-1.5">
             {project.technologies.slice(0, 3).map((tech) => (
-              <span key={tech} className={`rounded-md border px-2 py-0.5 text-[10px] font-medium ${getTechBadgeStyle(tech)}`}>
+              <span key={tech} className={`rounded-md border px-2 py-0.5 text-xs font-medium ${getTechBadgeStyle(tech)}`}>
                 {tech}
               </span>
             ))}
@@ -1054,12 +1055,12 @@ export function ProjectWheelShowcase() {
             <div>
               <div className="flex items-center gap-2 text-[#00f5ff]">
                 <Sparkles size={16} className="text-[#00f5ff]" />
-                <p className="eyebrow text-[#00f5ff]">01 / Featured Case Studies</p>
+                <p className="eyebrow text-[#00f5ff]">Featured Case Studies</p>
               </div>
               <h2 className="display mt-2.5 text-[clamp(2.2rem,4.2vw,4.2rem)] font-semibold text-[#f2f3f7]">
-                Featured <span className="text-[#9aa6b7]">Case Studies</span>
+                Featured <Accent>Case Studies</Accent>
               </h2>
-              <p className="muted mt-3 max-w-xl text-sm leading-6">
+              <p className="muted mt-3 max-w-xl text-[15px] leading-6">
                 Interactive rotary carousel showcasing production Laravel architectures, Next.js applications, and autonomous n8n workflows.
               </p>
             </div>
@@ -1168,7 +1169,7 @@ export function ProjectWheelShowcase() {
         >
           <div className="flex items-center gap-1.5 rounded-full border border-[#00f5ff]/35 bg-[#080c18]/90 px-3.5 py-1 shadow-[0_0_24px_rgba(0,245,255,0.28)]">
             <span className="size-1.5 rounded-full bg-[#00f5ff] shadow-[0_0_8px_#00f5ff] animate-pulse" />
-            <span className="font-mono text-[9px] font-bold uppercase tracking-[0.2em] text-[#00f5ff]">
+            <span className="text-sm font-bold uppercase tracking-[0.2em] text-[#00f5ff]">
               Active Project
             </span>
           </div>
@@ -1219,7 +1220,7 @@ export function ProjectWheelShowcase() {
             <span className="text-white/60"> / {String(total).padStart(2, '0')}</span>
           </span>
           <span className="h-4 w-px bg-white/10" />
-          <p className="display text-sm sm:text-base font-semibold text-[#f2f3f7] max-w-full sm:max-w-md">
+          <p className="display text-[15px] sm:text-base font-semibold text-[#f2f3f7] max-w-full sm:max-w-md">
             {projects[activeIndex]?.title}
           </p>
         </div>
@@ -1253,33 +1254,33 @@ export function ProjectWheelShowcase() {
         {/* 1. Active Pipeline Card */}
         <div className="group flex min-h-[170px] flex-col justify-between rounded-[22px] border border-[rgba(170,150,255,0.22)] bg-[radial-gradient(circle_at_70%_20%,rgba(170,150,255,0.1),transparent_45%),rgba(11,14,20,0.85)] p-5 sm:p-6 backdrop-blur-md transition duration-300 hover:-translate-y-0.5 hover:border-[rgba(170,150,255,0.42)]">
           <div className="flex items-center justify-between gap-3">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-[rgba(170,150,255,0.3)] bg-[rgba(170,150,255,0.08)] px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-[#c4b5fd]">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[rgba(170,150,255,0.3)] bg-[rgba(170,150,255,0.08)] px-2.5 py-1 text-xs font-semibold uppercase tracking-wider text-[#c4b5fd]">
               <span className="size-1.5 rounded-full bg-[#aa96ff] animate-pulse" />
               Active Pipeline
             </span>
-            <span className="font-mono text-xs text-[#aeb6c3]">In Progress</span>
+            <span className="text-sm text-[#aeb6c3]">In Progress</span>
           </div>
 
           <div className="mt-3">
             <h3 className="display text-lg font-semibold text-[#f2f3f7]">
               Full-Stack & AI Systems
             </h3>
-            <p className="muted mt-1.5 text-xs sm:text-sm leading-relaxed">
+            <p className="muted mt-1.5 text-[15px] sm:text-[15px] leading-relaxed">
               Architecting high-throughput Laravel & MySQL backends connected to Next.js 16 App Router interfaces with real-time AI reasoning workflows.
             </p>
           </div>
 
           <div className="mt-4 flex flex-wrap gap-1.5 border-t border-white/[0.07] pt-3">
-            <span className="rounded-md border border-[rgba(170,150,255,0.28)] bg-[rgba(170,150,255,0.07)] px-2 py-0.5 text-[10px] font-medium text-[#c4b5fd]">
+            <span className="rounded-md border border-[rgba(170,150,255,0.28)] bg-[rgba(170,150,255,0.07)] px-2 py-0.5 text-xs font-medium text-[#c4b5fd]">
               Next.js 16
             </span>
-            <span className="rounded-md border border-[rgba(240,83,64,0.28)] bg-[rgba(240,83,64,0.07)] px-2 py-0.5 text-[10px] font-medium text-[#ff9c90]">
+            <span className="rounded-md border border-[rgba(240,83,64,0.28)] bg-[rgba(240,83,64,0.07)] px-2 py-0.5 text-xs font-medium text-[#ff9c90]">
               Laravel 12
             </span>
-            <span className="rounded-md border border-[rgba(170,150,255,0.28)] bg-[rgba(170,150,255,0.07)] px-2 py-0.5 text-[10px] font-medium text-[#c4b5fd]">
+            <span className="rounded-md border border-[rgba(170,150,255,0.28)] bg-[rgba(170,150,255,0.07)] px-2 py-0.5 text-xs font-medium text-[#c4b5fd]">
               AI APIs
             </span>
-            <span className="rounded-md border border-[rgba(43,217,181,0.28)] bg-[rgba(43,217,181,0.07)] px-2 py-0.5 text-[10px] font-medium text-[#69e6cd]">
+            <span className="rounded-md border border-[rgba(43,217,181,0.28)] bg-[rgba(43,217,181,0.07)] px-2 py-0.5 text-xs font-medium text-[#69e6cd]">
               MySQL
             </span>
           </div>
@@ -1293,7 +1294,7 @@ export function ProjectWheelShowcase() {
           className="group flex min-h-[170px] flex-col justify-between rounded-[22px] border border-[rgba(43,217,181,0.2)] bg-[radial-gradient(circle_at_70%_20%,rgba(43,217,181,0.1),transparent_42%),rgba(11,14,20,0.82)] p-5 sm:p-6 backdrop-blur-md transition duration-300 hover:-translate-y-0.5 hover:border-[rgba(43,217,181,0.4)]"
         >
           <div className="flex items-center justify-between gap-3">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-[rgba(43,217,181,0.25)] bg-[rgba(43,217,181,0.08)] px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-[#69e6cd]">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[rgba(43,217,181,0.25)] bg-[rgba(43,217,181,0.08)] px-2.5 py-1 text-xs font-semibold uppercase tracking-wider text-[#69e6cd]">
               <SiGithub size={11} />
               Open Source
             </span>
@@ -1307,7 +1308,7 @@ export function ProjectWheelShowcase() {
             <h3 className="display text-lg font-semibold text-[#f2f3f7]">
               GitHub Repository Collection
             </h3>
-            <p className="muted mt-1.5 text-xs sm:text-sm leading-relaxed">
+            <p className="muted mt-1.5 text-[15px] sm:text-[15px] leading-relaxed">
               Explore open-source Laravel repositories, academic coursework implementations, and utility automation scripts directly on GitHub.
             </p>
           </div>

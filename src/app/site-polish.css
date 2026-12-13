@@ -1,0 +1,31 @@
+/* Shared rhythm and readable labels for the portfolio's existing sections. */
+main > section.section { padding-block: 5rem; }
+main section.section section.section { margin-top: 4rem; padding-block: 4rem 0; border-top: 1px solid rgba(184, 209, 228, .14); }
+@media (min-width: 768px) { main > section.section { padding-block: 7rem; } }
+.new-hero__stats { width: 100%; border-radius: 1rem; overflow: hidden; }
+.new-hero__actions .new-button { min-height: 3.4rem; }
+.section-heading-frame { display: flex !important; flex-direction: column; align-items: flex-start; gap: .8rem; }
+.section-heading-frame > div { display: contents; }
+.section-heading-frame > div > .eyebrow { order: 0; color: #8ee4d1 !important; font-size: .75rem; }
+.section-heading-frame > div > h2 { order: 1; }
+.section-heading-frame > div > p:not(.eyebrow) { order: 2; max-width: 50rem !important; margin-top: 0; color: #cbd5e1 !important; font-size: .9375rem !important; }
+.section-heading-frame > div > div { order: 3; margin: 0; }
+main > .section:not(.project-gallery) .section-heading-frame h2.display > span { color: #b8d4ee; font-family: var(--font-display); font-style: normal; font-weight: 400; }
+main section.section:not(.project-gallery) article { border-radius: 1rem; border-color: rgba(255, 255, 255, .1); background: rgba(255, 255, 255, .03); }
+main section.section:not(.project-gallery) article:hover { border-color: rgba(94, 234, 212, .4); box-shadow: 0 12px 36px rgba(43, 217, 181, .1); }
+main [class*="text-[9"], main [class*="text-[10"], main [class*="text-[11"] { font-size: .75rem; }
+main [class*="text-[#747b8b]"], main [class*="text-[#7f8b98]"], main [class*="text-[#8e95a5]"] { color: #b7c8d7; }
+.social-rail a { min-width: 44px; min-height: 44px; }
+.footer-socials a { width: 44px; height: 44px; }
+@media (max-width: 1399px) { .social-rail { display: none; } }
+.portfolio-footer a:focus-visible, main :focus-visible, header :focus-visible { outline: 3px solid #8bf3dc; outline-offset: 3px; }
+@media (max-width: 767px) {
+  .portfolio-footer { padding-bottom: calc(6rem + env(safe-area-inset-bottom)); }
+  .shakib-ai-button { bottom: calc(5.5rem + env(safe-area-inset-bottom)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  main *, .shakib-ai-button * { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+
+/* Keep the architecture section flush with the adjoining navy sections. */
+main > #architecture.section { background: #101b2b; }

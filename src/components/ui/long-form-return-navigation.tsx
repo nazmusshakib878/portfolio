@@ -34,7 +34,7 @@ export function LongFormReturnNavigation({
             href={secondaryHref}
             className="group inline-flex items-center gap-2 rounded-full border border-white/10 bg-transparent px-5 py-2.5 text-xs font-medium text-[#a5acba] transition-all duration-200 hover:border-white/20 hover:bg-white/[0.04] hover:text-white active:scale-95"
           >
-            <Home size={13} className="text-[#7f8b98] transition-colors group-hover:text-[#2bd9b5]" />
+            <Home size={13} className="text-slate-400 transition-colors group-hover:text-[#2bd9b5]" />
             <span>{secondaryLabel}</span>
           </SmartBackLink>
         )}

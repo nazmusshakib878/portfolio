@@ -8,11 +8,12 @@ export const blogPosts: BlogPost[] = [
       'A practical guide to securing decoupled APIs with Laravel Sanctum, personal access tokens, and route middleware protection.',
     category: 'Laravel / Backend',
     tags: ['Laravel', 'Sanctum', 'REST API', 'Authentication'],
-    publishedAt: '2026-08-26',
-    formattedDate: 'August 26, 2026',
+    publishedAt: '',
+    formattedDate: '',
     readingTime: '6 min read',
     featured: true,
     isDraft: true,
+    published: false,
     introduction:
       'When building decoupled modern web applications—such as pairing a React or Next.js client with a Laravel backend—securing API communication without heavy OAuth2 infrastructure overhead is a critical architectural requirement. Laravel Sanctum provides a lightweight, token-based authentication system tailored for mobile apps, SPAs, and simple token-driven REST APIs.',
     sections: [
@@ -154,11 +155,12 @@ Route::middleware('auth:sanctum')->group(function () {
       'Understanding the Model-View-Controller pattern in Laravel and scaling beyond basic controllers with service layers and repository abstractions.',
     category: 'Laravel / Architecture',
     tags: ['Laravel', 'MVC', 'PHP', 'Architecture'],
-    publishedAt: '2026-08-26',
-    formattedDate: 'August 26, 2026',
+    publishedAt: '',
+    formattedDate: '',
     readingTime: '5 min read',
     featured: true,
     isDraft: true,
+    published: false,
     introduction:
       'The Model-View-Controller (MVC) architectural pattern is the foundational blueprint of Laravel. By separating data persistence, business logic, and presentation concerns, MVC ensures that web applications remain testable, maintainable, and modular as codebase complexity scales.',
     sections: [
@@ -306,11 +308,12 @@ class BookingController extends Controller
       'Practical notes and personal learnings from building real-world projects with React Server Components (RSC) and Client Components in the Next.js App Router.',
     category: 'Next.js / Frontend',
     tags: ['Next.js', 'React', 'Server Components', 'Client Components'],
-    publishedAt: '2026-08-26',
-    formattedDate: 'August 26, 2026',
+    publishedAt: '',
+    formattedDate: '',
     readingTime: '6 min read',
     featured: true,
     isDraft: true,
+    published: false,
     introduction:
       'When I transitioned from classic React SPAs to the Next.js App Router, understanding the boundary between Server Components and Client Components was one of the biggest learning curves. In Next.js, components run on the server by default. Based on my hands-on experience building web applications and this portfolio, here is a practical, beginner-to-intermediate breakdown of how both component types work and how I decide between them in real projects.',
     sections: [
@@ -437,34 +440,35 @@ export function Reveal({ children }: { children: ReactNode }) {
 ]
 
 export function getAllBlogPosts(): BlogPost[] {
-  return blogPosts
+  return blogPosts.filter((post) => post.published)
 }
 
 export function getFeaturedBlogPosts(limit = 3): BlogPost[] {
-  return blogPosts.filter((post) => post.featured).slice(0, limit)
+  return blogPosts.filter((post) => post.featured && post.published).slice(0, limit)
 }
 
 export function getBlogPostBySlug(slug: string): BlogPost | undefined {
   const normalized = slug.toLowerCase().trim()
-  return blogPosts.find((post) => post.slug.toLowerCase() === normalized)
+  return blogPosts.find((post) => post.published && post.slug.toLowerCase() === normalized)
 }
 
 export function getAdjacentBlogPosts(currentSlug: string): {
   previous: BlogPost | null
   next: BlogPost | null
 } {
-  const index = blogPosts.findIndex((post) => post.slug === currentSlug)
+  const publishedPosts = getAllBlogPosts()
+  const index = publishedPosts.findIndex((post) => post.slug === currentSlug)
   if (index === -1) {
     return { previous: null, next: null }
   }
 
-  const previous = index > 0 ? blogPosts[index - 1] : blogPosts[blogPosts.length - 1]
-  const next = index < blogPosts.length - 1 ? blogPosts[index + 1] : blogPosts[0]
+  const previous = index > 0 ? publishedPosts[index - 1] : publishedPosts[publishedPosts.length - 1]
+  const next = index < publishedPosts.length - 1 ? publishedPosts[index + 1] : publishedPosts[0]
 
   return { previous, next }
 }
 
 export function getAllBlogCategories(): string[] {
-  const categories = new Set(blogPosts.map((post) => post.category))
+  const categories = new Set(getAllBlogPosts().map((post) => post.category))
   return ['All', ...Array.from(categories)]
 }

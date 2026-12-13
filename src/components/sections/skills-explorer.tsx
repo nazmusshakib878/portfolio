@@ -1,303 +1,476 @@
 'use client'
 
-import { useState } from 'react'
 import {
-  Bot,
-  Check,
-  Code2,
-  Cpu,
-  Database,
-  GitBranch,
-  Layers,
-  Lock,
-  Server,
-  ShieldCheck,
-  Sparkles,
-  Terminal,
-  Workflow,
-  Wrench,
-} from 'lucide-react'
-import {
-  SiDocker,
-  SiGit,
-  SiGithub,
-  SiGooglegemini,
-  SiJavascript,
-  SiLaravel,
-  SiMysql,
-  SiN8N,
-  SiNextdotjs,
-  SiPhp,
-  SiPostman,
-  SiReact,
-  SiTailwindcss,
-  SiTypescript,
-  SiVite,
-} from 'react-icons/si'
-import { Reveal } from '@/components/ui/reveal'
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+  useSyncExternalStore,
+  type CSSProperties,
+} from 'react'
+import { createPortal } from 'react-dom'
+import { motion, useReducedMotion } from 'motion/react'
+import { Card } from '@/components/ui/card'
+import { portfolioData, type PortfolioProject } from '@/data/portfolio'
+import { skills, type Skill, type SkillGroup } from '@/data/skills'
 
-// Authentic OpenAI SVG Icon
-function OpenAiIcon({ size = 18, className = '' }: { size?: number; className?: string }) {
-  return (
-    <svg
-      width={size}
-      height={size}
-      viewBox="0 0 24 24"
-      fill="currentColor"
-      className={className}
-      aria-hidden="true"
-    >
-      <path d="M22.282 9.821a5.985 5.985 0 0 0-.516-4.91 6.046 6.046 0 0 0-6.51-2.9A6.065 6.065 0 0 0 4.981 4.18a5.985 5.985 0 0 0-3.998 2.9 6.046 6.046 0 0 0 .743 7.097 5.98 5.98 0 0 0 .51 4.911 6.051 6.051 0 0 0 6.515 2.9A5.985 5.985 0 0 0 13.26 24a6.056 6.056 0 0 0 5.772-4.206 5.99 5.99 0 0 0 3.997-2.9 6.056 6.056 0 0 0-.747-7.073zM13.26 22.43a4.476 4.476 0 0 1-2.876-1.04l.141-.081 4.779-2.758a.795.795 0 0 0 .392-.681v-6.737l2.02 1.168a.071.071 0 0 1 .038.052v5.583a4.504 4.504 0 0 1-4.494 4.494zM3.6 18.304a4.47 4.47 0 0 1-.535-3.014l.142.085 4.783 2.759a.771.771 0 0 0 .78 0l5.843-3.369v2.332a.08.08 0 0 1-.033.062L9.74 19.95a4.5 4.5 0 0 1-6.14-1.646zM2.34 8.783a4.485 4.485 0 0 1 2.366-1.973V12.7a.766.766 0 0 0 .388.677l5.815 3.355-2.02 1.169a.076.076 0 0 1-.071 0l-4.83-2.786A4.504 4.504 0 0 1 2.34 8.783zm16.599 3.845L13.1 9.259l2.02-1.164a.076.076 0 0 1 .071 0l4.83 2.791a4.494 4.494 0 0 1-.676 8.105v-5.878a.79.79 0 0 0-.407-.685zm2.01-3.023l-.141-.085-4.774-2.782a.776.776 0 0 0-.785 0L9.409 10.12V7.777a.08.08 0 0 1 .033-.062L14.28 4.93a4.5 4.5 0 0 1 6.67 4.675zM8.528 14.894l-2.02-1.168a.071.071 0 0 1-.038-.052V8.09a4.504 4.504 0 0 1 7.37-3.454l-.142.08-4.778 2.758a.795.795 0 0 0-.392.681zm1.097-2.365l2.602-1.5 2.607 1.5v2.999l-2.597 1.5-2.612-1.5z" />
-    </svg>
+type SkillProject = Pick<PortfolioProject, 'title' | 'technologies'> & {
+  id?: string
+}
+
+function normalizeTechnology(value: string) {
+  return value.trim().toLowerCase()
+}
+
+const desktopQuery = '(min-width: 64rem)'
+
+function subscribeToDesktop(callback: () => void) {
+  const query = window.matchMedia(desktopQuery)
+  query.addEventListener('change', callback)
+  return () => query.removeEventListener('change', callback)
+}
+
+function getDesktopSnapshot() {
+  return window.matchMedia(desktopQuery).matches
+}
+
+function subscribeToPortalRoot() {
+  return () => {}
+}
+
+function getPortalRootSnapshot() {
+  return document.body
+}
+
+export function useSkillUsage(
+  projects: readonly SkillProject[],
+  skillList: readonly Skill[],
+) {
+  return useMemo(
+    () =>
+      new Map(
+        skillList.map((skill) => {
+          const names = new Set(
+            [skill.name, ...(skill.aliases ?? [])].map(normalizeTechnology),
+          )
+          const matchingProjects = projects.filter((project) =>
+            project.technologies.some((technology) =>
+              names.has(normalizeTechnology(technology)),
+            ),
+          )
+
+          return [skill.name, matchingProjects] as const
+        })),
+    [projects, skillList],
   )
 }
 
-interface SkillItem {
-  name: string
-  subtitle: string
-  icon: React.ComponentType<{ size?: number; className?: string }>
-  iconColor: string
-  badge?: string
+function usageId(skillName: string) {
+  return `skill-usage-${skillName.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`
 }
 
-interface SkillCategory {
-  number: string
-  title: string
-  tagline: string
-  icon: React.ComponentType<{ size?: number; className?: string }>
-  accent: {
-    badge: string
-    hoverBorder: string
-    iconBg: string
-    iconColor: string
-    glow: string
-  }
-  skills: SkillItem[]
-}
-
-const skillCategories: SkillCategory[] = [
-  {
-    number: '01',
-    title: 'Backend Development',
-    tagline: 'Building reliable server-side applications, APIs, and database-driven systems.',
-    icon: Server,
-    accent: {
-      badge: 'border-[rgba(240,83,64,0.3)] bg-[rgba(240,83,64,0.08)] text-[#ff9c90]',
-      hoverBorder: 'hover:border-[rgba(240,83,64,0.4)]',
-      iconBg: 'bg-[rgba(240,83,64,0.1)] border-[rgba(240,83,64,0.25)]',
-      iconColor: 'text-[#f05340]',
-      glow: 'rgba(240,83,64,0.15)',
-    },
-    skills: [
-      { name: 'Laravel', subtitle: 'Backend Framework & Eloquent', icon: SiLaravel, iconColor: 'text-[#f05340]' },
-      { name: 'PHP', subtitle: 'Server-Side OOP & Services', icon: SiPhp, iconColor: 'text-[#8892bf]' },
-      { name: 'MySQL', subtitle: 'Normalized Schemas (1NF–3NF)', icon: SiMysql, iconColor: 'text-[#00758f]' },
-      { name: 'REST API', subtitle: 'Endpoint Architecture & JSON', icon: GitBranch, iconColor: 'text-[#2bd9b5]' },
-      { name: 'Authentication', subtitle: 'Laravel Sanctum, OAuth & RBAC', icon: Lock, iconColor: 'text-[#69e6cd]' },
-      { name: 'MVC', subtitle: 'Structured Domain Architecture', icon: Layers, iconColor: 'text-[#ff9c90]' },
-    ],
-  },
-  {
-    number: '02',
-    title: 'Frontend Development',
-    tagline: 'Creating modern, responsive, and type-safe user interfaces with the React ecosystem.',
-    icon: Code2,
-    accent: {
-      badge: 'border-[rgba(97,218,251,0.3)] bg-[rgba(97,218,251,0.08)] text-[#7dd3fc]',
-      hoverBorder: 'hover:border-[rgba(97,218,251,0.4)]',
-      iconBg: 'bg-[rgba(97,218,251,0.1)] border-[rgba(97,218,251,0.25)]',
-      iconColor: 'text-[#61dafb]',
-      glow: 'rgba(97,218,251,0.15)',
-    },
-    skills: [
-      { name: 'Next.js', subtitle: 'App Router, SSR & Routing', icon: SiNextdotjs, iconColor: 'text-white' },
-      { name: 'React', subtitle: 'Component-Driven UI & State', icon: SiReact, iconColor: 'text-[#61dafb]' },
-      { name: 'TypeScript', subtitle: 'Strict Static Type Safety', icon: SiTypescript, iconColor: 'text-[#3178c6]' },
-      { name: 'Tailwind CSS', subtitle: 'Fluid Responsive Styling', icon: SiTailwindcss, iconColor: 'text-[#38bdf8]' },
-      { name: 'JavaScript', subtitle: 'ES6+ Modern Asynchronous Logic', icon: SiJavascript, iconColor: 'text-[#f7df1e]' },
-    ],
-  },
-  {
-    number: '03',
-    title: 'AI Integration',
-    tagline: 'Integrating practical AI models, automated prompts, and multimodal reasoning into modern web applications.',
-    icon: Bot,
-    accent: {
-      badge: 'border-[rgba(168,130,255,0.3)] bg-[rgba(168,130,255,0.08)] text-[#c4b5fd]',
-      hoverBorder: 'hover:border-[rgba(168,130,255,0.45)]',
-      iconBg: 'bg-[rgba(168,130,255,0.1)] border-[rgba(168,130,255,0.25)]',
-      iconColor: 'text-[#aa96ff]',
-      glow: 'rgba(168,130,255,0.15)',
-    },
-    skills: [
-      { name: 'OpenAI API', subtitle: 'GPT Models & Embeddings', icon: OpenAiIcon, iconColor: 'text-[#10a37f]' },
-      { name: 'Gemini API', subtitle: 'Multimodal AI & Reasoning', icon: SiGooglegemini, iconColor: 'text-[#8ab4f8]' },
-      { name: 'AI Integration', subtitle: 'Server-Side AI Proxy & Handlers', icon: Sparkles, iconColor: 'text-[#c4b5fd]' },
-      { name: 'Prompt Engineering', subtitle: 'Structured System Contexts', icon: Workflow, iconColor: 'text-[#2bd9b5]' },
-    ],
-  },
-  {
-    number: '04',
-    title: 'Tools & Workflow',
-    tagline: 'Modern development environment, version control, API testing, and build toolchain.',
-    icon: Wrench,
-    accent: {
-      badge: 'border-[rgba(43,217,181,0.3)] bg-[rgba(43,217,181,0.08)] text-[#69e6cd]',
-      hoverBorder: 'hover:border-[rgba(43,217,181,0.4)]',
-      iconBg: 'bg-[rgba(43,217,181,0.1)] border-[rgba(43,217,181,0.25)]',
-      iconColor: 'text-[#2bd9b5]',
-      glow: 'rgba(43,217,181,0.15)',
-    },
-    skills: [
-      { name: 'n8n', subtitle: 'Workflow Automation', icon: SiN8N, iconColor: 'text-[#ea4b71]' },
-      { name: 'Docker', subtitle: 'Containerized Development', icon: SiDocker, iconColor: 'text-[#2496ed]' },
-      { name: 'Git', subtitle: 'Version Control & Branching', icon: SiGit, iconColor: 'text-[#f05032]' },
-      { name: 'GitHub', subtitle: 'Code Collaboration & CI/CD', icon: SiGithub, iconColor: 'text-white' },
-      { name: 'Postman', subtitle: 'REST API Testing & Verification', icon: SiPostman, iconColor: 'text-[#ff6c37]' },
-      { name: 'VS Code', subtitle: 'Primary Development Environment', icon: Terminal, iconColor: 'text-[#007acc]' },
-      { name: 'Vite', subtitle: 'Fast Bundling & HMR Tooling', icon: SiVite, iconColor: 'text-[#646cff]' },
-    ],
-  },
-]
-
-const architecturalHighlights = [
-  { label: 'Normalized MySQL Schema (1NF–3NF)', icon: Database },
-  { label: 'Laravel Sanctum Token Authentication', icon: ShieldCheck },
-  { label: 'RESTful API Endpoint Architecture', icon: Workflow },
-  { label: 'Next.js 16 App Router & SSR', icon: Layers },
-  { label: 'Server-Side OpenAI & Gemini AI Proxy', icon: Sparkles },
-]
-
-export function SkillsExplorer() {
-  const [hoveredCard, setHoveredCard] = useState<string | null>(null)
+function ProjectUsageList({ projects }: { projects: readonly SkillProject[] }) {
+  const visibleProjects = projects.slice(0, 4)
+  const remainingCount = projects.length - visibleProjects.length
 
   return (
-    <div className="shell mt-12 space-y-8 lg:mt-16">
-      {/* 4 Core Category Cards Grid */}
-      <div className="grid gap-6 md:grid-cols-2">
-        {skillCategories.map((category) => {
-          const CategoryIcon = category.icon
-          const isHovered = hoveredCard === category.number
+    <>
+      <p className="text-xs font-semibold uppercase tracking-widest text-teal-200">
+        Used in
+      </p>
+      <ul className="mt-2 space-y-1.5">
+        {visibleProjects.map((project) => (
+          <li key={project.title} className="text-sm text-slate-200">
+            {project.id ? (
+              <a
+                href={`#${project.id.replace(/^#/, '')}`}
+                className="rounded-sm underline decoration-teal-200/50 underline-offset-4 hover:text-teal-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-200"
+              >
+                {project.title}
+              </a>
+            ) : (
+              project.title
+            )}
+          </li>
+        ))}
+      </ul>
+      {remainingCount > 0 && (
+        <p className="mt-2 text-xs text-slate-400">+{remainingCount} more</p>
+      )}
+    </>
+  )
+}
+
+export function UsedInPopover({
+  id,
+  anchor,
+  projects,
+  portalRoot,
+  onPointerEnter,
+  onPointerLeave,
+}: {
+  id: string
+  anchor: HTMLButtonElement
+  projects: readonly SkillProject[]
+  portalRoot: HTMLElement
+  onPointerEnter: () => void
+  onPointerLeave: () => void
+}) {
+  const popoverRef = useRef<HTMLDivElement>(null)
+  const [position, setPosition] = useState<{ top: number; left: number } | null>(
+    null,
+  )
+
+  useLayoutEffect(() => {
+    const popover = popoverRef.current
+    if (!popover) return
+
+    const updatePosition = () => {
+      const anchorRect = anchor.getBoundingClientRect()
+      const popoverRect = popover.getBoundingClientRect()
+      const margin = 12
+      const gap = 8
+      const below = window.innerHeight - anchorRect.bottom - gap - margin
+      const above = anchorRect.top - gap - margin
+      const placeBelow = below >= popoverRect.height || below >= above
+      const maxLeft = Math.max(
+        margin,
+        window.innerWidth - popoverRect.width - margin,
+      )
+      const left = Math.max(margin, Math.min(anchorRect.left, maxLeft))
+      const top = placeBelow
+        ? Math.min(
+            anchorRect.bottom + gap,
+            window.innerHeight - popoverRect.height - margin,
+          )
+        : Math.max(margin, anchorRect.top - gap - popoverRect.height)
+
+      setPosition({ top, left })
+    }
+
+    updatePosition()
+    window.addEventListener('resize', updatePosition)
+    window.addEventListener('scroll', updatePosition, true)
+    return () => {
+      window.removeEventListener('resize', updatePosition)
+      window.removeEventListener('scroll', updatePosition, true)
+    }
+  }, [anchor])
+
+  return createPortal(
+    <div
+      id={id}
+      ref={popoverRef}
+      role="tooltip"
+      onPointerEnter={onPointerEnter}
+      onPointerLeave={onPointerLeave}
+      style={{
+        position: 'fixed',
+        top: position?.top ?? 0,
+        left: position?.left ?? 0,
+        visibility: position ? 'visible' : 'hidden',
+      }}
+      className="z-[100] max-h-[calc(100vh-1.5rem)] w-[min(20rem,calc(100vw-1.5rem))] overflow-y-auto rounded-2xl border border-white/10 bg-[#0b1727]/95 p-4 shadow-[0_16px_48px_rgba(0,0,0,.4),0_0_32px_rgba(43,217,181,.1)] backdrop-blur-xl"
+    >
+      <ProjectUsageList projects={projects} />
+    </div>,
+    portalRoot,
+  )
+}
+
+function SkillChip({
+  skill,
+  size,
+  active,
+  desktop,
+  hasUsage,
+  descriptionId,
+  onActivate,
+  onToggle,
+  onDismiss,
+  onScheduleDismiss,
+}: {
+  skill: Skill
+  size: 'core' | 'compact'
+  active: boolean
+  desktop: boolean
+  hasUsage: boolean
+  descriptionId: string
+  onActivate: (name: string, button: HTMLButtonElement) => void
+  onToggle: (name: string, button: HTMLButtonElement) => void
+  onDismiss: () => void
+  onScheduleDismiss: () => void
+}) {
+  const Icon = skill.icon
+  const iconStyle: CSSProperties & { '--skill-icon-hover': string } = {
+    '--skill-icon-hover': skill.hoverColor,
+  }
+  const sizeClasses =
+    size === 'core'
+      ? 'gap-3 px-4 py-3 text-base'
+      : 'gap-2.5 px-3 py-2 text-sm'
+
+  return (
+    <button
+      type="button"
+      data-skill-chip
+      aria-describedby={active && hasUsage ? descriptionId : undefined}
+      aria-expanded={hasUsage ? active : undefined}
+      onPointerEnter={(event) => {
+        if (desktop && event.pointerType !== 'touch' && hasUsage) {
+          onActivate(skill.name, event.currentTarget)
+        }
+      }}
+      onPointerLeave={() => {
+        if (desktop && hasUsage) onScheduleDismiss()
+      }}
+      onFocus={(event) => {
+        if (desktop && hasUsage) onActivate(skill.name, event.currentTarget)
+      }}
+      onBlur={(event) => {
+        const nextTarget = event.relatedTarget
+        if (
+          nextTarget instanceof HTMLElement &&
+          nextTarget.closest('[data-skill-chip]')
+        ) {
+          return
+        }
+        if (desktop && hasUsage) onScheduleDismiss()
+      }}
+      onClick={(event) => {
+        if (!hasUsage) return
+        if (desktop) onActivate(skill.name, event.currentTarget)
+        else onToggle(skill.name, event.currentTarget)
+      }}
+      onKeyDown={(event) => {
+        if (event.key === 'Escape' && active) {
+          event.preventDefault()
+          onDismiss()
+        }
+      }}
+      style={iconStyle}
+      className={`group inline-flex min-h-11 items-center rounded-xl border border-white/10 bg-white/[0.035] font-medium text-white transition duration-200 motion-reduce:transform-none motion-reduce:transition-none lg:hover:-translate-y-0.5 lg:hover:border-teal-200/50 lg:hover:bg-teal-200/[0.06] lg:hover:shadow-[0_8px_24px_rgba(43,217,181,.1)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-200 ${sizeClasses}`}
+    >
+      <Icon
+        size={size === 'core' ? 24 : 18}
+        aria-hidden={true}
+        className="shrink-0 text-[#69e6cd] transition-colors lg:group-hover:text-[var(--skill-icon-hover)]"
+      />
+      <span>{skill.name}</span>
+    </button>
+  )
+}
+
+const coreGroups: {
+  name: Extract<SkillGroup, 'Backend' | 'Frontend'>
+  subtitle: string
+}[] = [
+  { name: 'Backend', subtitle: 'Server-side languages, data, and APIs.' },
+  { name: 'Frontend', subtitle: 'Frameworks and tools for web interfaces.' },
+]
+
+export function SkillsSection() {
+  const projectUsage = useSkillUsage(portfolioData.projects, skills)
+  const [activeSkill, setActiveSkill] = useState<string | null>(null)
+  const [activeAnchor, setActiveAnchor] = useState<HTMLButtonElement | null>(null)
+  const desktop = useSyncExternalStore(
+    subscribeToDesktop,
+    getDesktopSnapshot,
+    () => false,
+  )
+  const portalRoot = useSyncExternalStore(
+    subscribeToPortalRoot,
+    getPortalRootSnapshot,
+    () => null,
+  )
+  const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const reducedMotion = useReducedMotion()
+
+  const clearDismissTimer = useCallback(() => {
+    if (closeTimer.current) clearTimeout(closeTimer.current)
+    closeTimer.current = null
+  }, [])
+
+  const dismissUsage = useCallback(() => {
+    clearDismissTimer()
+    setActiveSkill(null)
+    setActiveAnchor(null)
+  }, [clearDismissTimer])
+
+  const activateSkill = useCallback(
+    (name: string, button: HTMLButtonElement) => {
+      if (!projectUsage.get(name)?.length) return
+      clearDismissTimer()
+      setActiveSkill(name)
+      setActiveAnchor(button)
+    },
+    [clearDismissTimer, projectUsage],
+  )
+
+  const toggleSkill = useCallback(
+    (name: string, button: HTMLButtonElement) => {
+      if (activeSkill === name) dismissUsage()
+      else activateSkill(name, button)
+    },
+    [activeSkill, activateSkill, dismissUsage],
+  )
+
+  const scheduleDismiss = useCallback(() => {
+    clearDismissTimer()
+    closeTimer.current = setTimeout(() => {
+      if (document.activeElement !== activeAnchor) dismissUsage()
+    }, 180)
+  }, [activeAnchor, clearDismissTimer, dismissUsage])
+
+  useEffect(() => {
+    if (!activeSkill) return
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') dismissUsage()
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [activeSkill, dismissUsage])
+
+  const renderSkill = (skill: Skill, size: 'core' | 'compact') => {
+    const usage = projectUsage.get(skill.name) ?? []
+    const active = activeSkill === skill.name
+    return (
+      <SkillChip
+        key={skill.name}
+        skill={skill}
+        size={size}
+        active={active}
+        desktop={desktop}
+        hasUsage={usage.length > 0}
+        descriptionId={usageId(skill.name)}
+        onActivate={activateSkill}
+        onToggle={toggleSkill}
+        onDismiss={dismissUsage}
+        onScheduleDismiss={scheduleDismiss}
+      />
+    )
+  }
+
+  const renderInlineUsage = (group: SkillGroup) => {
+    const selected = skills.find((skill) => skill.name === activeSkill)
+    if (!selected || selected.group !== group || desktop) return null
+    const usage = projectUsage.get(selected.name) ?? []
+    if (!usage.length) return null
+
+    return (
+      <div
+        id={usageId(selected.name)}
+        aria-live="polite"
+        className="mt-4 rounded-xl border border-teal-200/15 bg-teal-200/[0.045] p-4 lg:hidden"
+      >
+        <ProjectUsageList projects={usage} />
+      </div>
+    )
+  }
+
+  const activeSkillData = skills.find((skill) => skill.name === activeSkill)
+  const activeUsage = activeSkillData
+    ? projectUsage.get(activeSkillData.name) ?? []
+    : []
+  const activeDescriptionId = activeSkillData
+    ? usageId(activeSkillData.name)
+    : ''
+
+  return (
+    <div className="shell mt-12 space-y-5 lg:mt-16">
+      <div className="grid gap-5 lg:grid-cols-2">
+        {coreGroups.map((group, index) => {
+          const groupSkills = skills.filter((skill) => skill.group === group.name)
+          const note = groupSkills.find((skill) => skill.note)?.note
 
           return (
-            <Reveal key={category.number}>
-              <article
-                onMouseEnter={() => setHoveredCard(category.number)}
-                onMouseLeave={() => setHoveredCard(null)}
-                className={`group flex h-full flex-col justify-between rounded-[24px] border border-white/10 bg-[rgba(15,18,25,0.76)] p-6 sm:p-8 backdrop-blur-xl transition duration-300 hover:-translate-y-1 hover:bg-[rgba(17,22,32,0.9)] hover:shadow-[0_20px_60px_rgba(0,0,0,0.35)] ${category.accent.hoverBorder}`}
-                style={{
-                  boxShadow: isHovered
-                    ? `0 16px 48px ${category.accent.glow}`
-                    : undefined,
-                }}
-              >
-                <div>
-                  {/* Top Header Row */}
-                  <div className="flex items-center justify-between gap-4">
-                    <div className="flex items-center gap-3">
-                      <span
-                        className={`flex size-11 items-center justify-center rounded-xl border ${category.accent.iconBg} ${category.accent.iconColor} transition duration-300 group-hover:scale-105`}
-                      >
-                        <CategoryIcon size={20} aria-hidden="true" />
-                      </span>
-                      <div>
-                        <span className="text-[10px] font-bold tracking-widest text-[#747b8b] uppercase">
-                          Category {category.number}
-                        </span>
-                        <h3 className="display text-xl sm:text-2xl font-semibold text-[#f2f3f7] group-hover:text-white transition">
-                          {category.title}
-                        </h3>
-                      </div>
-                    </div>
-
-                    <span className="display text-2xl font-bold text-white/15 transition group-hover:text-white/30">
-                      {category.number}
-                    </span>
-                  </div>
-
-                  {/* Professional Category Explanation */}
-                  <p className="muted mt-4 text-xs sm:text-sm leading-relaxed">
-                    {category.tagline}
+            <motion.div
+              key={group.name}
+              initial={reducedMotion ? false : { opacity: 0, y: 14 }}
+              whileInView={reducedMotion ? undefined : { opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.18 }}
+              transition={{
+                duration: reducedMotion ? 0 : 0.45,
+                delay: reducedMotion ? 0 : index * 0.1,
+              }}
+            >
+              <Card className="relative h-full overflow-hidden border-white/10 bg-[linear-gradient(145deg,rgba(15,27,34,.88),rgba(8,15,25,.92))] p-5 sm:p-7">
+                <span
+                  aria-hidden="true"
+                  className="absolute inset-x-7 top-0 h-px bg-gradient-to-r from-teal-200/70 via-cyan-300/35 to-transparent"
+                />
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -right-20 -top-24 size-56 rounded-full bg-teal-300/[0.055] blur-3xl"
+                />
+                <div className="relative">
+                  <p className="text-xs font-semibold uppercase tracking-widest text-teal-200">
+                    Core stack
                   </p>
-
-                  {/* Skill Items Grid */}
-                  <div className="mt-6 grid gap-2.5 sm:grid-cols-2">
-                    {category.skills.map((skill) => {
-                      const SkillIcon = skill.icon
-
-                      return (
-                        <div
-                          key={skill.name}
-                          className="flex items-center gap-3 rounded-xl border border-white/[0.07] bg-white/[0.025] p-3 transition duration-200 hover:border-white/20 hover:bg-white/[0.05]"
-                        >
-                          <span className="flex size-8 shrink-0 items-center justify-center rounded-lg border border-white/[0.08] bg-black/40">
-                            <SkillIcon size={16} className={skill.iconColor} aria-hidden="true" />
-                          </span>
-                          <div className="min-w-0">
-                            <p className="truncate text-xs font-semibold text-[#f2f3f7]">
-                              {skill.name}
-                            </p>
-                            <p className="truncate text-[10.5px] text-[#7f8b98]">
-                              {skill.subtitle}
-                            </p>
-                          </div>
-                        </div>
-                      )
-                    })}
+                  <h3 className="mt-2 text-2xl font-semibold text-white">
+                    {group.name}
+                  </h3>
+                  <p className="mt-1 text-sm text-slate-300">{group.subtitle}</p>
+                  {note && (
+                    <p className="mt-2 text-xs text-slate-400">{note}</p>
+                  )}
+                  <div className="mt-5 flex flex-wrap gap-3">
+                    {groupSkills.map((skill) => renderSkill(skill, 'core'))}
                   </div>
+                  {renderInlineUsage(group.name)}
                 </div>
-
-                {/* Bottom Verification Indicator */}
-                <div className="mt-6 flex items-center justify-between border-t border-white/[0.07] pt-4 text-[11px] text-[#747b8b]">
-                  <span className="flex items-center gap-1.5">
-                    <Check size={13} className="text-[#2bd9b5]" />
-                    <span>Verified Production Toolkit</span>
-                  </span>
-                  <span className="font-mono text-[10px] text-[#aeb6c3]">
-                    {category.skills.length} Core Technologies
-                  </span>
-                </div>
-              </article>
-            </Reveal>
+              </Card>
+            </motion.div>
           )
         })}
       </div>
 
-      {/* Recruiter Architectural Competencies Bar */}
-      <Reveal>
-        <div className="overflow-hidden rounded-[22px] border border-white/10 bg-[rgba(10,13,20,0.75)] p-5 sm:p-6 backdrop-blur-md">
-          <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-            <div className="flex items-center gap-3">
-              <span className="flex size-9 items-center justify-center rounded-lg border border-[rgba(139,114,255,0.3)] bg-[rgba(139,114,255,0.1)] text-[#aa96ff]">
-                <Cpu size={18} />
-              </span>
-              <div>
-                <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#aa96ff]">
-                  Engineering Architectural Highlights
-                </p>
-                <p className="text-xs text-[#7f8b98] mt-0.5">
-                  Production architecture standards implemented across projects
-                </p>
-              </div>
+      <motion.div
+        initial={reducedMotion ? false : { opacity: 0, y: 14 }}
+        whileInView={reducedMotion ? undefined : { opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.18 }}
+        transition={{
+          duration: reducedMotion ? 0 : 0.45,
+          delay: reducedMotion ? 0 : coreGroups.length * 0.1,
+        }}
+      >
+        <Card className="relative overflow-hidden border-white/10 bg-[linear-gradient(145deg,rgba(15,27,34,.8),rgba(8,15,25,.9))] p-5 sm:p-6">
+          <span
+            aria-hidden="true"
+            className="absolute inset-x-7 top-0 h-px bg-gradient-to-r from-teal-200/45 via-cyan-300/20 to-transparent"
+          />
+          <div className="relative">
+            <p className="text-xs font-semibold uppercase tracking-widest text-teal-200">
+              Also work with
+            </p>
+            <div className="mt-4 flex flex-wrap gap-2.5">
+              {skills
+                .filter((skill) => skill.group === 'Also work with')
+                .map((skill) => renderSkill(skill, 'compact'))}
             </div>
-
-            <div className="flex flex-wrap gap-2">
-              {architecturalHighlights.map((comp) => {
-                const Icon = comp.icon
-                return (
-                  <span
-                    key={comp.label}
-                    className="inline-flex items-center gap-2 rounded-lg border border-white/[0.08] bg-white/[0.025] px-3 py-1.5 text-xs font-medium text-[#d9dee7] transition hover:border-[#2bd9b5]/40 hover:bg-white/[0.05] hover:text-white"
-                  >
-                    <Icon size={13} className="text-[#2bd9b5]" aria-hidden="true" />
-                    <span>{comp.label}</span>
-                  </span>
-                )
-              })}
-            </div>
+            {renderInlineUsage('Also work with')}
           </div>
-        </div>
-      </Reveal>
+        </Card>
+      </motion.div>
+
+      {desktop &&
+        activeSkillData &&
+        activeUsage.length > 0 &&
+        activeAnchor &&
+        portalRoot && (
+          <UsedInPopover
+            id={activeDescriptionId}
+            anchor={activeAnchor}
+            projects={activeUsage}
+            portalRoot={portalRoot}
+            onPointerEnter={clearDismissTimer}
+            onPointerLeave={scheduleDismiss}
+          />
+        )}
     </div>
   )
 }
+
+export const SkillsExplorer = SkillsSection

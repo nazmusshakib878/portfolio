@@ -56,18 +56,18 @@ export function ProjectDetailCard({ project }: { project: ProjectCardData }) {
     <div className="mt-3 rounded-2xl border border-[rgba(139,114,255,0.28)] bg-gradient-to-b from-[#111422] to-[#090b14] p-4 text-left shadow-lg backdrop-blur-md">
       <div className="flex items-start justify-between gap-2">
         <div>
-          <span className="inline-block rounded-md border border-[rgba(43,217,181,0.3)] bg-[rgba(43,217,181,0.08)] px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[#69e6cd]">
+          <span className="inline-block rounded-md border border-[rgba(43,217,181,0.3)] bg-[rgba(43,217,181,0.08)] px-2 py-0.5 text-xs font-semibold uppercase tracking-wider text-[#69e6cd]">
             {project.category}
           </span>
           <h4 className="mt-1.5 text-base font-bold text-white">{project.title}</h4>
         </div>
       </div>
 
-      <p className="mt-2 text-xs leading-relaxed text-[#c4cad4]">{project.summary}</p>
+      <p className="mt-2 text-[15px] leading-relaxed text-[#c4cad4]">{project.summary}</p>
 
       {project.keyFeatures && project.keyFeatures.length > 0 && (
         <div className="mt-3">
-          <p className="text-[10px] font-semibold uppercase tracking-wider text-[#aa96ff]">Key Features</p>
+          <p className="text-xs font-semibold uppercase tracking-wider text-[#aa96ff]">Key Features</p>
           <ul className="mt-1.5 space-y-1">
             {project.keyFeatures.slice(0, 3).map((feat, i) => (
               <li key={i} className="flex items-start gap-1.5 text-xs text-[#d9dee7]">
@@ -83,7 +83,7 @@ export function ProjectDetailCard({ project }: { project: ProjectCardData }) {
         {project.technologies.slice(0, 6).map((tech) => (
           <span
             key={tech}
-            className="rounded-full border border-white/10 bg-white/[0.04] px-2 py-0.5 text-[10px] font-medium text-[#c0c7d4]"
+            className="rounded-full border border-white/10 bg-white/[0.04] px-2 py-0.5 text-xs font-medium text-[#c0c7d4]"
           >
             {tech}
           </span>
@@ -141,9 +141,9 @@ export function ProjectListCard({
           >
             <div>
               <div className="flex items-center justify-between gap-1">
-                <span className="text-[10px] font-semibold text-[#2bd9b5]">{p.category}</span>
+                <span className="text-xs font-semibold text-[#2bd9b5]">{p.category}</span>
                 {p.featured && (
-                  <span className="rounded-full bg-[rgba(240,83,64,0.15)] px-1.5 py-0.5 text-[9px] font-semibold text-[#ff9c90]">
+                  <span className="rounded-full bg-[rgba(240,83,64,0.15)] px-1.5 py-0.5 text-xs font-semibold text-[#ff9c90]">
                     Featured
                   </span>
                 )}
@@ -151,15 +151,15 @@ export function ProjectListCard({
               <h5 className="mt-1 text-xs font-bold text-white group-hover:text-[#c4b8ff]">
                 {p.title}
               </h5>
-              <p className="mt-1 text-[11px] line-clamp-2 text-[#a4a9b6]">{p.summary}</p>
+              <p className="mt-1 text-[15px] line-clamp-2 text-[#a4a9b6]">{p.summary}</p>
             </div>
 
             <div className="mt-3 flex items-center justify-between border-t border-white/5 pt-2">
-              <span className="text-[10px] text-[#747b8b]">{p.technologies.slice(0, 3).join(' · ')}</span>
+              <span className="text-xs text-slate-400">{p.technologies.slice(0, 3).join(' · ')}</span>
               <button
                 type="button"
                 onClick={() => onSelectPrompt?.(`Tell me about ${p.title}`)}
-                className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#aa96ff] transition hover:text-white"
+                className="inline-flex items-center gap-1 text-xs font-semibold text-[#aa96ff] transition hover:text-white"
               >
                 Explore <ArrowUpRight size={12} />
               </button>
@@ -183,14 +183,14 @@ export function SkillsMatrixCard({ skills }: { skills: SkillCategoryData[] }) {
       <div className="mt-3 space-y-3">
         {skills.map((cat) => (
           <div key={cat.name}>
-            <p className="text-[10px] font-semibold uppercase tracking-wider text-[#aa96ff]">
+            <p className="text-xs font-semibold uppercase tracking-wider text-[#aa96ff]">
               {cat.name}
             </p>
             <div className="mt-1.5 flex flex-wrap gap-1.5">
               {cat.items.map((item) => (
                 <span
                   key={item}
-                  className="rounded-lg border border-white/10 bg-white/[0.03] px-2 py-0.5 text-[11px] text-[#d9dee7] transition hover:border-[#2bd9b5]/40 hover:text-white"
+                  className="rounded-lg border border-white/10 bg-white/[0.03] px-2 py-0.5 text-xs text-[#d9dee7] transition hover:border-[#2bd9b5]/40 hover:text-white"
                 >
                   {item}
                 </span>
@@ -213,11 +213,11 @@ export function ResumeSummaryCard({ resume }: { resume: ResumeCardData }) {
           </div>
           <div>
             <h4 className="text-xs font-bold text-white">{resume.name}</h4>
-            <p className="text-[10px] text-[#a4a9b6]">{resume.role}</p>
+            <p className="text-[15px] text-[#a4a9b6]">{resume.role}</p>
           </div>
         </div>
         <div className="text-right">
-          <span className="rounded-full border border-[rgba(43,217,181,0.3)] bg-[rgba(43,217,181,0.1)] px-2 py-0.5 text-[11px] font-bold text-[#2bd9b5]">
+          <span className="rounded-full border border-[rgba(43,217,181,0.3)] bg-[rgba(43,217,181,0.1)] px-2 py-0.5 text-xs font-bold text-[#2bd9b5]">
             CGPA {resume.cgpa}
           </span>
         </div>
@@ -225,19 +225,19 @@ export function ResumeSummaryCard({ resume }: { resume: ResumeCardData }) {
 
       <div className="mt-3 space-y-2 text-xs">
         <div>
-          <span className="text-[10px] uppercase tracking-wider text-[#747b8b]">Academic Degree</span>
+          <span className="text-xs uppercase tracking-wider text-slate-400">Academic Degree</span>
           <p className="font-medium text-white">{resume.degree}</p>
-          <p className="text-[11px] text-[#a4a9b6]">
+          <p className="text-[15px] text-[#a4a9b6]">
             {resume.institution}
           </p>
-          <p className="mt-1 text-[11px] leading-relaxed text-[#a4a9b6]">{resume.academicStatus}</p>
+          <p className="mt-1 text-[15px] leading-relaxed text-[#a4a9b6]">{resume.academicStatus}</p>
         </div>
 
         {resume.certifications && resume.certifications.length > 0 && (
           <div className="pt-1">
-            <span className="text-[10px] uppercase tracking-wider text-[#aa96ff]">Key Certification</span>
+            <span className="text-xs uppercase tracking-wider text-[#aa96ff]">Key Certification</span>
             <p className="font-medium text-[#e2e6ed]">{resume.certifications[0].title}</p>
-            <p className="text-[10px] text-[#8e95a5]">{resume.certifications[0].provider}</p>
+            <p className="text-[15px] text-slate-400">{resume.certifications[0].provider}</p>
           </div>
         )}
       </div>
@@ -248,7 +248,7 @@ export function ResumeSummaryCard({ resume }: { resume: ResumeCardData }) {
           download="Nazmus_Shakib_CV.pdf"
           className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#8b72ff] to-[#aa96ff] py-2 text-xs font-bold text-[#090914] shadow-md transition hover:opacity-95 active:scale-98"
         >
-          <Download size={14} /> Download Official Resume (PDF)
+          <Download size={14} /> Resume
         </a>
       </div>
     </div>
@@ -289,10 +289,10 @@ export function HireInquiryInteractiveCard({
       <div className="mt-3 rounded-2xl border border-[rgba(43,217,181,0.3)] bg-[rgba(43,217,181,0.06)] p-4 text-center">
         <Sparkles size={20} className="mx-auto text-[#2bd9b5]" />
         <h5 className="mt-2 text-xs font-bold text-white">Project Scope Captured!</h5>
-        <p className="mt-1 text-[11px] text-[#c4cad4]">
+        <p className="mt-1 text-[15px] text-[#c4cad4]">
           {projectType} · {timeline} · {budget}
         </p>
-        <p className="mt-2 text-[10px] text-[#8e95a5]">
+        <p className="mt-2 text-[15px] text-slate-400">
           You can also send a direct message via the contact section below.
         </p>
       </div>
@@ -311,7 +311,7 @@ export function HireInquiryInteractiveCard({
       <div className="mt-3 space-y-3">
         {/* Step 1: Project Type */}
         <div>
-          <label className="block text-[10px] font-semibold uppercase tracking-wider text-[#a4a9b6]">
+          <label className="block text-xs font-semibold uppercase tracking-wider text-[#a4a9b6]">
             1. What are you building?
           </label>
           <div className="mt-1.5 flex flex-wrap gap-1.5">
@@ -320,7 +320,7 @@ export function HireInquiryInteractiveCard({
                 key={opt}
                 type="button"
                 onClick={() => setProjectType(opt)}
-                className={`rounded-lg px-2.5 py-1 text-[11px] font-medium transition ${
+                className={`rounded-lg px-2.5 py-1 text-xs font-medium transition ${
                   projectType === opt
                     ? 'border border-[#2bd9b5] bg-[rgba(43,217,181,0.15)] text-[#69e6cd]'
                     : 'border border-white/10 bg-white/[0.03] text-[#a4a9b6] hover:bg-white/[0.08]'
@@ -334,7 +334,7 @@ export function HireInquiryInteractiveCard({
 
         {/* Step 2: Timeline */}
         <div>
-          <label className="block text-[10px] font-semibold uppercase tracking-wider text-[#a4a9b6]">
+          <label className="block text-xs font-semibold uppercase tracking-wider text-[#a4a9b6]">
             2. Desired Timeline
           </label>
           <div className="mt-1.5 flex flex-wrap gap-1.5">
@@ -343,7 +343,7 @@ export function HireInquiryInteractiveCard({
                 key={opt}
                 type="button"
                 onClick={() => setTimeline(opt)}
-                className={`rounded-lg px-2.5 py-1 text-[11px] font-medium transition ${
+                className={`rounded-lg px-2.5 py-1 text-xs font-medium transition ${
                   timeline === opt
                     ? 'border border-[#aa96ff] bg-[rgba(139,114,255,0.15)] text-[#d4caff]'
                     : 'border border-white/10 bg-white/[0.03] text-[#a4a9b6] hover:bg-white/[0.08]'
@@ -357,7 +357,7 @@ export function HireInquiryInteractiveCard({
 
         {/* Step 3: Budget Range */}
         <div>
-          <label className="block text-[10px] font-semibold uppercase tracking-wider text-[#a4a9b6]">
+          <label className="block text-xs font-semibold uppercase tracking-wider text-[#a4a9b6]">
             3. Budget Range
           </label>
           <div className="mt-1.5 flex flex-wrap gap-1.5">
@@ -366,7 +366,7 @@ export function HireInquiryInteractiveCard({
                 key={opt}
                 type="button"
                 onClick={() => setBudget(opt)}
-                className={`rounded-lg px-2.5 py-1 text-[11px] font-medium transition ${
+                className={`rounded-lg px-2.5 py-1 text-xs font-medium transition ${
                   budget === opt
                     ? 'border border-[#2bd9b5] bg-[rgba(43,217,181,0.15)] text-[#69e6cd]'
                     : 'border border-white/10 bg-white/[0.03] text-[#a4a9b6] hover:bg-white/[0.08]'
@@ -400,7 +400,7 @@ export function ContactDirectCard({ contact }: { contact: ContactDirectData }) {
           <MessageSquare size={15} className="text-[#aa96ff]" />
           <span className="text-xs font-bold uppercase tracking-wider text-white">Direct Contacts & Socials</span>
         </div>
-        <span className="text-[10px] text-[#2bd9b5]">● {contact.availability}</span>
+        <span className="text-xs text-[#2bd9b5]">● {contact.availability}</span>
       </div>
 
       <div className="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -412,8 +412,8 @@ export function ContactDirectCard({ contact }: { contact: ContactDirectData }) {
           <div className="flex items-center gap-2.5 min-w-0">
             <Mail size={15} className="shrink-0 text-[#2bd9b5]" />
             <div className="text-left truncate">
-              <p className="text-[9px] uppercase tracking-wider text-[#747b8b]">Email</p>
-              <p className="text-[11px] font-medium text-white truncate">{contact.email}</p>
+              <p className="text-xs uppercase tracking-wider text-slate-400">Email</p>
+              <p className="text-[15px] font-medium text-white truncate">{contact.email}</p>
             </div>
           </div>
           <ArrowUpRight size={13} className="shrink-0 text-[#a4a9b6]" />
@@ -427,8 +427,8 @@ export function ContactDirectCard({ contact }: { contact: ContactDirectData }) {
           <div className="flex items-center gap-2.5 min-w-0">
             <Phone size={15} className="shrink-0 text-[#2bd9b5]" />
             <div className="text-left truncate">
-              <p className="text-[9px] uppercase tracking-wider text-[#747b8b]">Phone</p>
-              <p className="text-[11px] font-medium text-white truncate">{contact.phone}</p>
+              <p className="text-xs uppercase tracking-wider text-slate-400">Phone</p>
+              <p className="text-[15px] font-medium text-white truncate">{contact.phone}</p>
             </div>
           </div>
           <ArrowUpRight size={13} className="shrink-0 text-[#a4a9b6]" />
@@ -445,8 +445,8 @@ export function ContactDirectCard({ contact }: { contact: ContactDirectData }) {
             <div className="flex items-center gap-2.5 min-w-0">
               <FaWhatsapp size={15} className="shrink-0 text-[#25d366]" />
               <div className="text-left truncate">
-                <p className="text-[9px] uppercase tracking-wider text-[#25d366]">WhatsApp</p>
-                <p className="text-[11px] font-medium text-white truncate">Direct Message</p>
+                <p className="text-xs uppercase tracking-wider text-[#25d366]">WhatsApp</p>
+                <p className="text-[15px] font-medium text-white truncate">Direct Message</p>
               </div>
             </div>
             <ArrowUpRight size={13} className="shrink-0 text-[#25d366]" />
@@ -464,8 +464,8 @@ export function ContactDirectCard({ contact }: { contact: ContactDirectData }) {
             <div className="flex items-center gap-2.5 min-w-0">
               <FaFacebookF size={14} className="shrink-0 text-[#1877f2]" />
               <div className="text-left truncate">
-                <p className="text-[9px] uppercase tracking-wider text-[#1877f2]">Facebook</p>
-                <p className="text-[11px] font-medium text-white truncate">Official Profile</p>
+                <p className="text-xs uppercase tracking-wider text-[#1877f2]">Facebook</p>
+                <p className="text-[15px] font-medium text-white truncate">Official Profile</p>
               </div>
             </div>
             <ArrowUpRight size={13} className="shrink-0 text-[#1877f2]" />
@@ -483,8 +483,8 @@ export function ContactDirectCard({ contact }: { contact: ContactDirectData }) {
             <div className="flex items-center gap-2.5 min-w-0">
               <FaLinkedinIn size={14} className="shrink-0 text-[#0a66c2]" />
               <div className="text-left truncate">
-                <p className="text-[9px] uppercase tracking-wider text-[#0a66c2]">LinkedIn</p>
-                <p className="text-[11px] font-medium text-white truncate">Professional Network</p>
+                <p className="text-xs uppercase tracking-wider text-[#0a66c2]">LinkedIn</p>
+                <p className="text-[15px] font-medium text-white truncate">Professional Network</p>
               </div>
             </div>
             <ArrowUpRight size={13} className="shrink-0 text-[#0a66c2]" />
@@ -502,8 +502,8 @@ export function ContactDirectCard({ contact }: { contact: ContactDirectData }) {
             <div className="flex items-center gap-2.5 min-w-0">
               <FaGithub size={15} className="shrink-0 text-white" />
               <div className="text-left truncate">
-                <p className="text-[9px] uppercase tracking-wider text-[#8e95a5]">GitHub</p>
-                <p className="text-[11px] font-medium text-white truncate">nazmusshakib878</p>
+                <p className="text-xs uppercase tracking-wider text-slate-400">GitHub</p>
+                <p className="text-[15px] font-medium text-white truncate">nazmusshakib878</p>
               </div>
             </div>
             <ArrowUpRight size={13} className="shrink-0 text-[#a4a9b6]" />
@@ -511,7 +511,7 @@ export function ContactDirectCard({ contact }: { contact: ContactDirectData }) {
         )}
       </div>
 
-      <div className="mt-3 flex items-center justify-between border-t border-white/10 pt-2 text-[11px] text-[#8e95a5]">
+      <div className="mt-3 flex items-center justify-between border-t border-white/10 pt-2 text-xs text-slate-400">
         <span>📍 {contact.location}</span>
         <span className="text-[#a4a9b6]">Open to discussions & hiring</span>
       </div>
@@ -535,13 +535,13 @@ export function PublicationsCard({
           className="block rounded-xl border border-[rgba(139,114,255,0.25)] bg-[rgba(139,114,255,0.06)] p-3 text-left transition hover:border-[rgba(139,114,255,0.5)] hover:bg-[rgba(139,114,255,0.12)]"
         >
           <div className="flex items-center justify-between gap-2">
-            <span className="rounded bg-[rgba(43,217,181,0.1)] px-1.5 py-0.5 text-[9px] font-semibold text-[#69e6cd]">
+            <span className="rounded bg-[rgba(43,217,181,0.1)] px-1.5 py-0.5 text-xs font-semibold text-[#69e6cd]">
               {pub.publisher}
             </span>
             <ArrowUpRight size={13} className="text-[#aa96ff]" />
           </div>
           <h5 className="mt-1.5 text-xs font-bold text-white">{pub.title}</h5>
-          <p className="mt-1 text-[10px] text-[#9aa6b7]">DOI: {pub.doi}</p>
+          <p className="mt-1 text-[15px] text-[#9aa6b7]">DOI: {pub.doi}</p>
         </a>
       ))}
     </div>

@@ -1,0 +1,196 @@
+.trustRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.trustItem {
+  display: inline-flex;
+  min-height: 2.25rem;
+  min-width: 0;
+  align-items: center;
+  gap: .45rem;
+  border: 1px solid rgba(188, 208, 236, .12);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .035);
+  padding: .45rem .7rem;
+  color: #d3deec;
+  font-size: .75rem;
+  line-height: 1.35;
+}
+
+.trustItem svg {
+  flex: 0 0 auto;
+  color: #8be8d7;
+}
+
+.trustItem span {
+  overflow-wrap: anywhere;
+}
+
+:global(#hero .new-hero__actions .new-button) {
+  min-height: 3rem;
+  font-size: .875rem;
+}
+
+:global(#hero .new-hero__description) {
+  color: #cbd5e1;
+  font-size: .9375rem;
+}
+
+:global(#hero .new-hero__name) {
+  margin-top: 1.8rem;
+}
+
+:global(#hero .new-hero__socials a:focus-visible),
+:global(#hero .new-hero__socials button:focus-visible),
+:global(#hero .new-hero__float:focus-visible) {
+  outline: 3px solid #8bf3dc;
+  outline-offset: 3px;
+}
+
+:global(#hero .new-hero__role-stack) {
+  position: relative;
+  display: inline-block;
+  padding-bottom: .12rem;
+}
+
+:global(#hero .new-hero__role-stack)::after {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 1px;
+  background: linear-gradient(90deg, #72dfcd, #9bb8ff);
+  content: '';
+  transform: scaleX(.24);
+  transform-origin: left center;
+  animation: hero-underline-glide 4.8s ease-in-out infinite;
+}
+
+:global(#hero .new-hero__portrait-card) {
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+:global(#hero .new-hero__card-caption strong) {
+  font-size: .75rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+:global(#hero .new-hero__float) {
+  right: .75rem;
+  bottom: 11.5rem;
+  color: inherit;
+  text-decoration: none;
+}
+
+:global(#hero .new-hero__float:hover) {
+  border-color: rgba(125, 211, 199, .42);
+}
+
+:global(#hero .new-hero__content > *) {
+  animation: hero-content-fade-up .52s cubic-bezier(.2, .7, .2, 1) both;
+}
+
+:global(#hero .new-hero__content > :nth-child(1)) { animation-delay: .02s; }
+:global(#hero .new-hero__content > :nth-child(2)) { animation-delay: .08s; }
+:global(#hero .new-hero__content > :nth-child(3)) { animation-delay: .14s; }
+:global(#hero .new-hero__content > :nth-child(4)) { animation-delay: .2s; }
+:global(#hero .new-hero__content > :nth-child(5)) { animation-delay: .26s; }
+:global(#hero .new-hero__content > :nth-child(6)) { animation-delay: .32s; }
+:global(#hero .new-hero__content > :nth-child(7)) { animation-delay: .38s; }
+
+@keyframes hero-content-fade-up {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes hero-underline-glide {
+  0%, 100% { opacity: .65; transform: scaleX(.24); }
+  50% { opacity: 1; transform: scaleX(1); }
+}
+
+@media (max-width: 767px) {
+  :global(#hero .new-hero) {
+    padding-top: 7rem;
+  }
+
+  :global(#hero .new-hero__grid) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+    padding-bottom: 2rem;
+  }
+
+  :global(#hero .new-hero__name) {
+    margin-top: 1.2rem;
+  }
+
+  :global(#hero .new-hero__content) {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  :global(#hero .new-hero__visual) {
+    grid-column: 1;
+    grid-row: 2;
+    width: min(100%, 440px);
+    justify-self: center;
+    padding: 0 .65rem .65rem 0;
+  }
+
+  :global(#hero .new-hero__actions) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: .65rem;
+    margin-top: 1.4rem;
+  }
+
+  :global(#hero .new-hero__actions .new-button) {
+    width: 100%;
+    min-height: 3rem;
+  }
+
+  .trustRow {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .5rem;
+  }
+
+  .trustItem {
+    min-height: 2.75rem;
+    padding-inline: .6rem;
+  }
+
+  :global(#hero .new-hero__socials) {
+    gap: .15rem .9rem;
+    margin-top: .9rem;
+  }
+
+  :global(#hero .new-hero__float) {
+    right: .25rem;
+    bottom: 11.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :global(#hero .new-hero__content > *) {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+
+  :global(#hero .new-hero__role-stack)::after {
+    animation: none;
+    opacity: 1;
+    transform: scaleX(1);
+  }
+
+  :global(#hero .new-hero__portrait-card) {
+    will-change: auto;
+  }
+}

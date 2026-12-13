@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useId } from 'react'
+import { useState, useId, useEffect, useRef } from 'react'
 import Image from 'next/image'
 import { motion, AnimatePresence, useReducedMotion } from 'motion/react'
 
@@ -94,7 +94,31 @@ export function ShakibOrbLogo({ className = 'size-8' }: { className?: string }) 
 
 export function NazmusAiTrigger({ isOpen, onClick }: TriggerProps) {
   const [isHovered, setIsHovered] = useState(false)
+  const [obstructsControl, setObstructsControl] = useState(false)
+  const wrapperRef = useRef<HTMLDivElement>(null)
   const shouldReduceMotion = useReducedMotion()
+
+  useEffect(() => {
+    if (isOpen) return
+    let frame = 0
+    const check = () => {
+      frame = 0
+      const wrapper = wrapperRef.current
+      if (!wrapper) return
+      const box = wrapper.getBoundingClientRect()
+      const overlapping = Array.from(document.querySelectorAll<HTMLElement>('main a, main button, footer a, footer button, nav[aria-label="Quick actions"] a')).some((element) => {
+        if (wrapper.contains(element) || !element.getClientRects().length) return false
+        const rect = element.getBoundingClientRect()
+        return rect.width > 0 && rect.height > 0 && box.left < rect.right && box.right > rect.left && box.top < rect.bottom && box.bottom > rect.top
+      })
+      setObstructsControl(overlapping)
+    }
+    const schedule = () => { if (!frame) frame = requestAnimationFrame(check) }
+    schedule()
+    window.addEventListener('scroll', schedule, { passive: true })
+    window.addEventListener('resize', schedule, { passive: true })
+    return () => { window.removeEventListener('scroll', schedule); window.removeEventListener('resize', schedule); if (frame) cancelAnimationFrame(frame) }
+  }, [isOpen])
 
   // The dialog has its own close control in the header. Keeping a second
   // floating close button while it is open overlaps the composer on smaller
@@ -102,7 +126,7 @@ export function NazmusAiTrigger({ isOpen, onClick }: TriggerProps) {
   if (isOpen) return null
 
   return (
-    <div className="shakib-ai-button">
+    <div ref={wrapperRef} className="shakib-ai-button" style={{ visibility: obstructsControl ? 'hidden' : 'visible' }}>
       {/* Floating Hover Tooltip */}
       <AnimatePresence>
         {isHovered && !isOpen && (
@@ -118,13 +142,13 @@ export function NazmusAiTrigger({ isOpen, onClick }: TriggerProps) {
                 <ShakibOrbLogo className="size-3.5" />
               </div>
               <div className="flex flex-col">
-                <span className="text-[11px] font-bold tracking-wide text-white leading-tight">Shakib AI</span>
-                <span className="text-[9px] text-[#69e6cd] font-medium leading-tight">Portfolio Assistant</span>
+                <span className="text-xs font-bold tracking-wide text-white leading-tight">Shakib AI</span>
+                <span className="text-xs text-[#69e6cd] font-medium leading-tight">Portfolio Assistant</span>
               </div>
             </div>
             <div className="flex items-center gap-1.5 pl-1 border-l border-white/10">
               <span className="size-1.5 rounded-full bg-[#00ff9d] shadow-[0_0_6px_#00ff9d] animate-pulse" />
-              <kbd className="rounded border border-white/10 bg-white/[0.07] px-1.5 py-0.5 text-[9px] font-mono font-semibold text-[#00f5ff]">
+              <kbd className="rounded border border-white/10 bg-white/[0.07] px-1.5 py-0.5 text-sm font-mono font-semibold text-[#00f5ff]">
                 Ctrl+J
               </kbd>
             </div>
@@ -154,13 +178,14 @@ export function NazmusAiTrigger({ isOpen, onClick }: TriggerProps) {
               alt="Shakib AI Assistant"
               width={257}
               height={327}
-              priority
+              loading="eager"
               className="ai-robot-img select-none pointer-events-none"
             />
             <Image
               src="/ai-robot-clean.png"
               alt=""
               aria-hidden="true"
+              loading="eager"
               width={257}
               height={327}
               className="ai-robot-head select-none pointer-events-none"
@@ -169,6 +194,7 @@ export function NazmusAiTrigger({ isOpen, onClick }: TriggerProps) {
               src="/ai-robot-clean.png"
               alt=""
               aria-hidden="true"
+              loading="eager"
               width={257}
               height={327}
               className="ai-robot-arm select-none pointer-events-none"

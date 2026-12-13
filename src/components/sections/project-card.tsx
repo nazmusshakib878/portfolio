@@ -78,25 +78,25 @@ export function ProjectCard({
 
         {/* Top Badges */}
         <div className="absolute left-3.5 top-3.5 flex flex-wrap items-center gap-1.5">
-          <span className="rounded-full border border-white/10 bg-[#080a10]/85 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[#69e6cd] backdrop-blur-md">
+          <span className="rounded-full border border-white/10 bg-[#080a10]/85 px-2.5 py-0.5 text-xs font-semibold uppercase tracking-wider text-[#69e6cd] backdrop-blur-md">
             {project.category}
           </span>
           {project.liveUrl ? (
-            <span className="inline-flex items-center gap-1 rounded-full border border-emerald-500/30 bg-[#080a10]/90 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-emerald-400 backdrop-blur-md">
+            <span className="inline-flex items-center gap-1 rounded-full border border-emerald-500/30 bg-[#080a10]/90 px-2.5 py-0.5 text-xs font-semibold uppercase tracking-wider text-emerald-400 backdrop-blur-md">
               <span className="size-1.5 rounded-full bg-emerald-400 shadow-[0_0_6px_#34d399]" />
               Live Demo
             </span>
           ) : hasAi ? (
-            <span className="inline-flex items-center gap-1 rounded-full border border-[rgba(168,130,255,0.35)] bg-[#080a10]/90 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[#c4b5fd] backdrop-blur-md">
+            <span className="inline-flex items-center gap-1 rounded-full border border-[rgba(168,130,255,0.35)] bg-[#080a10]/90 px-2.5 py-0.5 text-xs font-semibold uppercase tracking-wider text-[#c4b5fd] backdrop-blur-md">
               <Sparkles size={10} className="text-[#a78bfa]" aria-hidden="true" />
               AI Integrated
             </span>
           ) : isFullStack ? (
-            <span className="rounded-full border border-[rgba(43,217,181,0.25)] bg-[#080a10]/90 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[#69e6cd] backdrop-blur-md">
+            <span className="rounded-full border border-[rgba(43,217,181,0.25)] bg-[#080a10]/90 px-2.5 py-0.5 text-xs font-semibold uppercase tracking-wider text-[#69e6cd] backdrop-blur-md">
               Laravel &amp; MySQL
             </span>
           ) : project.category === 'Workflow Automation' ? (
-            <span className="rounded-full border border-[rgba(234,75,113,0.3)] bg-[#080a10]/90 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[#ff7597] backdrop-blur-md">
+            <span className="rounded-full border border-[rgba(234,75,113,0.3)] bg-[#080a10]/90 px-2.5 py-0.5 text-xs font-semibold uppercase tracking-wider text-[#ff7597] backdrop-blur-md">
               n8n &amp; Docker
             </span>
           ) : null}
@@ -117,21 +117,21 @@ export function ProjectCard({
         </h3>
 
         {/* Purpose / Summary */}
-        <p className="muted mt-3 line-clamp-3 text-xs leading-6 sm:text-sm">
+        <p className="muted mt-3 line-clamp-3 text-[15px] leading-6 sm:text-[15px]">
           {project.summary}
         </p>
 
         {/* Role or Context info */}
         {project.role ? (
-          <p className="mt-3.5 text-xs text-[#aeb6c3]">
-            <span className="text-[#747b8b]">Role:</span>{' '}
+          <p className="mt-3.5 text-[15px] text-[#aeb6c3]">
+            <span className="text-slate-400">Role:</span>{' '}
             <span className="font-medium text-[#f2f3f7]">{project.role}</span>
           </p>
         ) : null}
 
         {/* Key Architecture & Capabilities (Checkmark Format) */}
         <div className="mt-4 border-t border-white/[0.07] pt-3.5">
-          <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#747b8b]">
+          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-slate-400">
             Key Architecture &amp; Capabilities
           </p>
           <ul className="mt-2.5 space-y-1.5 text-xs text-[#d9dee7]">
@@ -150,14 +150,14 @@ export function ProjectCard({
 
         {/* Technology Stack */}
         <div className="mt-4 border-t border-white/[0.07] pt-3.5">
-          <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#747b8b]">
+          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-slate-400">
             Technology Stack
           </p>
           <ul aria-label="Technologies" className="mt-2 flex flex-wrap gap-1.5">
             {project.technologies.slice(0, 5).map((technology) => (
               <li
                 key={technology}
-                className={`rounded-md border px-2 py-0.5 text-[11px] font-medium transition ${getTechBadgeStyle(
+                className={`rounded-md border px-2 py-0.5 text-xs font-medium transition ${getTechBadgeStyle(
                   technology
                 )}`}
               >

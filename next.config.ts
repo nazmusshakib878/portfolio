@@ -28,7 +28,7 @@ const securityHeaders=[
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   reactStrictMode: true,
-  experimental: { optimizePackageImports: ['lucide-react', 'motion'] },
+  experimental: { optimizePackageImports: ['lucide-react', 'motion'], turbopackFileSystemCacheForDev: false },
   images: {
     formats: ['image/avif', 'image/webp'],
     deviceSizes: [640, 750, 828, 1080, 1200, 1920],

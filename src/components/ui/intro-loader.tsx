@@ -60,7 +60,7 @@ export function IntroLoader() {
             transition: { duration: 0.25, ease: 'easeOut' },
           }}
           onClick={() => setShow(false)}
-          className="fixed inset-0 z-[200] flex cursor-pointer select-none items-center justify-center bg-[#05070b]"
+          className="intro-screen fixed inset-0 z-[200] flex cursor-pointer select-none items-center justify-center bg-[#05070b]"
           aria-hidden="true"
         >
           {/* Subtle Ambient Radial Lighting (clean hardware-accelerated CSS gradient, 0 blur filters) */}
@@ -76,7 +76,7 @@ export function IntroLoader() {
               className="inline-flex items-center gap-2 rounded-full border border-[rgba(43,217,181,0.25)] bg-[rgba(43,217,181,0.06)] px-3.5 py-1"
             >
               <span className="size-1.5 rounded-full bg-[#2bd9b5]" />
-              <span className="font-mono text-[10px] font-semibold tracking-[0.32em] text-[#69e6cd] uppercase sm:text-xs">
+              <span className="text-sm font-semibold tracking-[0.32em] text-[#69e6cd] uppercase sm:text-sm">
                 WELCOME
               </span>
             </motion.div>
@@ -118,7 +118,7 @@ export function IntroLoader() {
               initial={{ opacity: 0, y: 4 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.3, delay: 0.26, ease: 'easeOut' }}
-              className="font-mono text-[11px] font-medium tracking-[0.28em] text-[#7f8b98] uppercase sm:text-xs"
+              className="text-sm font-medium tracking-[0.28em] text-slate-400 uppercase sm:text-sm"
             >
               Building Reliable Systems
             </motion.p>

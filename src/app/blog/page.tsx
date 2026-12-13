@@ -55,7 +55,7 @@ export default function BlogIndexPage() {
   }
 
   return (
-    <main id="main-content" className="min-h-screen pb-20">
+    <main id="main-content" className="portfolio-inner portfolio-blog min-h-screen pb-20">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{

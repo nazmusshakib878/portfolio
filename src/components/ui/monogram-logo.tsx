@@ -35,7 +35,7 @@ export function MonogramLogo({ className = '' }: MonogramLogoProps) {
           textAnchor="middle"
           fill="url(#ns-logo-grad)"
           style={{
-            fontFamily: 'var(--font-display), ui-sans-serif, system-ui, sans-serif',
+            fontFamily: 'var(--font-display)',
             fontWeight: 900,
             fontSize: '19px',
             letterSpacing: '-0.04em',

@@ -90,11 +90,11 @@ export function CertificateModal({ isOpen, onClose, certificate }: CertificateMo
                 </span>
                 <div>
                   <div className="flex items-center gap-2">
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-[#fbbf24]">
+                    <span className="text-xs font-bold uppercase tracking-wider text-[#fbbf24]">
                       {certificate.provider}
                     </span>
                     {certificate.issued && (
-                      <span className="text-[10px] text-[#747b8b]">&bull; {certificate.issued}</span>
+                      <span className="text-xs text-slate-400">&bull; {certificate.issued}</span>
                     )}
                   </div>
                   <h3 id="cert-modal-title" className="text-sm sm:text-base font-semibold text-[#f2f3f7]">
@@ -135,7 +135,7 @@ export function CertificateModal({ isOpen, onClose, certificate }: CertificateMo
                 <ShieldCheck size={16} />
                 <span>Verified Official Credential</span>
                 {certificate.certificateId && (
-                  <span className="font-mono text-[11px] text-[#747b8b]">
+                  <span className="font-mono text-sm text-slate-400">
                     ({certificate.certificateId})
                   </span>
                 )}

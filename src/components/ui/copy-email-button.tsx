@@ -59,8 +59,8 @@ export function CopyEmailButton({
           <Mail aria-hidden="true" size={18} />
         </span>
         <div className="min-w-0">
-          <p className="text-[10px] font-semibold uppercase tracking-wider text-[#7f8b98]">Email</p>
-          <p className="truncate text-sm text-[#d9dee7]">{portfolioData.email}</p>
+          <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">Email</p>
+          <p className="truncate text-[15px] text-[#d9dee7]">{portfolioData.email}</p>
         </div>
       </div>
       <span className="flex shrink-0 items-center gap-1.5 rounded-lg border border-white/10 bg-white/[.04] px-2.5 py-1.5 text-xs text-[#aeb6c3] transition group-hover:border-[#2bd9b5]/30 group-hover:text-[#69e6cd]">

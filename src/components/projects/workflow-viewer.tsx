@@ -49,11 +49,11 @@ export function WorkflowViewer({
             <span className="size-2.5 sm:size-3 rounded-full bg-[#ffbd2e]/80" />
             <span className="size-2.5 sm:size-3 rounded-full bg-[#27c93f]/80" />
           </div>
-          <div className="flex max-w-[150px] xs:max-w-[220px] sm:max-w-md items-center justify-center truncate rounded-md border border-white/[0.08] bg-black/40 px-2 sm:px-3 py-0.5 sm:py-1 font-mono text-[10px] sm:text-[11px] text-[#747b8b]">
+          <div className="flex max-w-[150px] xs:max-w-[220px] sm:max-w-md items-center justify-center truncate rounded-md border border-white/[0.08] bg-black/40 px-2 sm:px-3 py-0.5 sm:py-1 font-mono text-sm sm:text-sm text-slate-400">
             <span className="truncate">{route}</span>
           </div>
           <div className="flex items-center gap-2 shrink-0">
-            <span className="rounded-md border border-[rgba(234,75,113,0.35)] bg-[rgba(234,75,113,0.1)] px-1.5 sm:px-2 py-0.5 text-[9px] sm:text-[10px] font-semibold text-[#ff7597]">
+            <span className="rounded-md border border-[rgba(234,75,113,0.35)] bg-[rgba(234,75,113,0.1)] px-1.5 sm:px-2 py-0.5 text-xs sm:text-xs font-semibold text-[#ff7597]">
               {badge}
             </span>
           </div>
@@ -92,7 +92,7 @@ export function WorkflowViewer({
         <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.08] bg-white/[0.02] p-4 text-xs text-[#aeb6c3]">
           <div>
             <span className="font-semibold text-[#f2f3f7]">{title}</span>
-            {subtitle && <span className="hidden sm:inline text-[#747b8b]"> &middot; {subtitle}</span>}
+            {subtitle && <span className="hidden sm:inline text-slate-400"> &middot; {subtitle}</span>}
           </div>
           <button
             type="button"
@@ -125,7 +125,7 @@ export function WorkflowViewer({
               className="flex w-full max-w-6xl items-center justify-between pb-3 text-white gap-2"
             >
               <div className="flex items-center gap-2 sm:gap-3 min-w-0">
-                <span className="shrink-0 rounded-lg border border-[rgba(234,75,113,0.35)] bg-[rgba(234,75,113,0.15)] px-2 py-0.5 sm:px-2.5 sm:py-1 text-[10px] sm:text-[11px] font-semibold text-[#ff7597]">
+                <span className="shrink-0 rounded-lg border border-[rgba(234,75,113,0.35)] bg-[rgba(234,75,113,0.15)] px-2 py-0.5 sm:px-2.5 sm:py-1 text-xs sm:text-xs font-semibold text-[#ff7597]">
                   {badge}
                 </span>
                 <h3 className="truncate text-xs sm:text-base font-semibold text-[#f2f3f7]">{title}</h3>
@@ -174,8 +174,8 @@ export function WorkflowViewer({
               </div>
             </motion.div>
 
-            <p className="mt-3 text-center text-xs text-[#747b8b]">
-              Press <kbd className="rounded border border-white/15 bg-white/[0.07] px-1.5 py-0.5 font-mono text-[10px] text-white">Esc</kbd> or click anywhere outside to close
+            <p className="mt-3 text-center text-[15px] text-slate-400">
+              Press <kbd className="rounded border border-white/15 bg-white/[0.07] px-1.5 py-0.5 font-mono text-sm text-white">Esc</kbd> or click anywhere outside to close
             </p>
           </motion.div>
         )}

@@ -1,16 +1,27 @@
 import type { Metadata, Viewport } from 'next'
-import { Manrope, Space_Grotesk } from 'next/font/google'
+import localFont from 'next/font/local'
 import './globals.css'
+import './portfolio-refresh.css'
+import './portfolio-composition.css'
+import './project-showcase.css'
+import './typography.css'
+import './dark-theme.css'
+import './work-showcase.css'
+import './site-polish.css'
+import './type-system.css'
 import { portfolioData } from '@/data/portfolio'
 import { CustomCursor } from '@/components/ui/custom-cursor'
 import { SocialRail } from '@/components/layout/social-rail'
 import { NazmusAiAssistant } from '@/components/ai/nazmus-ai-assistant'
 import { NavigationTracker } from '@/components/providers/navigation-tracker'
 import { DebugFlagsProvider } from '@/components/providers/debug-flags-provider'
+import { MotionPreferences } from '@/components/providers/motion-preferences'
 import { getSiteUrl } from '@/lib/site-url'
 
-const body = Manrope({ subsets: ['latin'], variable: '--font-body', display: 'swap' })
-const display = Space_Grotesk({ subsets: ['latin'], variable: '--font-display', display: 'swap' })
+const body = localFont({ src: './fonts/manrope-latin.woff2', variable: '--font-manrope', weight: '200 800', display: 'swap', fallback: ['ui-sans-serif', 'system-ui', 'sans-serif'] })
+const display = localFont({ src: './fonts/space-grotesk-latin.woff2', variable: '--font-space-grotesk', weight: '300 700', display: 'swap', fallback: ['ui-sans-serif', 'system-ui', 'sans-serif'] })
+const mono = localFont({ src: './fonts/geist-mono-latin.woff2', variable: '--font-geist-mono', weight: '100 900', display: 'swap', fallback: ['ui-sans-serif', 'system-ui', 'sans-serif'] })
+const accent = localFont({ src: './fonts/lora-italic-latin.woff2', variable: '--font-lora', style: 'italic', weight: '400 700', display: 'swap', fallback: ['Georgia', 'serif'] })
 const siteUrl = getSiteUrl()
 
 export const viewport: Viewport = {
@@ -103,8 +114,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   }
 
   return (
-    <html lang="en" data-scroll-behavior="smooth">
-      <body className={`${body.variable} ${display.variable}`}>
+    <html lang="en" data-scroll-behavior="smooth" className={`${body.variable} ${display.variable} ${mono.variable} ${accent.variable}`}>
+      <body>
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[120] focus:bg-white focus:px-4 focus:py-3 focus:text-black"
@@ -115,12 +126,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(person).replace(/</g, '\\u003c') }}
         />
-        <DebugFlagsProvider />
-        <CustomCursor />
-        <NavigationTracker />
-        <SocialRail />
-        <NazmusAiAssistant />
-        {children}
+        <MotionPreferences>
+          <DebugFlagsProvider />
+          <CustomCursor />
+          <NavigationTracker />
+          <SocialRail />
+          <NazmusAiAssistant />
+          {children}
+        </MotionPreferences>
       </body>
     </html>
   )

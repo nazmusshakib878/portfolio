@@ -35,6 +35,7 @@ export interface BlogPost {
   formattedDate: string
   readingTime: string
   featured: boolean
+  published: boolean
   isDraft: boolean
   introduction: string
   sections: BlogSection[]

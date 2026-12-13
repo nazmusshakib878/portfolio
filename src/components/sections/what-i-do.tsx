@@ -1,4 +1,6 @@
-import { Bot, Database, Layout, LayoutDashboard } from 'lucide-react'
+import { SectionHeader } from '@/components/ui/section-header'
+import { Accent } from '@/components/ui/accent'
+import { ArrowUpRight, Bot, Database, Layout, LayoutDashboard } from 'lucide-react'
 import { Reveal } from '@/components/ui/reveal'
 
 const services = [
@@ -62,65 +64,21 @@ const services = [
 
 export function WhatIDo() {
   return (
-    <section id="what-i-do" className="section relative overflow-hidden">
+    <section id="what-i-do" className="section relative overflow-hidden" aria-labelledby="what-i-do-heading">
       <div className="shell relative">
         <Reveal>
-          <div className="grid gap-7 lg:grid-cols-[.32fr_1fr] lg:items-end">
-            <div>
-              <p className="eyebrow">What I Do</p>
-              <p className="muted mt-4 max-w-[14rem] text-sm leading-6">
-                Core solutions and technical capabilities I deliver for modern web products.
-              </p>
-            </div>
-            <div>
-              <h2 className="display max-w-[900px] text-[clamp(2.5rem,4.6vw,4.6rem)] font-semibold text-[#f2f3f7]">
-                Engineering solutions from <span className="text-[#9aa6b7]">architecture to interface.</span>
-              </h2>
-            </div>
-          </div>
+          <SectionHeader id="what-i-do-heading" label="What I Do" title={<>Engineering solutions from <Accent>architecture to interface.</Accent></>} subtitle="Core solutions and technical capabilities I deliver for modern web products." />
         </Reveal>
 
-        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:mt-16 lg:grid-cols-4">
+        <div className="service-grid mt-12 lg:mt-16">
           {services.map((service) => {
             const Icon = service.icon
             return (
               <Reveal key={service.number}>
-                <article
-                  className={`group flex h-full flex-col justify-between rounded-[22px] border border-white/10 bg-[rgba(15,18,25,.72)] p-6 backdrop-blur-md transition duration-300 hover:-translate-y-1 hover:bg-[rgba(17,23,29,.9)] hover:shadow-[0_20px_50px_rgba(0,0,0,.28)] ${service.accent.hoverBorder}`}
-                >
-                  <div>
-                    <div className="flex items-center justify-between gap-4">
-                      <span
-                        className={`flex size-11 items-center justify-center rounded-xl border ${service.accent.iconBorder} ${service.accent.iconBg} ${service.accent.iconText} transition duration-300 group-hover:scale-105`}
-                      >
-                        <Icon aria-hidden="true" size={20} />
-                      </span>
-                      <span className="display text-xl font-semibold text-white/20 transition group-hover:text-white/35">
-                        {service.number}
-                      </span>
-                    </div>
-
-                    <h3 className="display mt-6 text-xl font-semibold text-[#f2f3f7] transition group-hover:text-white sm:text-[22px]">
-                      {service.title}
-                    </h3>
-
-                    <p className="muted mt-3 text-xs leading-6 sm:text-sm">
-                      {service.description}
-                    </p>
-                  </div>
-
-                  <div className="mt-6 border-t border-white/[0.07] pt-4">
-                    <ul aria-label={`${service.title} technologies`} className="flex flex-wrap gap-1.5">
-                      {service.skills.map((skill) => (
-                        <li
-                          key={skill}
-                          className={`rounded-md border px-2 py-0.5 text-[10px] font-medium transition ${service.accent.badgeBorder}`}
-                        >
-                          {skill}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
+                <article className="service-card">
+                  <div className="service-card__top"><span className="service-card__icon"><Icon aria-hidden="true" size={21} /></span><span className="service-card__number">{service.number} / 04</span></div>
+                  <div className="service-card__body"><h3 className="display">{service.title}</h3><p>{service.description}</p></div>
+                  <div className="service-card__bottom"><ul aria-label={`${service.title} technologies`}>{service.skills.map((skill) => <li key={skill}>{skill}</li>)}</ul><a href="#projects" aria-label="Explore projects"><ArrowUpRight size={17} /></a></div>
                 </article>
               </Reveal>
             )

@@ -1,5 +1,8 @@
 'use client'
 
+import { SectionHeader } from '@/components/ui/section-header'
+
+import { Accent } from '@/components/ui/accent'
 import { useState } from 'react'
 import {
   ArrowUpRight,
@@ -153,29 +156,17 @@ export function ExperienceSection() {
   const logisticaSlug = projectSlug('Logistica')
 
   return (
-    <section id="experience" className="section section-cv relative overflow-hidden">
+    <section id="experience" className="section section-cv relative overflow-hidden" aria-labelledby="experience-heading">
       <div className="shell relative">
         {/* Section Header */}
         <Reveal>
-          <div className="grid gap-7 lg:grid-cols-[.32fr_1fr] lg:items-end">
-            <div>
-              <p className="eyebrow">02 / Experience</p>
-              <p className="muted mt-4 max-w-[14rem] text-sm leading-6">
-                Hands-on software development experience, responsibilities, and verified contributions.
-              </p>
-            </div>
-            <div>
-              <h2 className="display max-w-[900px] text-[clamp(2.6rem,4.8vw,4.8rem)] font-semibold text-[#f2f3f7]">
-                Practical engineering, delivered in <span className="text-[#9aa6b7]">team environments.</span>
-              </h2>
-            </div>
-          </div>
+          <SectionHeader id="experience-heading" label="Experience" title={<>Practical engineering, delivered in <Accent>team environments.</Accent></>} subtitle="Hands-on software development experience, responsibilities, and verified contributions." />
         </Reveal>
 
         {/* Main Experience Showcase Card */}
         <div className="mt-14 lg:mt-16">
           <Reveal>
-            <article className="overflow-hidden rounded-[26px] border border-white/10 bg-[rgba(15,18,25,0.76)] backdrop-blur-xl transition duration-300 hover:border-[rgba(124,92,255,0.34)] hover:shadow-[0_24px_70px_rgba(0,0,0,0.3)]">
+            <article className="experience-feature overflow-hidden rounded-[26px] border border-white/10 bg-[rgba(15,18,25,0.76)] backdrop-blur-xl transition duration-300 hover:border-[rgba(124,92,255,0.34)] hover:shadow-[0_24px_70px_rgba(0,0,0,0.3)]">
               <div className="grid lg:grid-cols-[0.34fr_1fr]">
                 {/* Left Sidebar: Organization & Meta */}
                 <aside className="border-b border-white/10 bg-white/[0.025] p-6 sm:p-8 lg:border-b-0 lg:border-r lg:p-10 flex flex-col justify-between">
@@ -188,13 +179,13 @@ export function ExperienceSection() {
                     </div>
 
                     <div className="mt-8">
-                      <span className="rounded-full border border-[rgba(43,217,181,0.25)] bg-[rgba(43,217,181,0.08)] px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-[#69e6cd]">
+                      <span className="rounded-full border border-[rgba(43,217,181,0.25)] bg-[rgba(43,217,181,0.08)] px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[#69e6cd]">
                         Software Firm Internship
                       </span>
                       <h3 className="display mt-3 text-2xl font-bold text-[#f2f3f7]">
                         {exp.company}
                       </h3>
-                      <p className="mt-1 text-sm font-medium text-[#c4b8ff]">
+                      <p className="mt-1 text-[15px] font-medium text-[#c4b8ff]">
                         {exp.role}
                       </p>
                     </div>
@@ -203,16 +194,16 @@ export function ExperienceSection() {
                       <div className="flex items-start gap-3">
                         <CalendarDays className="mt-0.5 shrink-0 text-[#69e6cd]" size={16} aria-hidden="true" />
                         <div>
-                          <p className="text-[10px] font-semibold uppercase tracking-wider text-[#7f8b98]">Duration</p>
-                          <p className="mt-0.5 text-xs text-[#d9dee7]">{exp.period}</p>
+                          <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">Duration</p>
+                          <p className="mt-0.5 text-[15px] text-[#d9dee7]">{exp.period}</p>
                         </div>
                       </div>
 
                       <div className="flex items-start gap-3">
                         <MapPin className="mt-0.5 shrink-0 text-[#69e6cd]" size={16} aria-hidden="true" />
                         <div>
-                          <p className="text-[10px] font-semibold uppercase tracking-wider text-[#7f8b98]">Location</p>
-                          <p className="mt-0.5 text-xs text-[#d9dee7]">{exp.location}</p>
+                          <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">Location</p>
+                          <p className="mt-0.5 text-[15px] text-[#d9dee7]">{exp.location}</p>
                         </div>
                       </div>
 
@@ -220,7 +211,7 @@ export function ExperienceSection() {
                         <div className="flex items-start gap-3">
                           <FileCheck2 className="mt-0.5 shrink-0 text-[#fbbf24]" size={16} aria-hidden="true" />
                           <div>
-                            <p className="text-[10px] font-semibold uppercase tracking-wider text-[#7f8b98]">Certification</p>
+                            <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">Certification</p>
                             <a
                               href={exp.certificateUrl}
                               target="_blank"
@@ -238,14 +229,14 @@ export function ExperienceSection() {
 
                   {/* Project Anchor in Sidebar */}
                   <div className="mt-8 rounded-2xl border border-white/[0.08] bg-black/40 p-4">
-                    <p className="text-[10px] font-semibold uppercase tracking-wider text-[#7f8b98]">Assigned Project</p>
-                    <p className="mt-1 text-xs font-semibold text-[#f2f3f7]">Logistica Platform</p>
-                    <p className="mt-1 text-[11px] text-[#9aa6b7] leading-relaxed">
+                    <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">Assigned Project</p>
+                    <p className="mt-1 text-[15px] font-semibold text-[#f2f3f7]">Logistica Platform</p>
+                    <p className="mt-1 text-[15px] text-[#9aa6b7] leading-relaxed">
                       Transport &amp; courier supply management system.
                     </p>
                     <Link
                       href={`/projects/${logisticaSlug}`}
-                      className="mt-3 inline-flex items-center gap-1 text-[11px] font-semibold text-[#69e6cd] hover:underline"
+                      className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-[#69e6cd] hover:underline"
                     >
                       <span>Read Case Study</span>
                       <ArrowUpRight size={12} />
@@ -260,14 +251,14 @@ export function ExperienceSection() {
                     <h4 className="display mt-2 text-2xl sm:text-3xl font-semibold text-[#f2f3f7]">
                       {exp.role} &middot; <span className="text-[#aeb6c3] font-normal">{exp.company}</span>
                     </h4>
-                    <p className="muted mt-4 max-w-3xl text-sm sm:text-base leading-7">
+                    <p className="muted mt-4 max-w-3xl text-[15px] sm:text-base leading-7">
                       {exp.summary}
                     </p>
                   </div>
 
                   {/* 1. Responsibilities Breakdown */}
                   <div className="mt-8">
-                    <p className="text-[10px] font-semibold uppercase tracking-wider text-[#7f8b98]">
+                    <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">
                       Core Engineering Responsibilities
                     </p>
                     <div className="mt-4 grid gap-3 sm:grid-cols-2">
@@ -283,7 +274,7 @@ export function ExperienceSection() {
                             </span>
                             <div>
                               <h5 className="text-xs font-semibold text-[#f2f3f7]">{resp.title}</h5>
-                              <p className="mt-1 text-[11px] text-[#9aa6b7] leading-relaxed">{resp.description}</p>
+                              <p className="mt-1 text-[15px] text-[#9aa6b7] leading-relaxed">{resp.description}</p>
                             </div>
                           </div>
                         )
@@ -309,7 +300,7 @@ export function ExperienceSection() {
                           <Check size={14} className="mt-0.5 shrink-0 text-[#aa96ff]" aria-hidden="true" />
                           <div>
                             <span className="font-medium text-[#f2f3f7]">{contrib.action}</span>
-                            <span className="ml-2 rounded border border-white/10 bg-white/[0.03] px-1.5 py-0.5 text-[9.5px] font-mono text-[#aeb6c3]">
+                            <span className="ml-2 rounded border border-white/10 bg-white/[0.03] px-1.5 py-0.5 text-sm text-[#aeb6c3]">
                               {contrib.category}
                             </span>
                           </div>
@@ -321,14 +312,14 @@ export function ExperienceSection() {
                   {/* 3. Tech Stack & Repository Links */}
                   <div className="mt-8 flex flex-col gap-5 border-t border-white/10 pt-6 sm:flex-row sm:items-center sm:justify-between">
                     <div>
-                      <p className="text-[10px] font-semibold uppercase tracking-wider text-[#7f8b98] mb-2">
+                      <p className="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">
                         Technologies Used
                       </p>
                       <ul aria-label="Technologies used" className="flex flex-wrap gap-1.5">
                         {exp.technologies.map((tech) => (
                           <li
                             key={tech}
-                            className="rounded-md border border-[rgba(43,217,181,0.2)] bg-[rgba(43,217,181,0.06)] px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-[#69e6cd]"
+                            className="rounded-md border border-[rgba(43,217,181,0.2)] bg-[rgba(43,217,181,0.06)] px-2.5 py-1 text-xs font-semibold uppercase tracking-wider text-[#69e6cd]"
                           >
                             {tech}
                           </li>
@@ -387,7 +378,7 @@ export function ExperienceSection() {
               <h3 className="display mt-1 text-2xl sm:text-3xl font-semibold text-[#f2f3f7]">
                 Engineering Strengths
               </h3>
-              <p className="muted mt-1 text-xs sm:text-sm">
+              <p className="muted mt-1 text-[15px] sm:text-[15px]">
                 Core engineering principles and technical disciplines applied across production systems.
               </p>
             </div>
@@ -411,7 +402,7 @@ export function ExperienceSection() {
                           <Icon aria-hidden="true" size={18} />
                         </span>
                         <div>
-                          <span className="font-mono text-[10px] font-bold text-[#747b8b]">
+                          <span className="font-mono text-sm font-bold text-slate-400">
                             {strength.number}
                           </span>
                           <h4 className="display text-base font-semibold leading-snug text-[#f2f3f7] group-hover:text-white transition">
@@ -421,7 +412,7 @@ export function ExperienceSection() {
                       </div>
                     </div>
 
-                    <p className="muted mt-3.5 text-xs leading-relaxed">
+                    <p className="muted mt-3.5 text-[15px] leading-relaxed">
                       {strength.description}
                     </p>
                   </div>
@@ -431,7 +422,7 @@ export function ExperienceSection() {
                       {strength.skills.map((skill) => (
                         <li
                           key={skill}
-                          className={`rounded-md border px-2 py-0.5 text-[10.5px] font-medium transition ${strength.accent.badgeBg}`}
+                          className={`rounded-md border px-2 py-0.5 text-xs font-medium transition ${strength.accent.badgeBg}`}
                         >
                           {skill}
                         </li>

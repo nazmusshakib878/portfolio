@@ -1,3 +1,4 @@
+import { Accent } from '@/components/ui/accent'
 import {
   ArrowRight,
   Briefcase,
@@ -88,10 +89,10 @@ export function AvailabilitySection() {
       <div className="shell relative">
         {/* Section Header */}
         <Reveal>
-          <div className="grid gap-7 lg:grid-cols-[.32fr_1fr] lg:items-end">
+          <div className="section-heading-frame grid gap-7 lg:grid-cols-[.32fr_1fr] lg:items-end">
             <div>
-              <p className="eyebrow">13 / Availability &amp; Roles</p>
-              <p className="muted mt-4 max-w-[14rem] text-sm leading-6">
+              <p className="eyebrow">Availability &amp; Roles</p>
+              <p className="muted mt-4 max-w-[14rem] text-[15px] leading-6">
                 Current availability, target engineering roles, and engagement models.
               </p>
             </div>
@@ -101,7 +102,7 @@ export function AvailabilitySection() {
                 <span>Currently Available &middot; Open for Opportunities</span>
               </div>
               <h2 className="display max-w-[900px] text-[clamp(2.6rem,4.8vw,4.8rem)] font-semibold text-[#f2f3f7]">
-                Open for <span className="text-[#9aa6b7]">opportunities.</span>
+                Open for <Accent>opportunities.</Accent>
               </h2>
             </div>
           </div>
@@ -133,7 +134,7 @@ export function AvailabilitySection() {
 
                     {/* Subtitle Pill */}
                     <div className="mt-5">
-                      <span className="text-[10px] font-semibold uppercase tracking-wider text-[#aeb6c3]">
+                      <span className="text-xs font-semibold uppercase tracking-wider text-[#aeb6c3]">
                         {card.subtitle}
                       </span>
                     </div>
@@ -144,14 +145,14 @@ export function AvailabilitySection() {
                     </h3>
 
                     {/* Description */}
-                    <p className="muted mt-3 text-xs sm:text-sm leading-relaxed">
+                    <p className="muted mt-3 text-[15px] sm:text-[15px] leading-relaxed">
                       {card.description}
                     </p>
                   </div>
 
                   {/* Target Role Badges */}
                   <div className="mt-6 border-t border-white/[0.07] pt-4">
-                    <p className="text-[10px] font-semibold uppercase tracking-wider text-[#aeb6c3] mb-2 flex items-center gap-1.5">
+                    <p className="text-xs font-semibold uppercase tracking-wider text-[#aeb6c3] mb-2 flex items-center gap-1.5">
                       <CheckCircle2 size={11} className="text-[#2bd9b5]" />
                       <span>Focus Areas</span>
                     </p>
@@ -159,7 +160,7 @@ export function AvailabilitySection() {
                       {card.badges.map((badge) => (
                         <span
                           key={badge}
-                          className={`rounded-md border px-2 py-0.5 text-[10.5px] font-medium ${card.accent.badgeColor}`}
+                          className={`rounded-md border px-2 py-0.5 text-xs font-medium ${card.accent.badgeColor}`}
                         >
                           {badge}
                         </span>
@@ -179,7 +180,7 @@ export function AvailabilitySection() {
               <h3 className="display text-lg sm:text-xl font-bold text-[#f2f3f7]">
                 Ready to discuss your project or team opening?
               </h3>
-              <p className="muted mt-1 text-xs sm:text-sm">
+              <p className="muted mt-1 text-[15px] sm:text-[15px]">
                 Get in touch directly or review my verified credentials.
               </p>
             </div>
@@ -200,7 +201,7 @@ export function AvailabilitySection() {
                 download="Nazmus_Shakib_CV.pdf"
               >
                 <FileDown size={14} />
-                <span>Download Resume</span>
+                <span>Resume</span>
               </a>
 
               <a

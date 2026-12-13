@@ -43,7 +43,7 @@ export function BlogListing({ initialPosts, categories }: BlogListingProps) {
       <div className="mt-10 flex flex-col gap-5 rounded-[22px] border border-white/10 bg-[rgba(15,18,25,0.7)] p-5 backdrop-blur-md sm:flex-row sm:items-center sm:justify-between">
         {/* Category Pills (horizontally scrollable on mobile, wrapped on desktop) */}
         <div className="flex min-w-0 max-w-full flex-wrap items-center gap-2 py-0.5 [&>button]:min-h-11">
-          <span className="mr-1 flex shrink-0 items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#747b8b]">
+          <span className="mr-1 flex shrink-0 items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-slate-400">
             <Filter size={12} />
             <span>Category:</span>
           </span>
@@ -54,6 +54,7 @@ export function BlogListing({ initialPosts, categories }: BlogListingProps) {
                 key={cat}
                 type="button"
                 onClick={() => setSelectedCategory(cat)}
+                aria-pressed={active}
                 className={`shrink-0 rounded-xl px-3 py-1.5 text-xs font-semibold transition ${
                   active
                     ? 'border border-[rgba(124,92,255,0.45)] bg-[rgba(124,92,255,0.18)] text-white shadow-[0_0_15px_rgba(124,92,255,0.2)]'
@@ -88,7 +89,7 @@ export function BlogListing({ initialPosts, categories }: BlogListingProps) {
         <div>
           <span className="font-semibold text-[#fbbf24]">Draft Review Transparency: </span>
           <span>
-            Initial technical writing drafts are published with full engineering examples and marked for ongoing editorial refinement.
+            Unpublished articles remain private until they are ready to share.
           </span>
         </div>
       </div>
@@ -104,16 +105,16 @@ export function BlogListing({ initialPosts, categories }: BlogListingProps) {
               <div>
                 {/* Header */}
                 <div className="flex items-center justify-between gap-3">
-                  <span className="rounded-full border border-[rgba(168,130,255,0.3)] bg-[rgba(168,130,255,0.08)] px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-[#c4b5fd]">
+                  <span className="rounded-full border border-[rgba(168,130,255,0.3)] bg-[rgba(168,130,255,0.08)] px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[#c4b5fd]">
                     {post.category}
                   </span>
-                  <span className="font-mono text-xs text-[#747b8b]">
+                  <span className="font-mono text-sm text-slate-400">
                     0{idx + 1}
                   </span>
                 </div>
 
                 {/* Date & Reading Time */}
-                <div className="mt-4 flex items-center gap-3 text-xs text-[#747b8b]">
+                <div className="mt-4 flex items-center gap-3 text-xs text-slate-400">
                   <span className="inline-flex items-center gap-1.5 text-[#aeb6c3]">
                     <Calendar size={12} className="text-[#69e6cd]" aria-hidden="true" />
                     <span>{post.formattedDate}</span>
@@ -133,7 +134,7 @@ export function BlogListing({ initialPosts, categories }: BlogListingProps) {
                 </h2>
 
                 {/* Summary */}
-                <p className="muted mt-2.5 text-xs sm:text-sm leading-relaxed line-clamp-3">
+                <p className="muted mt-2.5 text-[15px] sm:text-[15px] leading-relaxed line-clamp-3">
                   {post.summary}
                 </p>
               </div>
@@ -144,7 +145,7 @@ export function BlogListing({ initialPosts, categories }: BlogListingProps) {
                   {post.tags.map((tag) => (
                     <span
                       key={tag}
-                      className="rounded-md border border-white/[0.08] bg-white/[0.025] px-2 py-0.5 text-[10.5px] font-medium text-[#d9dee7]"
+                      className="rounded-md border border-white/[0.08] bg-white/[0.025] px-2 py-0.5 text-xs font-medium text-[#d9dee7]"
                     >
                       {tag}
                     </span>
@@ -154,7 +155,7 @@ export function BlogListing({ initialPosts, categories }: BlogListingProps) {
                 {/* Action Link */}
                 <div className="mt-5 flex items-center justify-between">
                   {post.isDraft && (
-                    <span className="inline-flex items-center gap-1 text-[10px] font-mono text-[#747b8b]">
+                    <span className="inline-flex items-center gap-1 text-sm text-slate-400">
                       <span className="size-1.5 rounded-full bg-[#f59e0b]" />
                       <span>Draft</span>
                     </span>
@@ -174,11 +175,11 @@ export function BlogListing({ initialPosts, categories }: BlogListingProps) {
         </div>
       ) : (
         <div className="mt-14 rounded-2xl border border-white/10 bg-[rgba(15,18,25,0.7)] p-12 text-center">
-          <BookOpen size={32} className="mx-auto text-[#747b8b]" />
+          <BookOpen size={32} className="mx-auto text-slate-400" />
           <p className="display mt-4 text-lg font-semibold text-[#f2f3f7]">
             No articles found matching &ldquo;{searchQuery}&rdquo;
           </p>
-          <p className="muted mt-1 text-xs">
+          <p className="muted mt-1 text-[15px]">
             Try choosing another category or clearing your search term.
           </p>
           <button

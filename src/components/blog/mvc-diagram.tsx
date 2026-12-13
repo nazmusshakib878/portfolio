@@ -23,7 +23,7 @@ export function MvcArchitectureDiagram() {
         <h3 className="display mt-1.5 text-xl sm:text-2xl font-bold text-[#f2f3f7]">
           Laravel MVC Request &amp; Data Flow Lifecycle
         </h3>
-        <p className="muted mt-1 text-xs sm:text-sm leading-relaxed">
+        <p className="muted mt-1 text-[15px] sm:text-[15px] leading-relaxed">
           Technical flow of an incoming HTTP request through Routing, Controller coordination, Model logic, external Database queries, and View presentation.
         </p>
       </div>
@@ -40,8 +40,8 @@ export function MvcArchitectureDiagram() {
                 </span>
                 <div>
                   <div className="flex items-center gap-2">
-                    <span className="font-mono text-[10px] font-bold text-[#747b8b]">01</span>
-                    <span className="rounded-full border border-[rgba(97,218,251,0.25)] bg-[rgba(97,218,251,0.08)] px-2 py-0.2 text-[9px] font-semibold uppercase tracking-wider text-[#7dd3fc]">
+                    <span className="font-mono text-sm font-bold text-slate-400">01</span>
+                    <span className="rounded-full border border-[rgba(97,218,251,0.25)] bg-[rgba(97,218,251,0.08)] px-2 py-0.2 text-xs font-semibold uppercase tracking-wider text-[#7dd3fc]">
                       Request Initiation
                     </span>
                   </div>
@@ -50,17 +50,17 @@ export function MvcArchitectureDiagram() {
                   </h4>
                 </div>
               </div>
-              <span className="hidden sm:inline font-mono text-[11px] text-[#747b8b]">
+              <span className="hidden sm:inline font-mono text-sm text-slate-400">
                 HTTP GET / POST
               </span>
             </div>
-            <p className="muted mt-1.5 pl-11 text-xs leading-relaxed">
+            <p className="muted mt-1.5 pl-11 text-[15px] leading-relaxed">
               Client sends an HTTP request triggered by a form submission, link navigation, or API fetch.
             </p>
           </div>
 
           <div className="my-0.5 flex flex-col items-center">
-            <div className="flex items-center gap-1.5 text-[10px] font-mono text-[#747b8b]">
+            <div className="flex items-center gap-1.5 text-sm font-mono text-slate-400">
               <ArrowDown size={12} className="text-[#69e6cd]" />
               <span>HTTP Request</span>
             </div>
@@ -77,8 +77,8 @@ export function MvcArchitectureDiagram() {
                 </span>
                 <div>
                   <div className="flex items-center gap-2">
-                    <span className="font-mono text-[10px] font-bold text-[#747b8b]">02</span>
-                    <span className="rounded-full border border-white/15 bg-white/[0.04] px-2 py-0.2 text-[9px] font-semibold uppercase tracking-wider text-[#d9dee7]">
+                    <span className="font-mono text-sm font-bold text-slate-400">02</span>
+                    <span className="rounded-full border border-white/15 bg-white/[0.04] px-2 py-0.2 text-xs font-semibold uppercase tracking-wider text-[#d9dee7]">
                       Request Mapping
                     </span>
                   </div>
@@ -87,17 +87,17 @@ export function MvcArchitectureDiagram() {
                   </h4>
                 </div>
               </div>
-              <span className="hidden sm:inline font-mono text-[11px] text-[#747b8b]">
+              <span className="hidden sm:inline font-mono text-sm text-slate-400">
                 URL Matching
               </span>
             </div>
-            <p className="muted mt-1.5 pl-11 text-xs leading-relaxed">
+            <p className="muted mt-1.5 pl-11 text-[15px] leading-relaxed">
               Routing engine evaluates URL path and HTTP verb, applying route middleware and dispatching to targeted Controller.
             </p>
           </div>
 
           <div className="my-0.5 flex flex-col items-center">
-            <div className="flex items-center gap-1.5 text-[10px] font-mono text-[#747b8b]">
+            <div className="flex items-center gap-1.5 text-sm font-mono text-slate-400">
               <ArrowDown size={12} className="text-[#aa96ff]" />
               <span>Dispatches Action</span>
             </div>
@@ -114,8 +114,8 @@ export function MvcArchitectureDiagram() {
                 </span>
                 <div>
                   <div className="flex items-center gap-2">
-                    <span className="font-mono text-[10px] font-bold text-[#747b8b]">03</span>
-                    <span className="rounded-full border border-[rgba(240,83,64,0.25)] bg-[rgba(240,83,64,0.08)] px-2 py-0.2 text-[9px] font-semibold uppercase tracking-wider text-[#ffb5ac]">
+                    <span className="font-mono text-sm font-bold text-slate-400">03</span>
+                    <span className="rounded-full border border-[rgba(240,83,64,0.25)] bg-[rgba(240,83,64,0.08)] px-2 py-0.2 text-xs font-semibold uppercase tracking-wider text-[#ffb5ac]">
                       Traffic Coordinator
                     </span>
                   </div>
@@ -124,17 +124,17 @@ export function MvcArchitectureDiagram() {
                   </h4>
                 </div>
               </div>
-              <span className="hidden sm:inline font-mono text-[11px] text-[#747b8b]">
+              <span className="hidden sm:inline font-mono text-sm text-slate-400">
                 FormRequest &middot; Logic
               </span>
             </div>
-            <p className="muted mt-1.5 pl-11 text-xs leading-relaxed">
+            <p className="muted mt-1.5 pl-11 text-[15px] leading-relaxed">
               Coordinates incoming payload, validates inputs via FormRequest, and invokes the Model / Service layer.
             </p>
           </div>
 
           <div className="my-0.5 flex flex-col items-center">
-            <div className="flex items-center gap-1.5 text-[10px] font-mono text-[#747b8b]">
+            <div className="flex items-center gap-1.5 text-sm font-mono text-slate-400">
               <ArrowDown size={12} className="text-[#c4b5fd]" />
               <span>Invokes Domain Query</span>
             </div>
@@ -153,8 +153,8 @@ export function MvcArchitectureDiagram() {
                   </span>
                   <div>
                     <div className="flex items-center gap-1.5">
-                      <span className="font-mono text-[9px] font-bold text-[#747b8b]">04A</span>
-                      <span className="rounded border border-[rgba(168,130,255,0.3)] bg-[rgba(168,130,255,0.1)] px-1.5 py-0.2 text-[8.5px] font-semibold uppercase tracking-wider text-[#ddd6fe]">
+                      <span className="font-mono text-sm font-bold text-slate-400">04A</span>
+                      <span className="rounded border border-[rgba(168,130,255,0.3)] bg-[rgba(168,130,255,0.1)] px-1.5 py-0.2 text-xs font-semibold uppercase tracking-wider text-[#ddd6fe]">
                         MVC Component
                       </span>
                     </div>
@@ -163,7 +163,7 @@ export function MvcArchitectureDiagram() {
                     </h5>
                   </div>
                 </div>
-                <p className="mt-2 text-[11px] leading-relaxed text-[#c4b8ff]">
+                <p className="mt-2 text-[15px] leading-relaxed text-[#c4b8ff]">
                   Encapsulates business rules, casts, relationships, and queries.
                 </p>
               </div>
@@ -173,7 +173,7 @@ export function MvcArchitectureDiagram() {
                 <span className="rounded-full border border-white/15 bg-[#090d15] p-1.5 text-[#2bd9b5]">
                   <ArrowLeftRight size={13} />
                 </span>
-                <span className="text-[9.5px] font-mono text-[#747b8b] text-center">
+                <span className="text-sm font-mono text-slate-400 text-center">
                   SQL Queries <br className="hidden sm:inline" />&harr; Rows
                 </span>
               </div>
@@ -186,8 +186,8 @@ export function MvcArchitectureDiagram() {
                   </span>
                   <div>
                     <div className="flex items-center gap-1.5">
-                      <span className="font-mono text-[9px] font-bold text-[#747b8b]">04B</span>
-                      <span className="rounded border border-[rgba(245,158,11,0.35)] bg-[rgba(245,158,11,0.12)] px-1.5 py-0.2 text-[8.5px] font-semibold uppercase tracking-wider text-[#fde68a]">
+                      <span className="font-mono text-sm font-bold text-slate-400">04B</span>
+                      <span className="rounded border border-[rgba(245,158,11,0.35)] bg-[rgba(245,158,11,0.12)] px-1.5 py-0.2 text-xs font-semibold uppercase tracking-wider text-[#fde68a]">
                         External &middot; Not MVC
                       </span>
                     </div>
@@ -196,7 +196,7 @@ export function MvcArchitectureDiagram() {
                     </h5>
                   </div>
                 </div>
-                <p className="mt-2 text-[11px] leading-relaxed text-[#fef3c7]/80">
+                <p className="mt-2 text-[15px] leading-relaxed text-[#fef3c7]/80">
                   External persistence storage executing raw SQL transactions.
                 </p>
               </div>
@@ -204,7 +204,7 @@ export function MvcArchitectureDiagram() {
           </div>
 
           <div className="my-0.5 flex flex-col items-center">
-            <div className="flex items-center gap-1.5 text-[10px] font-mono text-[#747b8b]">
+            <div className="flex items-center gap-1.5 text-sm font-mono text-slate-400">
               <ArrowDown size={12} className="text-[#ff9c90]" />
               <span>Hydrated Models Return to Controller</span>
             </div>
@@ -221,8 +221,8 @@ export function MvcArchitectureDiagram() {
                 </span>
                 <div>
                   <div className="flex items-center gap-2">
-                    <span className="font-mono text-[10px] font-bold text-[#747b8b]">05</span>
-                    <span className="rounded-full border border-[rgba(240,83,64,0.25)] bg-[rgba(240,83,64,0.08)] px-2 py-0.2 text-[9px] font-semibold uppercase tracking-wider text-[#ffb5ac]">
+                    <span className="font-mono text-sm font-bold text-slate-400">05</span>
+                    <span className="rounded-full border border-[rgba(240,83,64,0.25)] bg-[rgba(240,83,64,0.08)] px-2 py-0.2 text-xs font-semibold uppercase tracking-wider text-[#ffb5ac]">
                       Response Delegation
                     </span>
                   </div>
@@ -231,17 +231,17 @@ export function MvcArchitectureDiagram() {
                   </h4>
                 </div>
               </div>
-              <span className="hidden sm:inline font-mono text-[11px] text-[#747b8b]">
+              <span className="hidden sm:inline font-mono text-sm text-slate-400">
                 Prepares Response
               </span>
             </div>
-            <p className="muted mt-1.5 pl-11 text-xs leading-relaxed">
+            <p className="muted mt-1.5 pl-11 text-[15px] leading-relaxed">
               Controller receives fetched entity collections, applies formatting or status headers, and forwards data to the Presentation layer.
             </p>
           </div>
 
           <div className="my-0.5 flex flex-col items-center">
-            <div className="flex items-center gap-1.5 text-[10px] font-mono text-[#747b8b]">
+            <div className="flex items-center gap-1.5 text-sm font-mono text-slate-400">
               <ArrowDown size={12} className="text-[#aa96ff]" />
               <span>Passes Prepared Data</span>
             </div>
@@ -258,8 +258,8 @@ export function MvcArchitectureDiagram() {
                 </span>
                 <div>
                   <div className="flex items-center gap-2">
-                    <span className="font-mono text-[10px] font-bold text-[#747b8b]">06</span>
-                    <span className="rounded-full border border-[rgba(124,92,255,0.25)] bg-[rgba(124,92,255,0.08)] px-2 py-0.2 text-[9px] font-semibold uppercase tracking-wider text-[#c4b8ff]">
+                    <span className="font-mono text-sm font-bold text-slate-400">06</span>
+                    <span className="rounded-full border border-[rgba(124,92,255,0.25)] bg-[rgba(124,92,255,0.08)] px-2 py-0.2 text-xs font-semibold uppercase tracking-wider text-[#c4b8ff]">
                       Presentation Layer
                     </span>
                   </div>
@@ -268,17 +268,17 @@ export function MvcArchitectureDiagram() {
                   </h4>
                 </div>
               </div>
-              <span className="hidden sm:inline font-mono text-[11px] text-[#747b8b]">
+              <span className="hidden sm:inline font-mono text-sm text-slate-400">
                 HTML / JSON
               </span>
             </div>
-            <p className="muted mt-1.5 pl-11 text-xs leading-relaxed">
+            <p className="muted mt-1.5 pl-11 text-[15px] leading-relaxed">
               Formats model data into human-readable HTML markup (Blade) or serialized JSON payloads with HTTP status codes.
             </p>
           </div>
 
           <div className="my-0.5 flex flex-col items-center">
-            <div className="flex items-center gap-1.5 text-[10px] font-mono text-[#747b8b]">
+            <div className="flex items-center gap-1.5 text-sm font-mono text-slate-400">
               <ArrowDown size={12} className="text-[#2bd9b5]" />
               <span>Delivers Output</span>
             </div>
@@ -295,8 +295,8 @@ export function MvcArchitectureDiagram() {
                 </span>
                 <div>
                   <div className="flex items-center gap-2">
-                    <span className="font-mono text-[10px] font-bold text-[#747b8b]">07</span>
-                    <span className="rounded-full border border-[rgba(43,217,181,0.3)] bg-[rgba(43,217,181,0.1)] px-2 py-0.2 text-[9px] font-semibold uppercase tracking-wider text-[#2bd9b5]">
+                    <span className="font-mono text-sm font-bold text-slate-400">07</span>
+                    <span className="rounded-full border border-[rgba(43,217,181,0.3)] bg-[rgba(43,217,181,0.1)] px-2 py-0.2 text-xs font-semibold uppercase tracking-wider text-[#2bd9b5]">
                       Response Delivery
                     </span>
                   </div>
@@ -305,11 +305,11 @@ export function MvcArchitectureDiagram() {
                   </h4>
                 </div>
               </div>
-              <span className="hidden sm:inline font-mono text-[11px] text-[#2bd9b5]">
+              <span className="hidden sm:inline font-mono text-sm text-[#2bd9b5]">
                 200 OK &middot; Rendered
               </span>
             </div>
-            <p className="muted mt-1.5 pl-11 text-xs leading-relaxed">
+            <p className="muted mt-1.5 pl-11 text-[15px] leading-relaxed">
               Browser receives the completed response, rendering the web interface or updating client-side state.
             </p>
           </div>
@@ -322,38 +322,38 @@ export function MvcArchitectureDiagram() {
           <p className="font-semibold text-[#69e6cd] text-xs uppercase tracking-wider">
             7-Step Lifecycle Summary
           </p>
-          <span className="font-mono text-[10px] text-[#747b8b]">
+          <span className="font-mono text-sm text-slate-400">
             Request &rarr; Response
           </span>
         </div>
 
         <ol className="space-y-2 text-[#d9dee7]">
           <li className="flex items-start gap-2.5">
-            <span className="font-mono text-[10px] font-bold text-[#69e6cd] shrink-0 mt-0.5">1.</span>
+            <span className="font-mono text-sm font-bold text-[#69e6cd] shrink-0 mt-0.5">1.</span>
             <span><strong className="text-white">User / Browser:</strong> Initiates an HTTP request from the client.</span>
           </li>
           <li className="flex items-start gap-2.5">
-            <span className="font-mono text-[10px] font-bold text-[#69e6cd] shrink-0 mt-0.5">2.</span>
+            <span className="font-mono text-sm font-bold text-[#69e6cd] shrink-0 mt-0.5">2.</span>
             <span><strong className="text-white">Route:</strong> Maps the URL/verb and dispatches the targeted Controller.</span>
           </li>
           <li className="flex items-start gap-2.5">
-            <span className="font-mono text-[10px] font-bold text-[#69e6cd] shrink-0 mt-0.5">3.</span>
+            <span className="font-mono text-sm font-bold text-[#69e6cd] shrink-0 mt-0.5">3.</span>
             <span><strong className="text-white">Controller:</strong> Validates the payload and requests data from the Model layer.</span>
           </li>
           <li className="flex items-start gap-2.5">
-            <span className="font-mono text-[10px] font-bold text-[#69e6cd] shrink-0 mt-0.5">4.</span>
+            <span className="font-mono text-sm font-bold text-[#69e6cd] shrink-0 mt-0.5">4.</span>
             <span><strong className="text-white">Model &harr; Database:</strong> Model queries MySQL, which returns rows hydrated into Eloquent models. <span className="text-[#fde68a]/90 font-medium">(Database is external persistence, not part of MVC core)</span>.</span>
           </li>
           <li className="flex items-start gap-2.5">
-            <span className="font-mono text-[10px] font-bold text-[#69e6cd] shrink-0 mt-0.5">5.</span>
+            <span className="font-mono text-sm font-bold text-[#69e6cd] shrink-0 mt-0.5">5.</span>
             <span><strong className="text-white">Controller:</strong> Receives hydrated data and delegates it to the presentation layer.</span>
           </li>
           <li className="flex items-start gap-2.5">
-            <span className="font-mono text-[10px] font-bold text-[#69e6cd] shrink-0 mt-0.5">6.</span>
+            <span className="font-mono text-sm font-bold text-[#69e6cd] shrink-0 mt-0.5">6.</span>
             <span><strong className="text-white">View / JSON Response:</strong> Renders HTML (Blade) or serializes API JSON.</span>
           </li>
           <li className="flex items-start gap-2.5">
-            <span className="font-mono text-[10px] font-bold text-[#69e6cd] shrink-0 mt-0.5">7.</span>
+            <span className="font-mono text-sm font-bold text-[#69e6cd] shrink-0 mt-0.5">7.</span>
             <span><strong className="text-white">User / Browser:</strong> Receives rendered page or JSON feedback in browser.</span>
           </li>
         </ol>

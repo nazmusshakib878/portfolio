@@ -18,12 +18,14 @@ export const portfolioData: PortfolioData = {
 
   availability: 'Open to new opportunities',
 
+  showX: false,
+
   email: 'nazmusshakib335@gmail.com',
 
   bio: 'I specialize in full-stack web applications with a strong Laravel backend foundation, normalized relational databases, secure RESTful APIs, and modern Next.js and React frontends with practical AI integrations.',
 
   heroDescription:
-    'Full Stack Developer building reliable web applications with a strong Laravel & MySQL backend foundation, modern Next.js & React interfaces, and practical AI integrations.',
+    'Laravel and Next.js developer who has built ERP, POS, booking and AI web apps, plus a live client e-commerce store.',
 
   academicStatus:
     'BSc in Computer Science and Engineering — Academic examinations completed; final thesis in progress; awaiting final result publication.',

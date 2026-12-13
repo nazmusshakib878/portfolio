@@ -52,6 +52,7 @@ export interface ProfessionalStrength {
 }
 
 export interface ProjectItem {
+  clientProject?: boolean
   title: string
   category: string
   date: string
@@ -145,6 +146,7 @@ export interface PortfolioData {
   location: string
   phone: string
   availability: string
+  showX: boolean
   email: string
   bio: string
   heroDescription: string

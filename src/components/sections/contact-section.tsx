@@ -1,9 +1,10 @@
 'use client'
 
+import { Accent } from '@/components/ui/accent'
+import { SectionHeader } from '@/components/ui/section-header'
 import { useState, type ReactNode } from 'react'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useForm } from 'react-hook-form'
-import { z } from 'zod'
 import {
   ArrowUpRight,
   CheckCircle2,
@@ -12,82 +13,58 @@ import {
   Mail,
   MapPin,
   Send,
-  Sparkles,
   XCircle,
 } from 'lucide-react'
-import { FaGithub, FaLinkedinIn, FaWhatsapp } from 'react-icons/fa6'
+import { FaGithub, FaLinkedinIn, FaWhatsapp, FaXTwitter } from 'react-icons/fa6'
 import { Reveal } from '@/components/ui/reveal'
 import { CopyEmailButton } from '@/components/ui/copy-email-button'
 import { portfolioData } from '@/data/portfolio'
 import { socialLinks } from '@/constants/social-links'
+import { contactSchema, projectTypeOptions, type ContactValues } from '@/lib/contact'
 
-const projectTypeOptions = [
-  'Full-Time / Engineering Role',
-  'Laravel Backend Development',
-  'Full Stack Web Application',
-  'Next.js & React Frontend',
-  'AI API Integration',
-  'Technical Consultation / Other',
-] as const
-
-const schema = z.object({
-  name: z.string().trim().min(2, 'Please enter your name.'),
-  email: z.string().trim().email('Enter a valid email address.'),
-  projectType: z.string().min(1, 'Please select an inquiry topic.'),
-  message: z.string().trim().min(10, 'Please write at least 10 characters.').max(1000, 'Maximum 1000 characters.'),
-  company: z.string().max(0).optional(),
-})
-
-type FormValues = z.infer<typeof schema>
+function emailDraft(values: ContactValues) {
+  const subject = `Inquiry: ${values.projectType}`
+  const body = `Name: ${values.name}\nEmail: ${values.email}\nInquiry topic: ${values.projectType}\n\n${values.message}`
+  return `mailto:${portfolioData.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
+}
 
 export function ContactSection() {
   return (
-    <section id="contact" className="section section-cv relative overflow-hidden">
+    <section id="contact" className="section section-cv relative overflow-hidden" aria-labelledby="contact-heading">
+      <span id="availability" className="scroll-mt-24" />
       <div className="shell relative">
         {/* Section Header */}
         <Reveal>
-          <div className="grid gap-7 lg:grid-cols-[.32fr_1fr] lg:items-end">
-            <div>
-              <p className="eyebrow">14 / Contact &amp; Inquiries</p>
-              <p className="muted mt-4 max-w-[14rem] text-sm leading-6">
-                Let&apos;s discuss your engineering needs, open roles, or project requirements.
-              </p>
-            </div>
-            <div>
-              <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-3 py-1 text-xs font-semibold text-[#d9dee7] mb-3">
-                <Sparkles size={13} className="text-[#69e6cd]" />
-                <span>Start a Conversation</span>
-              </div>
-              <h2 className="display max-w-[900px] text-[clamp(2.6rem,4.8vw,4.8rem)] font-semibold text-[#f2f3f7]">
-                Have an opportunity <span className="text-[#9aa6b7]">or project in mind?</span>
-              </h2>
-            </div>
+          <SectionHeader id="contact-heading" label="Contact &amp; Inquiries" title={<>Let&apos;s build something <Accent>meaningful.</Accent></>} subtitle="Let's discuss your engineering needs, open roles, or project requirements." />
+          <div>
+              <div className="mt-5 flex flex-wrap gap-2" aria-label="Availability">{['Full-time', 'Remote', 'Freelance'].map((item) => <span key={item} className="rounded-full border border-teal-200/25 bg-teal-200/5 px-3 py-2 text-sm text-teal-100">{item}</span>)}</div>
+              <div className="mt-4 flex flex-wrap gap-3"><a className="button secondary min-h-11" href={portfolioData.resumeDownloadHref} download="Nazmus_Shakib_CV.pdf">Resume</a><a className="button secondary min-h-11" href={portfolioData.linkedinUrl} target="_blank" rel="noopener noreferrer">LinkedIn <ArrowUpRight size={15} /></a></div>
           </div>
         </Reveal>
 
-        <div className="mt-14 grid gap-6 lg:mt-16 lg:grid-cols-[.78fr_1.22fr]">
+        <div className="contact-composition mt-14 grid items-stretch gap-6 lg:mt-16 lg:grid-cols-[.78fr_1.22fr]">
           {/* Left Column: Direct Contact Methods */}
-          <Reveal>
-            <aside className="flex h-full flex-col justify-between rounded-[26px] border border-white/10 bg-[rgba(15,18,25,0.78)] p-6 sm:p-8 backdrop-blur-xl">
+          <Reveal className="h-full">
+            <aside className="contact-channels flex h-full flex-col justify-between rounded-[26px] border border-white/10 bg-[rgba(15,18,25,0.78)] p-6 sm:p-8 backdrop-blur-xl">
               <div>
                 <p className="eyebrow text-[#69e6cd]">Direct Channels</p>
                 <h3 className="display mt-2 text-xl sm:text-2xl font-bold text-[#f2f3f7]">
                   Let&apos;s connect
                 </h3>
-                <p className="muted mt-2 text-xs sm:text-sm leading-relaxed">
+                <p className="muted mt-2 text-[15px] sm:text-[15px] leading-relaxed">
                   Whether you have an open engineering role, an upcoming project, or a technical inquiry, reach out through any of these verified channels.
                 </p>
 
                 <div className="mt-7 space-y-3">
                   {/* 1. Email Channel + Copy Button */}
                   <div className="rounded-2xl border border-white/[0.08] bg-white/[0.025] p-4 transition hover:border-white/20">
-                    <div className="flex items-center justify-between gap-3">
-                      <div className="flex items-center gap-3">
+                    <div className="contact-email-row flex items-center justify-between gap-3">
+                      <div className="flex min-w-0 items-center gap-3">
                         <span className="flex size-10 items-center justify-center rounded-xl bg-[rgba(43,217,181,0.08)] text-[#69e6cd]">
                           <Mail size={18} aria-hidden="true" />
                         </span>
                         <div>
-                          <p className="text-[10px] font-semibold uppercase tracking-wider text-[#aeb6c3]">
+                          <p className="text-xs font-semibold uppercase tracking-wider text-[#aeb6c3]">
                             Email Address
                           </p>
                           <a
@@ -114,10 +91,10 @@ export function ContactSection() {
                         <FaWhatsapp size={18} aria-hidden="true" />
                       </span>
                       <div>
-                        <p className="text-[10px] font-semibold uppercase tracking-wider text-[#aeb6c3]">
+                        <p className="text-xs font-semibold uppercase tracking-wider text-[#aeb6c3]">
                           WhatsApp
                         </p>
-                        <p className="text-xs sm:text-sm font-semibold text-[#f2f3f7] group-hover:text-emerald-400 transition">
+                        <p className="text-[15px] sm:text-[15px] font-semibold text-[#f2f3f7] group-hover:text-emerald-400 transition">
                           Direct Instant Message
                         </p>
                       </div>
@@ -137,10 +114,10 @@ export function ContactSection() {
                         <FaLinkedinIn size={18} aria-hidden="true" />
                       </span>
                       <div>
-                        <p className="text-[10px] font-semibold uppercase tracking-wider text-[#aeb6c3]">
+                        <p className="text-xs font-semibold uppercase tracking-wider text-[#aeb6c3]">
                           LinkedIn
                         </p>
-                        <p className="text-xs sm:text-sm font-semibold text-[#f2f3f7] group-hover:text-[#c4b5fd] transition">
+                        <p className="text-[15px] sm:text-[15px] font-semibold text-[#f2f3f7] group-hover:text-[#c4b5fd] transition">
                           Professional Profile
                         </p>
                       </div>
@@ -160,15 +137,32 @@ export function ContactSection() {
                         <FaGithub size={18} aria-hidden="true" />
                       </span>
                       <div>
-                        <p className="text-[10px] font-semibold uppercase tracking-wider text-[#aeb6c3]">
+                        <p className="text-xs font-semibold uppercase tracking-wider text-[#aeb6c3]">
                           GitHub
                         </p>
-                        <p className="text-xs sm:text-sm font-semibold text-[#f2f3f7] group-hover:text-white transition">
+                        <p className="text-[15px] sm:text-[15px] font-semibold text-[#f2f3f7] group-hover:text-white transition">
                           @nazmusshakib878
                         </p>
                       </div>
                     </div>
                     <ArrowUpRight size={15} className="text-[#aeb6c3] group-hover:text-white transition" />
+                  </a>
+                  <a
+                    href={portfolioData.xUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group flex items-center justify-between gap-4 rounded-2xl border border-white/[0.08] bg-white/[0.025] p-4 transition hover:border-white/20 hover:bg-white/[0.04]"
+                  >
+                    <div className="flex items-center gap-3">
+                      <span className="flex size-10 items-center justify-center rounded-xl bg-white/[0.06] text-white">
+                        <FaXTwitter size={18} aria-hidden="true" />
+                      </span>
+                      <div>
+                        <p className="text-xs font-semibold uppercase tracking-wider text-[#aeb6c3]">X (Twitter)</p>
+                        <p className="text-[15px] font-semibold text-[#f2f3f7] sm:text-[15px]">@NazmusS67009462</p>
+                      </div>
+                    </div>
+                    <ArrowUpRight size={15} className="text-[#aeb6c3]" aria-hidden="true" />
                   </a>
                 </div>
               </div>
@@ -181,7 +175,7 @@ export function ContactSection() {
                   </span>
                   <div className="text-xs">
                     <p className="font-semibold text-[#f2f3f7]">{portfolioData.location}</p>
-                    <p className="text-[#aeb6c3] text-[11px]">UTC+6 &middot; Remote &amp; Global Availability</p>
+                    <p className="text-[#aeb6c3] text-[15px]">UTC+6 &middot; Remote &amp; Global Availability</p>
                   </div>
                 </div>
               </div>
@@ -189,14 +183,14 @@ export function ContactSection() {
           </Reveal>
 
           {/* Right Column: Upgraded Validated Form */}
-          <Reveal>
-            <div className="rounded-[26px] border border-[rgba(124,92,255,0.2)] bg-[rgba(17,15,27,0.78)] p-6 sm:p-8 lg:p-10 backdrop-blur-xl shadow-[0_20px_60px_rgba(0,0,0,0.3)]">
+          <Reveal className="h-full">
+            <div className="contact-form-panel h-full rounded-[26px] border border-[rgba(124,92,255,0.2)] bg-[rgba(17,15,27,0.78)] p-6 sm:p-8 lg:p-10 backdrop-blur-xl shadow-[0_20px_60px_rgba(0,0,0,0.3)]">
               <div className="mb-7">
                 <p className="eyebrow text-[#c4b8ff]">Send a Message</p>
                 <h3 className="display mt-1 text-xl sm:text-2xl font-bold text-[#f2f3f7]">
                   Get in touch
                 </h3>
-                <p className="muted mt-1.5 text-xs sm:text-sm">
+                <p className="muted mt-1.5 text-[15px] sm:text-[15px]">
                   Fill in your details below and I will get back to you promptly.
                 </p>
               </div>
@@ -217,8 +211,8 @@ function ContactFormDetailed() {
     handleSubmit,
     reset,
     formState: { errors, isSubmitting },
-  } = useForm<FormValues>({
-    resolver: zodResolver(schema),
+  } = useForm<ContactValues>({
+    resolver: zodResolver(contactSchema),
     defaultValues: {
       name: '',
       email: '',
@@ -228,59 +222,41 @@ function ContactFormDetailed() {
     },
   })
 
-  const [status, setStatus] = useState<{ kind: 'idle' | 'ok' | 'error'; message: string }>({
+  const [status, setStatus] = useState<{ kind: 'idle' | 'ok' | 'error'; message: string; draftHref?: string }>({
     kind: 'idle',
     message: '',
   })
 
-  async function submit(values: FormValues) {
+  async function submit(values: ContactValues) {
     if (isSending) return
+    const draftHref = emailDraft(values)
     setIsSending(true)
     setStatus({ kind: 'idle', message: '' })
     try {
-      const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY?.trim()
-      if (!accessKey) {
-        throw new Error('Contact delivery is not configured yet. Please use direct email instead.')
-      }
-
-      const response = await fetch('https://api.web3forms.com/submit', {
+      const response = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({
-          access_key: accessKey,
           name: values.name,
           email: values.email,
           projectType: values.projectType,
-          subject: `Inquiry: ${values.projectType}`,
           message: values.message,
-          botcheck: false,
+          company: values.company,
         }),
       })
 
-      const body = (await response.json().catch(() => ({}))) as {
-        success?: boolean
-        message?: string
-        error?: string
-        body?: { message?: string }
-      }
-
-      if (!response.ok || !body.success) {
-        throw new Error(
-          typeof (body.message || body.body?.message || body.error) === 'string' && (body.message || body.body?.message || body.error)?.trim()
-            ? (body.message || body.body?.message || body.error)?.trim()
-            : 'Message could not be sent. Please try again.'
-        )
-      }
+      if (!response.ok) throw new Error('Message delivery failed.')
 
       setStatus({
         kind: 'ok',
         message: 'Your message was sent successfully! I will review your requirements and respond promptly.',
       })
       reset()
-    } catch (error) {
+    } catch {
       setStatus({
         kind: 'error',
-        message: error instanceof Error ? error.message : 'Message delivery failed. Please try direct email.',
+        message: 'Message delivery failed. Open your email app to review and send your message instead.',
+        draftHref,
       })
     } finally {
       setIsSending(false)
@@ -288,7 +264,7 @@ function ContactFormDetailed() {
   }
 
   return (
-    <form onSubmit={handleSubmit(submit)} className="space-y-4" noValidate>
+    <form onSubmit={handleSubmit(submit)} onChange={() => { if (status.kind !== 'idle') setStatus({ kind: 'idle', message: '' }) }} className="space-y-4" noValidate>
       {/* Honeypot hidden field */}
       <input {...register('company')} className="hidden" tabIndex={-1} autoComplete="off" />
 
@@ -336,7 +312,7 @@ function ContactFormDetailed() {
               </option>
             ))}
           </select>
-          <span className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-[#747b8b]">
+          <span className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400">
             <ChevronDown size={16} />
           </span>
         </div>
@@ -369,7 +345,14 @@ function ContactFormDetailed() {
           {status.kind === 'ok'
             ? <CheckCircle2 size={16} className="shrink-0 mt-0.5" />
             : <XCircle size={16} className="shrink-0 mt-0.5" />}
-          <span>{status.message}</span>
+          <div>
+            <p>{status.message}</p>
+            {status.draftHref && (
+              <a href={status.draftHref} className="mt-2 inline-flex min-h-11 items-center gap-2 font-semibold underline underline-offset-4">
+                <Mail size={16} aria-hidden="true" /> Open email app
+              </a>
+            )}
+          </div>
         </div>
       )}
 

@@ -1,3 +1,4 @@
+import { Accent } from '@/components/ui/accent'
 import {
   BookOpen,
   CalendarDays,
@@ -9,6 +10,7 @@ import {
 } from 'lucide-react'
 import { Reveal } from '@/components/ui/reveal'
 import { portfolioData } from '@/data/portfolio'
+import { siteStats } from '@/data/siteStats'
 
 export function EducationTimeline() {
   const bsc = portfolioData.education.find((e) => e.type === 'degree')
@@ -25,7 +27,7 @@ export function EducationTimeline() {
       timeline: '2022 - Present',
       status: bsc?.status ?? 'BSc CSE',
       gradeLabel: 'Current CGPA',
-      gradeValue: bsc?.cgpa ?? '3.60 / 4.00',
+      gradeValue: siteStats.cgpa,
       category: 'Undergraduate Degree',
       icon: GraduationCap,
       accent: {
@@ -86,16 +88,16 @@ export function EducationTimeline() {
       <div className="shell relative">
         {/* Section Header */}
         <Reveal>
-          <div className="grid gap-7 lg:grid-cols-[.32fr_1fr] lg:items-end">
+          <div className="section-heading-frame grid gap-7 lg:grid-cols-[.32fr_1fr] lg:items-end">
             <div>
-              <p className="eyebrow">05 / Education</p>
-              <p className="muted mt-4 max-w-[14rem] text-sm leading-6">
+              <p className="eyebrow">Education</p>
+              <p className="muted mt-4 max-w-[14rem] text-[15px] leading-6">
                 Academic progression, degree milestones, and verified performance.
               </p>
             </div>
             <div>
               <h2 className="display max-w-[900px] text-[clamp(2.6rem,4.8vw,4.8rem)] font-semibold text-[#f2f3f7]">
-                Academic background &amp; <span className="text-[#9aa6b7]">engineering foundations.</span>
+                Academic background &amp; <Accent>engineering foundations.</Accent>
               </h2>
             </div>
           </div>
@@ -131,12 +133,12 @@ export function EducationTimeline() {
                       <div className="flex flex-wrap items-center justify-between gap-3">
                         <div className="flex items-center gap-2">
                           <span
-                            className={`rounded-full border px-3 py-1 text-[10px] font-semibold uppercase tracking-wider ${item.accent.badge}`}
+                            className={`rounded-full border px-3 py-1 text-xs font-semibold uppercase tracking-wider ${item.accent.badge}`}
                           >
                             {item.category}
                           </span>
                           {item.isPrimary && (
-                            <span className="inline-flex items-center gap-1 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 text-[9.5px] font-semibold uppercase tracking-wider text-emerald-400">
+                            <span className="inline-flex items-center gap-1 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 text-xs font-semibold uppercase tracking-wider text-emerald-400">
                               <Sparkles size={11} /> Primary Degree
                             </span>
                           )}
@@ -146,7 +148,7 @@ export function EducationTimeline() {
                         <div
                           className={`flex items-center gap-2 rounded-xl border px-3.5 py-1.5 ${item.accent.gradeBadge}`}
                         >
-                          <span className="text-[10px] font-semibold uppercase tracking-wider opacity-80">
+                          <span className="text-xs font-semibold uppercase tracking-wider opacity-80">
                             {item.gradeLabel}:
                           </span>
                           <span className="font-mono text-sm sm:text-base font-bold">
@@ -167,12 +169,12 @@ export function EducationTimeline() {
                       </h3>
 
                       {/* Institution & Location */}
-                      <p className="mt-2 text-sm sm:text-base font-medium text-[#d9dee7]">
+                      <p className="mt-2 text-[15px] sm:text-base font-medium text-[#d9dee7]">
                         {item.institution}
                       </p>
 
                       {/* Meta Specs Grid */}
-                      <div className="mt-4 flex flex-wrap items-center gap-y-2 gap-x-5 text-xs text-[#747b8b]">
+                      <div className="mt-4 flex flex-wrap items-center gap-y-2 gap-x-5 text-xs text-slate-400">
                         <div className="flex items-center gap-1.5 text-[#d9dee7]">
                           <CalendarDays size={14} className="text-[#69e6cd]" aria-hidden="true" />
                           <span>{item.timeline}</span>
@@ -195,8 +197,8 @@ export function EducationTimeline() {
                             ['Final Result', bsc?.finalResult ?? 'Awaiting Publication'],
                           ].map(([label, value]) => (
                             <div key={label} className="rounded-xl border border-white/[0.08] bg-white/[0.025] px-3 py-2">
-                              <p className="text-[9px] font-semibold uppercase tracking-wider text-[#747b8b]">{label}</p>
-                              <p className="mt-1 text-xs font-medium text-[#d9dee7]">{value}</p>
+                              <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">{label}</p>
+                              <p className="mt-1 text-[15px] font-medium text-[#d9dee7]">{value}</p>
                             </div>
                           ))}
                         </div>
@@ -207,7 +209,7 @@ export function EducationTimeline() {
                       {/* Primary Coursework Chips for BSc CSE */}
                       {item.isPrimary && item.coursework && (
                         <div className="mt-6 border-t border-white/[0.08] pt-5">
-                          <p className="text-[10.5px] font-semibold uppercase tracking-wider text-[#747b8b] mb-2.5">
+                          <p className="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2.5">
                             Core Engineering Curriculum
                           </p>
                           <div className="flex flex-wrap gap-2">
