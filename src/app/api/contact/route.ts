@@ -6,7 +6,15 @@ export const runtime = 'nodejs'
 
 // This limits bursts within one server instance; hosting-level protection is
 // still needed for a shared limit across multiple instances.
-const requests = new Map<string, { count: number; expires: number }>()
+const requests = new Map<string, { count: number; submissions: number; expires: number }>()
+const windowMs = 15 * 60_000
+
+function rateLimitResponse(retryAfterSeconds: number) {
+  return Response.json(
+    { message: 'Too many requests. Please wait up to 15 minutes before trying again.' },
+    { status: 429, headers: { 'Retry-After': String(Math.max(1, retryAfterSeconds)) } },
+  )
+}
 
 export async function POST(request: Request) {
   const origin = request.headers.get('origin')
@@ -23,14 +31,17 @@ export async function POST(request: Request) {
   const now = Date.now()
   for (const [key, entry] of requests) if (entry.expires <= now) requests.delete(key)
   if (requests.size >= 5000 && !requests.has(ip)) {
-    return Response.json({ message: 'Too many requests. Please try again later.' }, { status: 429 })
+    return rateLimitResponse(Math.ceil(windowMs / 1000))
   }
-  const entry = requests.get(ip)
-  if (entry && entry.count >= 5) {
-    return Response.json({ message: 'Too many requests. Please try again later.' }, { status: 429 })
+  let entry = requests.get(ip)
+  if (entry && entry.count >= 30) {
+    return rateLimitResponse(Math.ceil((entry.expires - now) / 1000))
   }
   if (entry) entry.count += 1
-  else requests.set(ip, { count: 1, expires: now + 15 * 60_000 })
+  else {
+    entry = { count: 1, submissions: 0, expires: now + windowMs }
+    requests.set(ip, entry)
+  }
 
   let input: unknown
   try {
@@ -52,6 +63,13 @@ export async function POST(request: Request) {
   if (!hostName || !user || !pass || !from || !Number.isInteger(port) || port < 1 || port > 65535) {
     return Response.json({ message: 'Message delivery is unavailable.' }, { status: 503 })
   }
+
+  // Invalid requests and an unconfigured mail service should not consume the
+  // smaller submission quota, while the overall request cap still applies.
+  if (entry.submissions >= 5) {
+    return rateLimitResponse(Math.ceil((entry.expires - Date.now()) / 1000))
+  }
+  entry.submissions += 1
 
   const { name, email, projectType, message } = parsed.data
   const transport = nodemailer.createTransport({

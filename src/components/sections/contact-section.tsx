@@ -245,7 +245,17 @@ function ContactFormDetailed() {
         }),
       })
 
-      if (!response.ok) throw new Error('Message delivery failed.')
+      if (!response.ok) {
+        const message = response.status === 429
+          ? 'Too many requests. Please wait up to 15 minutes before trying again, or use your email app.'
+          : response.status === 503
+            ? 'Message delivery is temporarily unavailable. Please use your email app instead.'
+            : response.status === 400
+              ? 'Please check your form details and try again, or use your email app.'
+              : 'Message delivery failed. Open your email app to review and send your message instead.'
+        setStatus({ kind: 'error', message, draftHref })
+        return
+      }
 
       setStatus({
         kind: 'ok',

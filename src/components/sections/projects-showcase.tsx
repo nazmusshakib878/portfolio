@@ -38,14 +38,14 @@ function ProjectLinks({ item, modal = false, duplicate = false }: { item: Projec
   )
 }
 
-const ProjectCard = memo(function ProjectCard({ item, onOpen, duplicate = false }: { item: Project; onOpen: (item: Project) => void; duplicate?: boolean }) {
+const ProjectCard = memo(function ProjectCard({ item, onOpen, duplicate = false, displayIndex = item.index }: { item: Project; onOpen: (item: Project) => void; duplicate?: boolean; displayIndex?: number }) {
   const { project, image } = item
   return (
     <article className={styles.card}>
       <button type="button" tabIndex={duplicate ? -1 : undefined} className={styles.cardTrigger} onMouseDown={(event) => { if (duplicate) event.preventDefault() }} onClick={() => onOpen(item)} aria-label={`View details for ${project.title}`} />
       <div className={styles.browser}>
         <div className={styles.browserBar} aria-hidden="true"><span /><span /><span /><small>PROJECT PREVIEW</small></div>
-        <div className={styles.image}><Image src={image} alt={`${project.title} project preview`} fill sizes="(max-width: 767px) 85vw, 370px" loading="lazy" /><span className={styles.projectNumber} aria-hidden="true">{String(item.index + 1).padStart(2, '0')}</span></div>
+        <div className={styles.image}><Image src={image} alt={`${project.title} project preview`} fill sizes="(max-width: 767px) 85vw, 370px" loading="lazy" /><span className={styles.projectNumber} aria-hidden="true">{String(displayIndex + 1).padStart(2, '0')}</span></div>
       </div>
       <div className={styles.cardBody}>
         <p className={styles.category}>{project.category}</p>
@@ -179,7 +179,7 @@ export function ProjectsShowcase() {
       <div className={styles.mobile}>
         {filtered.length > 0 && <div className={styles.mobileIntro}><span>THE COLLECTION</span><span>SWIPE TO EXPLORE <ArrowRight size={14} aria-hidden="true" /></span></div>}
         <div ref={mobileRef} className={styles.mobileTrack} role="region" aria-label="Swipe to browse projects" tabIndex={0}>
-          {filtered.map((item, index) => <motion.div layout={!reducedMotion} className={styles.mobileCard} data-project-index={index} key={item.project.title}><ProjectCard item={item} onOpen={openProject} /></motion.div>)}
+          {filtered.map((item, index) => <motion.div layout={!reducedMotion} className={styles.mobileCard} data-project-index={index} key={item.project.title}><ProjectCard item={item} onOpen={openProject} displayIndex={index} /></motion.div>)}
         </div>
         {filtered.length > 0 && <div className={styles.mobileControls}>
           <span className={styles.mobileCount} aria-live="polite">{String(active + 1).padStart(2, '0')} <span>/ {String(filtered.length).padStart(2, '0')}</span></span>
