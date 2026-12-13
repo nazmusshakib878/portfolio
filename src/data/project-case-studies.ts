@@ -940,21 +940,21 @@ export const projectCaseStudies: Record<string, CaseStudyDetail> = {
     problemStatement:
       'University students and faculty often navigate fragmented web portals for academic information, administrative requests, and campus notices. Manual query handling creates administrative bottlenecks and delays critical support for students.',
     solutionStatement:
-      'Architected a modern decoupled full-stack platform featuring a responsive React & Vite Single Page Application connected to a high-performance Laravel 12 REST API with Sanctum token authentication. Integrated OpenAI and Gemini APIs to deliver intelligent, automated student assistance workflows.',
+      'Architected a modern decoupled full-stack platform featuring a responsive React & Vite Single Page Application connected to a high-performance Laravel 12 REST API with Sanctum token authentication. Integrated the Gemini API for student assistance workflows.',
     myRoleDescription:
       'Team Leader and Database Lead responsible for coordinating project milestones, designing the MySQL data layer, building the Laravel 12 RESTful API with Sanctum, integrating AI APIs, and connecting the React frontend.',
     myContributions: [
       'Led the academic project team, coordinated task distribution, and maintained repository workflow.',
       'Designed and optimized the relational MySQL database schema for students, departments, and AI logs.',
       'Engineered the secure Laravel 12 RESTful API backend protected by Laravel Sanctum token authentication.',
-      'Integrated OpenAI and Gemini API endpoints for intelligent student queries and campus assistance.',
+      'Integrated Gemini API endpoints for student queries and campus assistance.',
       'Coordinated the integration between the React/Vite client interface and the Laravel API layer.',
     ],
     techStackGrouped: {
-      backend: ['Laravel 12', 'PHP 8.3', 'RESTful API', 'Laravel Sanctum'],
-      frontend: ['React 19', 'Next.js / Vite', 'TypeScript', 'Tailwind CSS'],
-      database: ['MySQL', 'Relational Schema Design', 'Query Optimization'],
-      integrations: ['OpenAI API', 'Gemini API', 'Render Cloud', 'Postman'],
+      backend: ['Laravel 12', 'Sanctum'],
+      frontend: ['React', 'Vite'],
+      database: ['MySQL'],
+      integrations: ['Gemini API'],
     },
     screenshots: {
       platformShowcase: {
@@ -1284,7 +1284,7 @@ export const projectCaseStudies: Record<string, CaseStudyDetail> = {
     ],
     finalResult: {
       summary:
-        'Successfully contributed to real enterprise client project deliverables during practical internship at Appstick Tech Firm.',
+        'Contributed Laravel and MySQL work to a transport, courier and shipment management project during an internship at Appstick Tech Firm.',
       achievements: [
         'Completed real-world software firm internship contribution',
         'Gained collaborative team Git and code review experience',

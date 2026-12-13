@@ -96,7 +96,7 @@ export function EducationTimeline() {
               </p>
             </div>
             <div>
-              <h2 className="display max-w-[900px] text-[clamp(2.6rem,4.8vw,4.8rem)] font-semibold text-[#f2f3f7]">
+              <h2 className="section-title display font-semibold text-[#f2f3f7]">
                 Academic background &amp; <Accent>engineering foundations.</Accent>
               </h2>
             </div>

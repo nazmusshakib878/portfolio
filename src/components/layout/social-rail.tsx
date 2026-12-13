@@ -1,6 +1,7 @@
 import { FaFacebookF, FaGithub, FaInstagram, FaLinkedinIn, FaWhatsapp, FaXTwitter } from 'react-icons/fa6'
 import type { IconType } from 'react-icons'
 import { portfolioData } from '@/data/portfolio'
+import { Mail } from 'lucide-react'
 
 const icons: Record<string, IconType> = {
   github: FaGithub,
@@ -13,9 +14,12 @@ const icons: Record<string, IconType> = {
 
 export function SocialRail() {
   // Only render links that have a real non-empty href
-  const activeLinks = portfolioData.socialLinks.filter(
-    (link) => link.href && link.href.startsWith('http')
-  )
+  const activeLinks = portfolioData.socialLinks.filter((link) => {
+    if (!link.href?.startsWith('http')) return false
+    if (link.icon === 'x') return portfolioData.showX
+    if (link.icon === 'facebook' || link.icon === 'instagram') return portfolioData.showPersonalSocials
+    return ['github', 'linkedin', 'whatsapp'].includes(link.icon)
+  })
 
   // iOS Safari fix: translateZ(0) isolates backdrop-blur-xl into own compositing layer
   return (
@@ -48,6 +52,7 @@ export function SocialRail() {
             </a>
           )
         })}
+        <a href={`mailto:${portfolioData.email}`} aria-label="Email" className="group relative grid size-11 place-items-center text-[#aeb6c3] transition hover:bg-white/[.055] hover:text-white focus-visible:text-white"><Mail aria-hidden="true" size={19} /><span className="pointer-events-none absolute left-[52px] whitespace-nowrap border border-white/10 bg-[#0b0b10] px-3 py-2 text-xs uppercase tracking-[.18em] opacity-0 transition group-hover:opacity-100 group-focus-visible:opacity-100">Email</span></a>
         <span className="mt-4 h-12 w-px bg-gradient-to-b from-white/25 to-transparent" />
       </div>
     </aside>

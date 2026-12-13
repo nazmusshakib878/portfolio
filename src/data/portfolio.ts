@@ -1,6 +1,7 @@
 import { socialLinks } from '@/constants/social-links'
 import { portfolioData as facts } from './portfolio-facts'
 import { projectCovers } from './project-covers'
+import { RESUME_URL } from '@/constants/resume'
 
 type ClientProjectDetails = {
   eyebrow: string
@@ -59,7 +60,38 @@ const projects = [
   facts.projects[12],
   facts.projects[14],
   facts.projects[13],
-].map((project, index): PortfolioProject => ({ ...project, image: projectCovers[index] }))
+].map((project, index): PortfolioProject => {
+  const image = projectCovers[index]
+  if (project.title === 'AI Smart Campus System') {
+    // TODO: Confirm whether the showcase README or CSE4204-8A-T07-ai-smart-campus-system is the correct repository.
+    return { ...project, image, technologies: ['React', 'Vite', 'Laravel 12', 'Sanctum', 'MySQL', 'Gemini API'] }
+  }
+  if (project.title.startsWith('Nur Foodes')) {
+    return { ...project, image, technologies: ['Laravel', 'MySQL', 'JavaScript', 'Vite', 'Laravel REST API', ...project.technologies.filter((tech) => tech !== 'Vite')] }
+  }
+  if (project.title.startsWith('Resumate AI')) {
+    return { ...project, image, technologies: [...new Set([...project.technologies, 'OpenAI API', 'Supabase'])] }
+  }
+  if (project.title.startsWith('Aurelia Maison Paris')) {
+    return { ...project, image, title: 'Aurelia Maison Paris — Luxury E-Commerce & Admin Suite', technologies: [...new Set([...project.technologies, 'Supabase'])] }
+  }
+  if (project.title.startsWith('Primeor Solutions')) {
+    return { ...project, image, technologies: [...new Set([...project.technologies, 'Laravel 11 REST API'])] }
+  }
+  if (project.title === 'Assessment Exam Platform') {
+    return { ...project, image, technologies: [...new Set([...project.technologies, 'PostgreSQL', 'Sanctum'])] }
+  }
+  if (project.title === 'CV Payment Reminder Automation') {
+    // TODO: Add the project repository URL when it is available.
+    return { ...project, image, githubUrl: '' }
+  }
+  if (project.title.startsWith('Dialed Coffee')) {
+    const description = 'Responsive cold-brew landing page showcasing product variants, catalogue and ingredients.'
+    return { ...project, image, description, summary: description, technologies: ['Responsive design', 'Vercel'] }
+  }
+  if (project.title === 'Logistica') return { ...project, image, date: 'Feb 2026 – Mar 2026' }
+  return { ...project, image }
+})
 
 export const portfolioData = {
   ...facts,
@@ -69,8 +101,9 @@ export const portfolioData = {
     { label: 'Code', href: '#opensource' },
     ...facts.navLinks.slice(5),
   ],
-  resumeHref: '/resume.pdf?v=2',
-  resumeDownloadHref: '/Nazmus_Shakib_CV.pdf',
+  resumeHref: RESUME_URL,
+  resumeDownloadHref: RESUME_URL,
+  showPersonalSocials: false,
   linkedinUrl: socialLinks.linkedin,
   xUrl: socialLinks.x,
   socialLinks: [
@@ -83,5 +116,7 @@ export const portfolioData = {
 }
 
 export const projectSlug = (title: string) =>
-  title.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+  title.startsWith('Aurelia Maison Paris')
+    ? 'aurelia-maison-paris-luxury-e-commerce-platform'
+    : title.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
 

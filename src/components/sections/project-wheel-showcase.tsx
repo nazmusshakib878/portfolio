@@ -1057,7 +1057,7 @@ export function ProjectWheelShowcase() {
                 <Sparkles size={16} className="text-[#00f5ff]" />
                 <p className="eyebrow text-[#00f5ff]">Featured Case Studies</p>
               </div>
-              <h2 className="display mt-2.5 text-[clamp(2.2rem,4.2vw,4.2rem)] font-semibold text-[#f2f3f7]">
+              <h2 className="section-title display mt-2.5 font-semibold text-[#f2f3f7]">
                 Featured <Accent>Case Studies</Accent>
               </h2>
               <p className="muted mt-3 max-w-xl text-[15px] leading-6">

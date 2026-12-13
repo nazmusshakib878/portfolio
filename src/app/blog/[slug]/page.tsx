@@ -21,6 +21,7 @@ import { CopyCodeButton } from '@/components/ui/copy-code-button'
 import { MvcArchitectureDiagram } from '@/components/blog/mvc-diagram'
 import { LongFormReturnNavigation } from '@/components/ui/long-form-return-navigation'
 import { BackToTop } from '@/components/ui/back-to-top'
+import { AccentText } from '@/components/ui/accent'
 import { portfolioData } from '@/data/portfolio'
 
 type Props = { params: Promise<{ slug: string }> }
@@ -186,8 +187,8 @@ export default async function BlogPostPage({ params }: Props) {
                 <span className="h-px w-6 bg-[#2bd9b5]/40" />
               </div>
 
-              <h2 className="display text-2xl sm:text-3xl font-bold text-[#f2f3f7]">
-                {sec.heading}
+              <h2 className="section-title display text-2xl sm:text-3xl font-bold text-[#f2f3f7]">
+                <AccentText text={sec.heading} />
               </h2>
 
               <div className="space-y-3.5 text-sm sm:text-[15px] leading-7 text-[#d1d5db]">

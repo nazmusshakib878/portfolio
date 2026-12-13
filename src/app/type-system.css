@@ -24,12 +24,28 @@ h1 { font-size: clamp(2.75rem, 7vw, 5.5rem) !important; }
 h2 { font-size: clamp(2rem, 4.5vw, 3.5rem) !important; }
 h3 { font-size: clamp(1.25rem, 2vw, 1.5rem) !important; }
 
-/* The editorial serif appears only in a section heading's Accent. */
-h2 > .type-accent {
-  color: inherit;
+/* Section titles share one scale; card titles and the hero keep their layouts. */
+main h2.section-title {
+  max-width: min(22ch, 100%) !important;
+  font-size: clamp(2rem, 4.5vw, 3.5rem) !important;
+  line-height: 1.12 !important;
+  letter-spacing: -.025em !important;
+  text-wrap: balance;
+}
+
+main h2.section-title .type-accent {
+  display: inline;
+  color: #b8c7ff;
   font-family: var(--font-accent) !important;
   font-style: italic;
   font-weight: 400;
+  font-size: 1.06em;
+  letter-spacing: -.01em;
+  line-height: 1;
+  vertical-align: -.015em;
+  white-space: nowrap;
+  overflow-wrap: normal;
+  word-break: normal;
 }
 
 code, pre, kbd { font-family: var(--font-mono); }

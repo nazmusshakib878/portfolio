@@ -38,6 +38,7 @@
 .browserBar b { margin-left: auto; color: #92a7ba; font-size: .75rem; font-weight: 500; }
 .image { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #19283a; }
 .image img, .modalImage img { object-fit: cover; object-position: top; }
+.projectNumber { display: none; }
 .cardBody { display: flex; flex: 1; flex-direction: column; padding: 1.2rem 1.25rem 1rem; }
 .category { color: #6ee7d0; font-size: .75rem; font-weight: 700; letter-spacing: .12em; line-height: 1.5; text-transform: uppercase; }
 .cardBody h3 { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; min-height: 2.6em; margin-top: .55rem; color: #fff; font-size: 1.15rem; font-weight: 600; letter-spacing: -.025em; line-height: 1.3; }
@@ -75,18 +76,38 @@
   .card:hover { transform: none; }
 }
 @media (max-width: 767px) {
+  .showcase { background: radial-gradient(ellipse at 90% 13%, rgba(66, 157, 153, .2), transparent 33%), radial-gradient(ellipse at 0% 80%, rgba(105, 121, 211, .13), transparent 35%), #0d1929; }
   .heading { display: block; padding-bottom: 1.6rem; }
   .heading > p { margin-top: 1rem; }
-  .toolbar { display: block; padding: 1.25rem 0; }
-  .collection { margin-top: 1rem; }
+  .toolbar { display: block; padding: 1.5rem 0 1rem; }
+  .filters { flex-wrap: nowrap; overflow-x: auto; overscroll-behavior-x: contain; padding: .25rem 0 .6rem; scrollbar-width: thin; scrollbar-color: #68bbaa transparent; }
+  .filters button { flex: 0 0 auto; }
+  .filters button[aria-pressed='true'] { box-shadow: 0 0 22px rgba(46, 194, 171, .12); }
+  .collection { margin-top: .75rem; }
   .desktop { display: none; }
   .mobile { display: block; }
-  .mobileTrack { display: flex; gap: 1rem; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; padding: .5rem 7.5vw 1rem; scrollbar-width: thin; scrollbar-color: #68bbaa transparent; }
-  .mobileCard { flex: 0 0 85vw; width: 85vw; scroll-snap-align: center; }
-  .mobileControls { display: flex; align-items: center; gap: .5rem; padding: 0 7.5vw; }
-  .mobileControls > span { flex: none; color: #d4e1eb; font-size: .75rem; font-variant-numeric: tabular-nums; }
-  .dots { display: flex; align-items: center; overflow-x: auto; scrollbar-width: thin; }
-  .dots button { display: grid; flex: 0 0 44px; height: 44px; place-items: center; border: 0; background: transparent; cursor: pointer; }
-  .dots button span { width: .45rem; height: .45rem; border-radius: 999px; background: #8195a7; transition: width .2s, background .2s; }
-  .dots button[aria-current='true'] span { width: 1.3rem; background: #6ee7d0; }
+  .mobileIntro { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .7rem 6vw .5rem; color: #aabed0; font-size: .68rem; font-weight: 700; letter-spacing: .13em; }
+  .mobileIntro span:last-child { display: inline-flex; align-items: center; gap: .4rem; color: #86e6d4; }
+  .mobileTrack { display: flex; align-items: stretch; gap: .85rem; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; padding: .65rem 6vw 1.3rem; scrollbar-width: none; }
+  .mobileTrack::-webkit-scrollbar { display: none; }
+  .mobileCard { flex: 0 0 88vw; width: 88vw; scroll-snap-align: center; }
+  .mobileCard .card { border-color: rgba(128, 211, 205, .24); border-radius: 1.35rem; background: radial-gradient(ellipse at 90% 0%, rgba(83, 182, 181, .13), transparent 45%), linear-gradient(150deg, #20354a, #111e30 78%); box-shadow: 0 18px 38px rgba(0, 0, 0, .25); }
+  .mobileCard .browser { margin: .65rem .65rem 0; border-color: rgba(183, 223, 231, .2); border-radius: .9rem; box-shadow: 0 10px 24px rgba(0, 0, 0, .18); }
+  .mobileCard .image { aspect-ratio: 16 / 10; }
+  .projectNumber { position: absolute; right: .7rem; bottom: .7rem; display: grid; min-width: 2.3rem; height: 2.3rem; place-items: center; border: 1px solid rgba(184, 235, 224, .35); border-radius: .7rem; background: rgba(8, 25, 34, .84); color: #c1f8ea; font-size: .75rem; font-weight: 700; font-variant-numeric: tabular-nums; backdrop-filter: blur(8px); }
+  .mobileCard .cardBody { padding: 1.15rem 1.1rem 1rem; }
+  .mobileCard .cardBody h3 { min-height: 0; font-size: 1.2rem; }
+  .mobileCard .tags { margin-bottom: 1.2rem; }
+  .mobileCard .tags li { border-color: rgba(133, 219, 206, .18); background: rgba(115, 205, 190, .07); }
+  .mobileCard .cardFooter { margin-top: auto; border-top: 1px solid rgba(190, 221, 229, .12); padding-top: .85rem; }
+  .mobileControls { display: flex; align-items: center; gap: .9rem; padding: 0 6vw; }
+  .mobileCount { flex: none; color: #effaf7; font-size: .85rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .mobileCount span { color: #9fb1c1; font-weight: 500; }
+  .mobileProgress { display: block; flex: 1; height: 2px; overflow: hidden; border-radius: 99px; background: rgba(192, 219, 225, .18); }
+  .mobileProgress span { display: block; height: 100%; border-radius: inherit; background: #79e1ce; transition: width .25s; }
+  .mobileArrows { display: flex; gap: .5rem; }
+  .mobileArrows button { display: grid; width: 44px; height: 44px; place-items: center; border: 1px solid rgba(132, 220, 207, .3); border-radius: 50%; background: rgba(115, 211, 193, .08); color: #b5f5e8; cursor: pointer; }
+  .mobileArrows button:disabled { opacity: .4; cursor: not-allowed; }
+  .mobileArrows button:not(:disabled):active { background: rgba(115, 211, 193, .2); }
 }
+@media (prefers-reduced-motion: reduce) { .mobileProgress span { transition: none; } }

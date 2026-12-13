@@ -1,4 +1,5 @@
 import type { NextConfig } from 'next'
+import { RESUME_URL } from './src/constants/resume'
 
 const isDevelopment=process.env.NODE_ENV==='development'
 const contentSecurityPolicy=[
@@ -27,6 +28,9 @@ const securityHeaders=[
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  async redirects() {
+    return [{ source: '/resume.pdf', destination: RESUME_URL, permanent: true }]
+  },
   reactStrictMode: true,
   experimental: { optimizePackageImports: ['lucide-react', 'motion'], turbopackFileSystemCacheForDev: false },
   images: {

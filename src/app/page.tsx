@@ -36,7 +36,7 @@ export default function Home() {
         <section id="skills" className="section section-cv relative overflow-hidden" aria-labelledby="skills-heading">
           <div className="shell relative">
             <Reveal>
-              <SectionHeader id="skills-heading" label="Core Skills" title={<>Production stack, built for <Accent>reliability &amp; scale.</Accent></>} subtitle="Production stack, daily engineering toolchain, and applied AI integrations." />
+              <SectionHeader id="skills-heading" label="Core Skills" title={<>Production stack, built for reliability &amp; <Accent>scale.</Accent></>} subtitle="Production stack, daily engineering toolchain, and applied AI integrations." />
             </Reveal>
           </div>
           <SkillsExplorer />

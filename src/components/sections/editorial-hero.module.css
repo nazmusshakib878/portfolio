@@ -145,7 +145,7 @@
 
   :global(#hero .new-hero__actions) {
     display: grid;
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr);
     gap: .65rem;
     margin-top: 1.4rem;
   }
@@ -164,6 +164,13 @@
   .trustItem {
     min-height: 2.75rem;
     padding-inline: .6rem;
+    border-color: rgba(136, 211, 208, .2);
+    background: linear-gradient(135deg, rgba(107, 177, 189, .1), rgba(255, 255, 255, .025));
+  }
+
+  :global(#hero .new-hero__portrait-card) {
+    border-color: rgba(141, 214, 218, .3);
+    box-shadow: 0 22px 55px rgba(0, 0, 0, .32), 0 0 35px rgba(100, 190, 184, .1);
   }
 
   :global(#hero .new-hero__socials) {
@@ -175,6 +182,10 @@
     right: .25rem;
     bottom: 11.5rem;
   }
+}
+
+@media (max-width: 350px) {
+  :global(#hero .new-hero__actions) { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (prefers-reduced-motion: reduce) {

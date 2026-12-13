@@ -71,9 +71,9 @@ function CountUp({ value, decimals = 0, pad = false }: { value: number; decimals
   const ref = useRef<HTMLSpanElement>(null)
   const visible = useInView(ref, { once: true, amount: 0.5 })
   const reducedMotion = useReducedMotion()
-  const [current, setCurrent] = useState(0)
+  const [current, setCurrent] = useState(value)
   useEffect(() => {
-    if (!visible || reducedMotion) return
+    if (!visible || reducedMotion || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     let frame = 0
     const start = performance.now()
     const tick = (now: number) => {
@@ -85,7 +85,7 @@ function CountUp({ value, decimals = 0, pad = false }: { value: number; decimals
     return () => cancelAnimationFrame(frame)
   }, [visible, reducedMotion, value])
   const formatted = (reducedMotion ? value : current).toFixed(decimals)
-  return <span ref={ref}>{pad ? formatted.padStart(2, '0') : formatted}</span>
+  return <span ref={ref} aria-hidden="true">{pad ? formatted.padStart(2, '0') : formatted}</span>
 }
 
 function BentoCard({ card, expanded, onToggle }: { card: EducationCard; expanded: boolean; onToggle: () => void }) {
@@ -94,7 +94,7 @@ function BentoCard({ card, expanded, onToggle }: { card: EducationCard; expanded
     <div className={styles.card} onClick={(event) => { if (!(event.target as HTMLElement).closest('a, button')) onToggle() }}>
       <div className={styles.cardHeader}><span className={styles.icon}><Icon size={20} aria-hidden /></span><p>{card.category}</p></div>
       <h3>{card.title}</h3>
-      <p className={styles.metric}><span>{card.prefix}</span><CountUp value={card.value} decimals={card.decimals} pad={card.id === 'research'} /><span>{card.suffix}</span></p>
+      <p className={styles.metric} aria-label={`${card.prefix ?? ''}${card.value.toFixed(card.decimals ?? 0)}${card.suffix}`}><span aria-hidden="true">{card.prefix}</span><CountUp value={card.value} decimals={card.decimals} pad={card.id === 'research'} /><span aria-hidden="true">{card.suffix}</span></p>
       {card.id === 'degree' && <p className={styles.metricCaption}>Current reported CGPA</p>}
       <p className={styles.description}>{card.description}</p>
       {card.schoolResults && <ul className={styles.schoolResults}>{card.schoolResults.map((result) => <li key={result.label}><strong>{result.label}</strong><span>{result.institution}</span><span className={styles.schoolGrade}>GPA {result.grade}</span></li>)}</ul>}

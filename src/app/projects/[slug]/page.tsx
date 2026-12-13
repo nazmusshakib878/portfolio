@@ -37,6 +37,7 @@ import { projectCaseStudies } from '@/data/project-case-studies'
 import { LongFormReturnNavigation } from '@/components/ui/long-form-return-navigation'
 import { BackToTop } from '@/components/ui/back-to-top'
 import { WorkflowViewer } from '@/components/projects/workflow-viewer'
+import { Accent, AccentText } from '@/components/ui/accent'
 
 type Props = { params: Promise<{ slug: string }> }
 
@@ -282,10 +283,10 @@ export default async function ProjectPage({ params }: Props) {
 
         {/* Meta Specs Grid */}
         <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <div className="rounded-2xl border border-white/[0.08] bg-white/[0.025] p-4 backdrop-blur-sm">
+          {project.role && <div className="rounded-2xl border border-white/[0.08] bg-white/[0.025] p-4 backdrop-blur-sm">
             <p className="text-xs font-semibold uppercase tracking-wider text-[#aeb6c3]">My Role</p>
-            <p className="mt-1.5 text-[15px] font-semibold text-[#f2f3f7]">{project.role ?? 'Developer'}</p>
-          </div>
+            <p className="mt-1.5 text-[15px] font-semibold text-[#f2f3f7]">{project.role}</p>
+          </div>}
 
           <div className="rounded-2xl border border-white/[0.08] bg-white/[0.025] p-4 backdrop-blur-sm">
             <p className="text-xs font-semibold uppercase tracking-wider text-[#aeb6c3]">Category</p>
@@ -357,8 +358,8 @@ export default async function ProjectPage({ params }: Props) {
         <section className="shell mb-10" aria-labelledby="project-overview-title">
           <div className="rounded-[24px] border border-white/10 bg-[#0c0f17] p-6 sm:p-8">
             <p className="eyebrow">Overview</p>
-            <h2 id="project-overview-title" className="display mt-3 text-2xl font-semibold text-[#f2f3f7] sm:text-3xl">
-              {caseStudy.editorialIntro.title}
+            <h2 id="project-overview-title" className="section-title display mt-3 text-2xl font-semibold text-[#f2f3f7] sm:text-3xl">
+              <AccentText text={caseStudy.editorialIntro.title} />
             </h2>
             <p className="muted mt-4 max-w-4xl text-base leading-7">
               {caseStudy.editorialIntro.description}
@@ -416,26 +417,22 @@ export default async function ProjectPage({ params }: Props) {
             <div className="absolute inset-0 bg-gradient-to-t from-[#06070b]/60 via-transparent to-transparent pointer-events-none" />
           </div>
 
-          <div className="flex items-center justify-between border-t border-white/[0.08] bg-white/[0.02] px-5 py-3 text-xs text-[#aeb6c3]">
+          {(isNsErp || isAurelia || isWorkflow) && <div className="flex items-center justify-between border-t border-white/[0.08] bg-white/[0.02] px-5 py-3 text-xs text-[#aeb6c3]">
             <span>
               {isNsErp
                 ? 'Blue/cyan project cover artwork · Application screenshots unavailable'
                 : isAurelia
                 ? 'Authentic storefront and administration screenshots'
-                : isWorkflow
-                ? 'Verified n8n workflow architecture · Google Sheets & Telegram integration'
-                : 'Verified visual representation · Authentic project architecture'}
+                : 'Verified n8n workflow architecture · Google Sheets & Telegram integration'}
             </span>
             <span className="font-mono text-sm text-[#aeb6c3]">
               {isNsErp
                 ? 'Cover artwork · Not a captured screen'
                 : isAurelia
                   ? 'Live Demo Captured'
-                  : isWorkflow
-                    ? 'n8n Editor Verified'
-                    : 'Source Code Verified'}
+                  : 'n8n Editor Verified'}
             </span>
-          </div>
+          </div>}
         </div>
       </section>
 
@@ -448,8 +445,8 @@ export default async function ProjectPage({ params }: Props) {
               <ShieldCheck size={18} />
               <p className="eyebrow text-rose-400">The Problem</p>
             </div>
-            <h2 className="display mt-4 text-2xl font-semibold text-[#f2f3f7]">
-              {isWorkflow ? 'Manual Payment Tracking & Follow-up Friction' : 'The Operational & Engineering Challenge'}
+            <h2 className="section-title display mt-4 text-2xl font-semibold text-[#f2f3f7]">
+              <AccentText text={isWorkflow ? 'Manual Payment Tracking & Follow-up Friction' : 'The Operational & Engineering Challenge'} />
             </h2>
             <p className="muted mt-4 text-[15px] leading-7">
               {caseStudy?.problemStatement ?? project.summary}
@@ -462,8 +459,8 @@ export default async function ProjectPage({ params }: Props) {
               <Layers size={18} />
               <p className="eyebrow text-emerald-400">The Solution</p>
             </div>
-            <h2 className="display mt-4 text-2xl font-semibold text-[#f2f3f7]">
-              {isWorkflow ? 'Scheduled n8n Orchestrator & API Integration' : 'Architecture & System Implementation'}
+            <h2 className="section-title display mt-4 text-2xl font-semibold text-[#f2f3f7]">
+              <AccentText text={isWorkflow ? 'Scheduled n8n Orchestrator & API Integration' : 'Architecture & System Implementation'} />
             </h2>
             <p className="muted mt-4 text-[15px] leading-7">
               {caseStudy?.solutionStatement ?? project.description}
@@ -480,8 +477,8 @@ export default async function ProjectPage({ params }: Props) {
               <SiN8N size={18} />
               <p className="eyebrow text-[#ff7597]">{numWorkflowArch} / Workflow Architecture &amp; Evidence</p>
             </div>
-            <h2 className="display mt-2 text-2xl sm:text-3xl font-semibold text-[#f2f3f7]">
-              Actual n8n Workflow Architecture &amp; Editor Canvas
+            <h2 className="section-title display mt-2 text-2xl sm:text-3xl font-semibold text-[#f2f3f7]">
+              Actual n8n Workflow Architecture &amp; Editor <Accent>Canvas</Accent>
             </h2>
             <p className="muted mt-2 max-w-3xl text-[15px] sm:text-base leading-relaxed">
               Genuine visual workflow canvas captured directly from the local n8n editor interface running in Docker. Demonstrates the complete 5-node pipeline with execution connectors, schedule triggers, conditional decision branching, and bidirectional spreadsheet sync. Click the canvas to enlarge.
@@ -509,8 +506,8 @@ export default async function ProjectPage({ params }: Props) {
               <Workflow size={18} />
               <p className="eyebrow text-[#69e6cd]">{numWorkflowPipeline} / Pipeline Execution</p>
             </div>
-            <h2 className="display mt-2 text-2xl sm:text-3xl font-semibold text-[#f2f3f7]">
-              Five Sequential Workflow Steps
+            <h2 className="section-title display mt-2 text-2xl sm:text-3xl font-semibold text-[#f2f3f7]">
+              Five Sequential Workflow <Accent>Steps</Accent>
             </h2>
             <p className="muted mt-2 max-w-3xl text-[15px] sm:text-base leading-relaxed">
               Step-by-step data lifecycle: from scheduled automated trigger execution through spreadsheet row reading, conditional evaluation, instant Telegram dispatch, and final row update.
@@ -649,8 +646,8 @@ export default async function ProjectPage({ params }: Props) {
               <SiTelegram size={18} />
               <p className="eyebrow text-[#29b6f6]">{numWorkflowNotification} / Notification Evidence</p>
             </div>
-            <h2 className="display mt-2 text-2xl sm:text-3xl font-semibold text-[#f2f3f7]">
-              Telegram Notification Evidence &amp; Payload Structure
+            <h2 className="section-title display mt-2 text-2xl sm:text-3xl font-semibold text-[#f2f3f7]">
+              Telegram Notification Evidence &amp; Payload <Accent>Structure</Accent>
             </h2>
             <p className="muted mt-2 max-w-3xl text-[15px] sm:text-base leading-relaxed">
               Automated message output generated by the Telegram node and dispatched directly to client chat recipients via the Telegram Bot API.
@@ -796,8 +793,8 @@ export default async function ProjectPage({ params }: Props) {
               <Monitor size={18} />
               <p className="eyebrow text-[#69e6cd]">{numPlatformShowcase} / Platform Showcase</p>
             </div>
-            <h2 className="display mt-2 text-2xl sm:text-3xl font-semibold text-[#f2f3f7]">
-              {screenshots.platformShowcase.title}
+            <h2 className="section-title display mt-2 text-2xl sm:text-3xl font-semibold text-[#f2f3f7]">
+              <AccentText text={screenshots.platformShowcase.title} />
             </h2>
             <p className="muted mt-2 max-w-3xl text-[15px] sm:text-base leading-relaxed">
               {screenshots.platformShowcase.description}
@@ -841,8 +838,8 @@ export default async function ProjectPage({ params }: Props) {
         <section className="shell mt-16 sm:mt-20" aria-labelledby="project-screenshots-title">
           <div className="border-b border-white/10 pb-5">
             <p className="eyebrow">Platform Showcase</p>
-            <h2 id="project-screenshots-title" className="display mt-2 text-2xl font-semibold text-[#f2f3f7] sm:text-3xl">
-              Inside Halal Sheba
+            <h2 id="project-screenshots-title" className="section-title display mt-2 text-2xl font-semibold text-[#f2f3f7] sm:text-3xl">
+              Inside <Accent>Halal Sheba</Accent>
             </h2>
             <p className="muted mt-2 max-w-3xl text-[15px] leading-relaxed sm:text-base">
               Authentic application screenshots from the customer storefront and administration workspace.
@@ -869,8 +866,8 @@ export default async function ProjectPage({ params }: Props) {
       <section className="shell mt-16 sm:mt-20">
         <div className="border-b border-white/10 pb-5">
           <p className="eyebrow">{numKeyFeatures} / Key Features</p>
-          <h2 className="display mt-2 text-2xl sm:text-3xl font-semibold text-[#f2f3f7]">
-            Core System Capabilities &amp; Workflows
+          <h2 className="section-title display mt-2 text-2xl sm:text-3xl font-semibold text-[#f2f3f7]">
+            Core System Capabilities &amp; <Accent>Workflows</Accent>
           </h2>
         </div>
 
@@ -911,8 +908,8 @@ export default async function ProjectPage({ params }: Props) {
                     : 'System Overview & Dashboard'}
               </p>
             </div>
-            <h2 className="display mt-2 text-2xl sm:text-3xl font-semibold text-[#f2f3f7]">
-              {isPrimeor
+            <h2 className="section-title display mt-2 text-2xl sm:text-3xl font-semibold text-[#f2f3f7]">
+              <AccentText text={isPrimeor
                 ? 'Internship Website Screenshots'
                 : isNsErp
                 ? 'NS ERP Application Screens'
@@ -920,7 +917,7 @@ export default async function ProjectPage({ params }: Props) {
                 ? 'Conversational AI Workspaces & Template Suite'
                 : screenshots.dashboards.length > 1
                   ? 'Role-Based Portals: Faculty & Student Workspaces'
-                  : screenshots.dashboards[0].title}
+                  : screenshots.dashboards[0].title} />
             </h2>
             <p className="muted mt-2 max-w-3xl text-[15px] sm:text-base leading-relaxed">
               {isPrimeor
@@ -1010,8 +1007,8 @@ export default async function ProjectPage({ params }: Props) {
                   : 'Service Management Workflow'}
               </p>
             </div>
-            <h2 className="display mt-2 text-2xl sm:text-3xl font-semibold text-[#f2f3f7]">
-              {screenshots.workflowShowcase.title}
+            <h2 className="section-title display mt-2 text-2xl sm:text-3xl font-semibold text-[#f2f3f7]">
+              <AccentText text={screenshots.workflowShowcase.title} />
             </h2>
             <p className="muted mt-2 max-w-3xl text-[15px] sm:text-base leading-relaxed">
               {screenshots.workflowShowcase.description}
@@ -1059,8 +1056,8 @@ export default async function ProjectPage({ params }: Props) {
               <Sparkles size={18} />
               <p className="eyebrow text-[#c4b5fd]">{numAiIntelligence} / AI Intelligence &amp; Workflows</p>
             </div>
-            <h2 className="display mt-2 text-2xl sm:text-3xl font-semibold text-[#f2f3f7]">
-              Intelligent Early Warning &amp; Chat Assistant
+            <h2 className="section-title display mt-2 text-2xl sm:text-3xl font-semibold text-[#f2f3f7]">
+              Intelligent Early Warning &amp; Chat <Accent>Assistant</Accent>
             </h2>
             <p className="muted mt-2 max-w-3xl text-[15px] sm:text-base leading-relaxed">
               Integrated machine intelligence powered by Google Gemini and OpenAI models, analyzing live student attendance, CGPA trends, and academic queries.
@@ -1121,8 +1118,8 @@ export default async function ProjectPage({ params }: Props) {
                   <Smartphone size={18} />
                   <p className="eyebrow text-[#69e6cd]">{numMobileExperience} / Mobile Experience</p>
                 </div>
-                <h2 className="display mt-3 text-2xl sm:text-3xl font-semibold text-[#f2f3f7]">
-                  {screenshots.mobileExperience.title}
+                <h2 className="section-title display mt-3 text-2xl sm:text-3xl font-semibold text-[#f2f3f7]">
+                  <AccentText text={screenshots.mobileExperience.title} />
                 </h2>
                 <p className="muted mt-4 text-[15px] sm:text-base leading-7">
                   {screenshots.mobileExperience.description}
@@ -1191,8 +1188,8 @@ export default async function ProjectPage({ params }: Props) {
             </span>
             <div>
               <p className="eyebrow text-[#aa96ff]">{numEngineeringContribution} / Engineering Contribution</p>
-              <h2 className="display mt-1 text-2xl sm:text-3xl font-semibold text-[#f2f3f7]">
-                My Specific Role &amp; Responsibilities
+              <h2 className="section-title display mt-1 text-2xl sm:text-3xl font-semibold text-[#f2f3f7]">
+                My Specific Role &amp; <Accent>Responsibilities</Accent>
               </h2>
             </div>
           </div>
@@ -1219,8 +1216,8 @@ export default async function ProjectPage({ params }: Props) {
       <section className="shell mt-16 sm:mt-20">
         <div className="border-b border-white/10 pb-5">
           <p className="eyebrow">{numTechArchitecture} / Technology Architecture</p>
-          <h2 className="display mt-2 text-2xl sm:text-3xl font-semibold text-[#f2f3f7]">
-            Full-Stack Technology Decisions
+          <h2 className="section-title display mt-2 text-2xl sm:text-3xl font-semibold text-[#f2f3f7]">
+            Full-Stack Technology <Accent>Decisions</Accent>
           </h2>
         </div>
 
@@ -1292,8 +1289,8 @@ export default async function ProjectPage({ params }: Props) {
             </span>
             <div>
               <p className="eyebrow text-[#69e6cd]">{numDataLayer} / Data Layer</p>
-              <h2 className="display mt-1 text-2xl sm:text-3xl font-semibold text-[#f2f3f7]">
-                {isWorkflow ? 'Google Sheets Ledger Schema & Data Layer' : 'Database Architecture & Relational Schema'}
+              <h2 className="section-title display mt-1 text-2xl sm:text-3xl font-semibold text-[#f2f3f7]">
+                <AccentText text={isWorkflow ? 'Google Sheets Ledger Schema & Data Layer' : 'Database Architecture & Relational Schema'} />
               </h2>
             </div>
           </div>
@@ -1395,8 +1392,8 @@ export default async function ProjectPage({ params }: Props) {
             </span>
             <div>
               <p className="eyebrow">{numSystemFlow} / {isWorkflow ? 'Orchestration Flow' : 'System Flow'}</p>
-              <h2 className="display mt-1 text-2xl sm:text-3xl font-semibold text-[#f2f3f7]">
-                {isWorkflow ? 'n8n Node Orchestration & API Data Flow' : 'API Architecture & Data Flow Lifecycle'}
+              <h2 className="section-title display mt-1 text-2xl sm:text-3xl font-semibold text-[#f2f3f7]">
+                <AccentText text={isWorkflow ? 'n8n Node Orchestration & API Data Flow' : 'API Architecture & Data Flow Lifecycle'} />
               </h2>
             </div>
           </div>
@@ -1437,8 +1434,8 @@ export default async function ProjectPage({ params }: Props) {
       <section className="shell mt-16 sm:mt-20">
         <div className="border-b border-white/10 pb-5">
           <p className="eyebrow">{numProblemSolving} / Problem Solving</p>
-          <h2 className="display mt-2 text-2xl sm:text-3xl font-semibold text-[#f2f3f7]">
-            Engineering Challenges &amp; Technical Solutions
+          <h2 className="section-title display mt-2 text-2xl sm:text-3xl font-semibold text-[#f2f3f7]">
+            Engineering Challenges &amp; Technical <Accent>Solutions</Accent>
           </h2>
         </div>
 
@@ -1517,8 +1514,8 @@ export default async function ProjectPage({ params }: Props) {
       <section className="shell mt-16 sm:mt-20">
         <div className="rounded-[24px] border border-white/10 bg-[#0b0e15] p-6 sm:p-8">
           <p className="eyebrow">{numResults} / {isWorkflow ? 'Results & Takeaways' : 'Result & Verification'}</p>
-          <h2 className="display mt-2 text-2xl font-semibold text-[#f2f3f7]">
-            {isWorkflow ? 'Implementation Summary & Learning Outcomes' : 'Project Delivery & Technical Achievements'}
+          <h2 className="section-title display mt-2 text-2xl font-semibold text-[#f2f3f7]">
+            <AccentText text={isWorkflow ? 'Implementation Summary & Learning Outcomes' : 'Project Delivery & Technical Achievements'} />
           </h2>
           <p className="muted mt-4 text-[15px] leading-7">
             {caseStudy?.finalResult.summary ??

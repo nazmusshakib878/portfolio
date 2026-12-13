@@ -79,7 +79,7 @@ export function ProjectGallery() {
         <div className="work__heading">
           <div>
             <p className="eyebrow">Selected work</p>
-            <h2 id="showcase-heading" className="display">A closer look at<br /><Accent>what I build.</Accent></h2>
+            <h2 id="showcase-heading" className="section-title display">A closer look at<br />what I <Accent>build.</Accent></h2>
           </div>
           <div className="work__heading-note"><span>THE WORK / {String(projects.length).padStart(2, '0')}</span><p>A selection of thoughtful digital products, built from the inside out.</p></div>
         </div>

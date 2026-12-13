@@ -16,6 +16,7 @@ import {
   Sparkles,
 } from 'lucide-react'
 import { FaFacebookF, FaGithub, FaLinkedinIn, FaWhatsapp } from 'react-icons/fa6'
+import { RESUME_URL } from '@/constants/resume'
 import type {
   AiActionCard,
   ProjectCardData,
@@ -244,7 +245,7 @@ export function ResumeSummaryCard({ resume }: { resume: ResumeCardData }) {
 
       <div className="mt-4 border-t border-white/10 pt-3">
         <a
-          href={resume.resumeDownloadHref || '/Nazmus_Shakib_CV.pdf'}
+          href={RESUME_URL}
           download="Nazmus_Shakib_CV.pdf"
           className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#8b72ff] to-[#aa96ff] py-2 text-xs font-bold text-[#090914] shadow-md transition hover:opacity-95 active:scale-98"
         >

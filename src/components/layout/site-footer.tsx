@@ -126,7 +126,7 @@ export function SiteFooter() {
           ))}
         </div>
 
-        <p className="text-[15px] text-slate-300">Open to work ? Full-time, remote, and freelance.</p>
+        <p className="flex items-center gap-2 text-[15px] text-slate-300"><span aria-hidden="true" className="size-2 shrink-0 rounded-full bg-[#2bd9b5]" />Open to work. Full-time, remote, and freelance.</p>
       </div>
 
       {/* 4. Bottom Copyright & Technology Credit Bar */}

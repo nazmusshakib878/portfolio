@@ -24,7 +24,7 @@ export function ProjectSlider() {
           <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <p className="eyebrow">Featured Case Studies</p>
-              <h2 className="display mt-3 text-[clamp(2.2rem,4vw,4rem)] font-semibold text-[#f2f3f7]">
+              <h2 className="section-title display mt-3 font-semibold text-[#f2f3f7]">
                 Featured <Accent>Case Studies</Accent>
               </h2>
               <p className="muted mt-3 max-w-xl text-[15px] leading-6">

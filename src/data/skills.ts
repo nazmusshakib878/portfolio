@@ -36,10 +36,10 @@ export type Skill = {
 }
 
 export const skills: Skill[] = [
-  { name: 'Laravel', icon: SiLaravel, group: 'Backend', aliases: ['Laravel 12', 'Laravel MVC'], hoverColor: '#ff2d20' },
+  { name: 'Laravel', icon: SiLaravel, group: 'Backend', aliases: ['Laravel 12', 'Laravel MVC', 'Laravel REST API', 'Laravel 11 REST API'], hoverColor: '#ff2d20' },
   { name: 'PHP', icon: SiPhp, group: 'Backend', aliases: ['PHP 8.2', 'PHP 8.3'], hoverColor: '#8892bf' },
   { name: 'MySQL', icon: SiMysql, group: 'Backend', hoverColor: '#00758f' },
-  { name: 'REST APIs', icon: Braces, group: 'Backend', aliases: ['REST API'], note: 'Laravel Sanctum · OAuth 2.0 · RBAC', hoverColor: '#69e6cd' },
+  { name: 'REST APIs', icon: Braces, group: 'Backend', aliases: ['REST API', 'Laravel REST API', 'Laravel 11 REST API'], note: 'Laravel Sanctum · OAuth 2.0 · RBAC', hoverColor: '#69e6cd' },
   { name: 'Next.js', icon: SiNextdotjs, group: 'Frontend', aliases: ['Next', 'Next.js 16'], hoverColor: '#ffffff' },
   { name: 'React', icon: SiReact, group: 'Frontend', aliases: ['React 18', 'React 19'], hoverColor: '#61dafb' },
   { name: 'TypeScript', icon: SiTypescript, group: 'Frontend', hoverColor: '#3178c6' },

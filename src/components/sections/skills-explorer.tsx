@@ -72,16 +72,13 @@ function usageId(skillName: string) {
 }
 
 function ProjectUsageList({ projects }: { projects: readonly SkillProject[] }) {
-  const visibleProjects = projects.slice(0, 4)
-  const remainingCount = projects.length - visibleProjects.length
-
   return (
     <>
       <p className="text-xs font-semibold uppercase tracking-widest text-teal-200">
         Used in
       </p>
-      <ul className="mt-2 space-y-1.5">
-        {visibleProjects.map((project) => (
+      <ul className="mt-2 max-h-60 space-y-1.5 overflow-y-auto">
+        {projects.map((project) => (
           <li key={project.title} className="text-sm text-slate-200">
             {project.id ? (
               <a
@@ -96,9 +93,6 @@ function ProjectUsageList({ projects }: { projects: readonly SkillProject[] }) {
           </li>
         ))}
       </ul>
-      {remainingCount > 0 && (
-        <p className="mt-2 text-xs text-slate-400">+{remainingCount} more</p>
-      )}
     </>
   )
 }

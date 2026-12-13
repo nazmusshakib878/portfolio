@@ -35,7 +35,7 @@ export function ContactSection() {
       <div className="shell relative">
         {/* Section Header */}
         <Reveal>
-          <SectionHeader id="contact-heading" label="Contact &amp; Inquiries" title={<>Let&apos;s build something <Accent>meaningful.</Accent></>} subtitle="Let's discuss your engineering needs, open roles, or project requirements." />
+          <SectionHeader id="contact-heading" label="Contact &amp; Inquiries" title={<>Let&apos;s build <span className="sm:whitespace-nowrap">something <Accent>meaningful.</Accent></span></>} subtitle="Let's discuss your engineering needs, open roles, or project requirements." />
           <div>
               <div className="mt-5 flex flex-wrap gap-2" aria-label="Availability">{['Full-time', 'Remote', 'Freelance'].map((item) => <span key={item} className="rounded-full border border-teal-200/25 bg-teal-200/5 px-3 py-2 text-sm text-teal-100">{item}</span>)}</div>
               <div className="mt-4 flex flex-wrap gap-3"><a className="button secondary min-h-11" href={portfolioData.resumeDownloadHref} download="Nazmus_Shakib_CV.pdf">Resume</a><a className="button secondary min-h-11" href={portfolioData.linkedinUrl} target="_blank" rel="noopener noreferrer">LinkedIn <ArrowUpRight size={15} /></a></div>

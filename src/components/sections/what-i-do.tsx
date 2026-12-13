@@ -67,7 +67,7 @@ export function WhatIDo() {
     <section id="what-i-do" className="section relative overflow-hidden" aria-labelledby="what-i-do-heading">
       <div className="shell relative">
         <Reveal>
-          <SectionHeader id="what-i-do-heading" label="What I Do" title={<>Engineering solutions from <Accent>architecture to interface.</Accent></>} subtitle="Core solutions and technical capabilities I deliver for modern web products." />
+          <SectionHeader id="what-i-do-heading" label="What I Do" title={<>Engineering solutions from architecture to <Accent>interface.</Accent></>} subtitle="Core solutions and technical capabilities I deliver for modern web products." />
         </Reveal>
 
         <div className="service-grid mt-12 lg:mt-16">

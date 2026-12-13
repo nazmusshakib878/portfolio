@@ -6,7 +6,7 @@ import { createPortal } from 'react-dom'
 import Image from 'next/image'
 import Link from 'next/link'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
-import { ArrowUpRight, ExternalLink, Pause, Play, X } from 'lucide-react'
+import { ArrowLeft, ArrowRight, ArrowUpRight, ExternalLink, Pause, Play, X } from 'lucide-react'
 import { SiGithub } from 'react-icons/si'
 import { portfolioData, projectSlug, type PortfolioProject } from '@/data/portfolio'
 import { FeaturedClientProject } from '@/components/sections/featured-client-project'
@@ -45,7 +45,7 @@ const ProjectCard = memo(function ProjectCard({ item, onOpen, duplicate = false 
       <button type="button" tabIndex={duplicate ? -1 : undefined} className={styles.cardTrigger} onMouseDown={(event) => { if (duplicate) event.preventDefault() }} onClick={() => onOpen(item)} aria-label={`View details for ${project.title}`} />
       <div className={styles.browser}>
         <div className={styles.browserBar} aria-hidden="true"><span /><span /><span /><small>PROJECT PREVIEW</small></div>
-        <div className={styles.image}><Image src={image} alt={`${project.title} project preview`} fill sizes="(max-width: 767px) 85vw, 370px" loading="lazy" /></div>
+        <div className={styles.image}><Image src={image} alt={`${project.title} project preview`} fill sizes="(max-width: 767px) 85vw, 370px" loading="lazy" /><span className={styles.projectNumber} aria-hidden="true">{String(item.index + 1).padStart(2, '0')}</span></div>
       </div>
       <div className={styles.cardBody}>
         <p className={styles.category}>{project.category}</p>
@@ -134,10 +134,20 @@ export function ProjectsShowcase() {
     return () => observer.disconnect()
   }, [filtered])
 
+  useEffect(() => {
+    // Reset after the filtered cards have been rendered, not before the DOM updates.
+    const frame = requestAnimationFrame(() => mobileRef.current?.scrollTo({ left: 0, behavior: 'instant' }))
+    return () => cancelAnimationFrame(frame)
+  }, [filter])
+
   const chooseFilter = (next: Filter) => {
     setFilter(next)
     setActive(0)
     mobileRef.current?.scrollTo({ left: 0, behavior: 'instant' })
+  }
+
+  const goToProject = (index: number) => {
+    mobileRef.current?.querySelectorAll<HTMLElement>('[data-project-index]')[index]?.scrollIntoView({ behavior: reducedMotion ? 'instant' : 'smooth', block: 'nearest', inline: 'center' })
   }
 
   return (
@@ -167,10 +177,18 @@ export function ProjectsShowcase() {
       </div>
 
       <div className={styles.mobile}>
+        {filtered.length > 0 && <div className={styles.mobileIntro}><span>THE COLLECTION</span><span>SWIPE TO EXPLORE <ArrowRight size={14} aria-hidden="true" /></span></div>}
         <div ref={mobileRef} className={styles.mobileTrack} role="region" aria-label="Swipe to browse projects" tabIndex={0}>
           {filtered.map((item, index) => <motion.div layout={!reducedMotion} className={styles.mobileCard} data-project-index={index} key={item.project.title}><ProjectCard item={item} onOpen={openProject} /></motion.div>)}
         </div>
-        <div className={styles.mobileControls}><span>{filtered.length ? active + 1 : 0} / {filtered.length}</span><div className={styles.dots} aria-label="Choose a project">{filtered.map((item, index) => <button key={item.project.title} type="button" aria-label={`Go to project ${index + 1}: ${item.project.title}`} aria-current={index === active ? 'true' : undefined} onClick={() => mobileRef.current?.querySelectorAll<HTMLElement>('[data-project-index]')[index]?.scrollIntoView({ behavior: reducedMotion ? 'instant' : 'smooth', block: 'nearest', inline: 'center' })}><span /></button>)}</div></div>
+        {filtered.length > 0 && <div className={styles.mobileControls}>
+          <span className={styles.mobileCount} aria-live="polite">{String(active + 1).padStart(2, '0')} <span>/ {String(filtered.length).padStart(2, '0')}</span></span>
+          <span className={styles.mobileProgress} aria-hidden="true"><span style={{ width: `${((active + 1) / filtered.length) * 100}%` }} /></span>
+          <div className={styles.mobileArrows}>
+            <button type="button" aria-label="Previous project" disabled={active === 0} onClick={() => goToProject(active - 1)}><ArrowLeft size={18} aria-hidden="true" /></button>
+            <button type="button" aria-label="Next project" disabled={active >= filtered.length - 1} onClick={() => goToProject(active + 1)}><ArrowRight size={18} aria-hidden="true" /></button>
+          </div>
+        </div>}
       </div>
       {filtered.length === 0 && <p className={`${styles.empty} shell`}>No projects in this category yet.</p>}
       <AnimatePresence>{selected && <ProjectModal key={selected.project.title} item={selected} onClose={closeProject} reducedMotion={reducedMotion} />}</AnimatePresence>

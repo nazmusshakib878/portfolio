@@ -43,12 +43,12 @@ const dialed = projectBySlug('dialed-coffee-coffee-landing-page')
 const projects: readonly RepositoryProject[] = [
   {
     id: 'securex',
-    title: 'SecureX',
+    title: securex.title,
     shortName: 'SecureX',
     subtitle: 'CCTV & Security Service Management System',
     type: securex.category,
     description: 'Security workflows for authentication, bookings, conflict detection, and invoices.',
-    technologies: ['Laravel', 'PHP', 'MySQL', 'Google OAuth 2.0'],
+    technologies: securex.technologies,
     accent: 'cyan',
     initials: 'SX',
     githubUrl: optionalUrl(securex.githubUrl),
@@ -58,38 +58,38 @@ const projects: readonly RepositoryProject[] = [
   },
   {
     id: 'ai-smart-campus',
-    title: 'AI Smart Campus System',
+    title: campus.title,
     shortName: 'AI Smart Campus',
     type: campus.category,
     description: 'Role-based university platform for academic tools, student monitoring, and AI assistance.',
-    technologies: ['React', 'Vite', 'Laravel 12', 'Sanctum', 'Gemini API'],
+    technologies: campus.technologies,
     accent: 'violet',
     initials: 'SC',
-    githubUrl: 'https://github.com/nazmusshakib878/CSE4204-8A-T07-ai-smart-campus-system',
+    githubUrl: optionalUrl(campus.githubUrl),
     liveUrl: optionalUrl(campus.liveUrl),
     badge: 'Live demo',
-    role: 'Team lead',
+    role: campus.role,
   },
   {
     id: 'sera-gur',
-    title: 'Sera Gur — Date Palm Jaggery Landing Page',
+    title: sera.title,
     shortName: 'Sera Gur',
     subtitle: 'Date Palm Jaggery Landing Page',
     type: sera.category,
     description: 'Bengali jaggery storefront with product listings, ordering, and an illustrated origin story.',
-    technologies: ['Next.js', 'Express.js', 'Vercel'],
+    technologies: sera.technologies,
     accent: 'amber',
     initials: 'SG',
     liveUrl: optionalUrl(sera.liveUrl),
   },
   {
     id: 'aurelia-maison-paris',
-    title: 'Aurelia Maison Paris — Luxury E-Commerce & Admin Suite',
+    title: aurelia.title,
     shortName: 'Aurelia',
     subtitle: 'Luxury E-Commerce & Admin Suite',
     type: aurelia.category,
     description: 'Luxury storefront and admin suite for products, inventory, orders, CRM, and analytics.',
-    technologies: ['React 19', 'TypeScript', 'Vite', 'Tailwind CSS', 'Supabase'],
+    technologies: aurelia.technologies,
     accent: 'rose',
     initials: 'AM',
     githubUrl: optionalUrl(aurelia.githubUrl),
@@ -98,12 +98,12 @@ const projects: readonly RepositoryProject[] = [
   },
   {
     id: 'dialed-coffee',
-    title: 'Dialed Coffee — Coffee Landing Page',
+    title: dialed.title,
     shortName: 'Dialed Coffee',
     subtitle: 'Coffee Landing Page',
     type: dialed.category,
-    description: 'Responsive cold-brew landing page for variants, catalogue, and ingredient details.',
-    technologies: ['Responsive design', 'Vercel'],
+    description: dialed.description,
+    technologies: dialed.technologies,
     accent: 'teal',
     initials: 'DC',
     liveUrl: optionalUrl(dialed.liveUrl),
@@ -288,7 +288,7 @@ const ProjectIndexRow = memo(function ProjectIndexRow({
       }}
     >
       <span className={styles.indexNumber} aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
-      <span className={styles.indexName}>{project.shortName}</span>
+      <span className={styles.indexName}>{project.title}</span>
       <ArrowUpRight className={styles.indexArrow} aria-hidden="true" size={20} />
     </button>
   )
@@ -302,7 +302,6 @@ const ProjectDetailContent = memo(function ProjectDetailContent({
   reducedMotion: boolean
 }) {
   const isPresent = useIsPresent()
-  const displayTitle = project.subtitle ? project.title.split(' — ')[0] : project.title
   return (
     <motion.div
       className={styles.detailContent}
@@ -314,8 +313,7 @@ const ProjectDetailContent = memo(function ProjectDetailContent({
       inert={!isPresent}
     >
       <ProjectMeta project={project} includeRole={false} />
-      <h3 className={styles.detailTitle}>{displayTitle}</h3>
-      {project.subtitle && <p className={styles.detailSubtitle}>{project.subtitle}</p>}
+      <h3 className={styles.detailTitle}>{project.title}</h3>
       <p className={styles.detailDescription}>{project.description}</p>
       <ProjectOverview project={project} />
       <TechnologyChips project={project} />

@@ -16,13 +16,13 @@ type Stage = {
   subtitle: string
   description: string
   deliverable: string
-  tools: readonly [string, string, string]
+  tools: readonly string[]
   illustration: IllustrationKey
 }
 
 // The stage copy and tools are the existing process data.
 const stages: readonly Stage[] = [
-  { id: 'understand', number: '01', title: 'Understand', subtitle: 'Discovery & Requirements', description: 'Understand user requirements, project goals, business problems, and expected outcomes before starting development.', deliverable: 'Clear Scope & Requirements', tools: ['GitHub', 'Postman', 'Git'], illustration: 'understand' },
+  { id: 'understand', number: '01', title: 'Understand', subtitle: 'Discovery & Requirements', description: 'Understand user requirements, project goals, business problems, and expected outcomes before starting development.', deliverable: 'Clear Scope & Requirements', tools: [], illustration: 'understand' },
   { id: 'plan', number: '02', title: 'Plan', subtitle: 'Architecture & Modeling', description: 'Plan application architecture, normalized database schema, API contracts, routing flow, and technical stack decisions.', deliverable: 'Database Schema & API Specs', tools: ['MySQL', 'Laravel', 'Git'], illustration: 'plan' },
   { id: 'develop', number: '03', title: 'Develop', subtitle: 'Full-Stack Implementation', description: 'Build responsive frontend interfaces, robust Laravel backend logic, REST APIs, database queries, and third-party integrations.', deliverable: 'Clean, Tested Codebase', tools: ['Laravel', 'Next.js', 'TypeScript'], illustration: 'develop' },
   { id: 'test', number: '04', title: 'Test', subtitle: 'Quality & Debugging', description: 'Perform functional testing, API endpoint verification, edge-case debugging, and enhance overall application reliability.', deliverable: 'Verified Endpoints & Stability', tools: ['Postman', 'Laravel', 'Git'], illustration: 'test' },
@@ -71,7 +71,7 @@ function StageContent({ stage }: { stage: Stage }) {
   return <>
     <p className={styles.description}>{stage.description}</p>
     <p className={styles.deliverable}><Check size={16} aria-hidden="true" /><span><span className={styles.deliverableLabel}>Key deliverable</span>{stage.deliverable}</span></p>
-    <ul className={styles.tools} aria-label={`${stage.title} tools`}>{stage.tools.map((tool) => <li key={tool}>{tool}</li>)}</ul>
+    {stage.tools.length > 0 && <ul className={styles.tools} aria-label={`${stage.title} tools`}>{stage.tools.map((tool) => <li key={tool}>{tool}</li>)}</ul>}
   </>
 }
 
@@ -142,7 +142,7 @@ export function ProcessSection() {
   return <>
     <section id="process" className={`section section-cv ${styles.section}`} aria-labelledby="process-heading">
       <div className="shell">
-        <SectionHeader id="process-heading" label="The engineering lifecycle" title={<>My development <Accent>process.</Accent></>} subtitle="A structured 6-stage engineering workflow from discovery to production maintenance." />
+        <SectionHeader id="process-heading" label="The engineering lifecycle" title={<>My <Accent>development process.</Accent></>} subtitle="A structured 6-stage engineering workflow from discovery to production maintenance." />
         <div className={styles.desktop}>
           <div className={styles.intro}><span>THE ENGINEERING LIFECYCLE</span><span>SELECT A STAGE TO EXPLORE</span></div>
           <ProgressRail activeIndex={activeIndex} />
